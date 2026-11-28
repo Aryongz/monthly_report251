@@ -1190,11 +1190,11 @@ function renderPeople(D,id){
       <div class="h4" style="margin-top:18px">📝 Action Plan</div>
       <textarea class="note" id="note" placeholder="เช่น เน้นเสนอ Cover Plus ทุกครั้งที่ขาย iPhone, ชวนลูกค้า iPad ซื้อ Pencil…">${esc(LS.get('mt_note_'+p.id,''))}</textarea>
       <div class="localnote">บันทึกอัตโนมัติไว้ในเครื่องนี้เท่านั้น</div></section>
-    <section class="card sec"><div class="sechead"><div><h2>ยอดขายรายวันของฉัน</h2><div class="hint">บาท · ทุก Category · แตะแท่งเพื่อดูรายละเอียดวันนั้น</div></div></div><div class="chart" id="pDaily"></div></section>
+    <div id="pPace">${personPace(p,tot,D)}</div>
   </div>`;
   $('#personBody').innerHTML=h;
   const avgDay=tot.need>0&&M.remain?tot.pd:0;
-  barChart($('#pDaily'),dailySeries(r=>r[2]==p.id&&r[1]==p.branch,M),{h:200,label:'ยอดขายรายวัน',line:avgDay,lineLabel:avgDay?'ต้องทำวันละ '+shortNum(avgDay):'',tip:o=>`<b>${thDate(o.d)}</b><br>${fmt(o.v)} บาท<br><span style="opacity:.75">แตะเพื่อดูรายละเอียด</span>`,onClick:o=>{ location.hash='d-'+o.d+'~'+p.id; }});
+  bindPace($('#pPace'),D,'p'+p.id);
   // goal handlers
   const upd=fn=>{ const g=goalOf(p.id); fn(g); setGoal(p.id,g); render(); };
   $('#gChips').querySelectorAll('button').forEach(b=>b.onclick=()=>upd(g=>{ g.all=+b.dataset.v; g.per={}; }));
@@ -3353,11 +3353,12 @@ const npsNeed=(o,g)=>o&&o.bills? Math.max(0,Math.ceil((g*o.bills-o.ans)/(1-g))) 
 const npsF=v=>v==null?'–':fmt(v,v%1?2:0);
 const npsAt=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 
-function npsDonut(o,size){ size=size||150; const R=size/2-12, C=2*Math.PI*R, tot=(o.pro||0)+(o.pas||0)+(o.det||0);
-  const seg=[['pro',o.pro||0,'url(#npsG1)'],['pas',o.pas||0,'#f5b544'],['det',o.det||0,'#ff7a45']]; let off=0, arcs='';
+let npsGid=0;
+function npsDonut(o,size){ size=size||150; const gid='npsG'+(++npsGid); const R=size/2-12, C=2*Math.PI*R, tot=(o.pro||0)+(o.pas||0)+(o.det||0);
+  const seg=[['pro',o.pro||0,`url(#${gid})`],['pas',o.pas||0,'#f5b544'],['det',o.det||0,'#ff7a45']]; let off=0, arcs='';
   if(tot) for(const [k,v,c] of seg){ if(!v) continue; const L=C*v/tot, gap=tot>v?Math.min(3,L/3):0;
     arcs+=`<circle class="npsarc" cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${Math.max(L-gap,0.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"/>`; off+=L; }
-  return `<svg class="npsdonut" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="NPS ${npsF(o.nps)}"><defs><linearGradient id="npsG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea371"/></linearGradient></defs>
+  return `<svg class="npsdonut" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="NPS ${npsF(o.nps)}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0ea371"/></linearGradient></defs>
     <circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="16"/>${arcs}
     <text x="${size/2}" y="${size/2+2}" text-anchor="middle" class="npsbig">${npsF(o.nps)}</text><text x="${size/2}" y="${size/2+22}" text-anchor="middle" class="npssm">NPS</text></svg>`; }
 function npsLegend(o){ const tot=(o.pro||0)+(o.pas||0)+(o.det||0)||1;
@@ -3487,42 +3488,51 @@ function storeDaily6(D){ const M=D.M, ids=new Set(state.staff.map(p=>p.branch+':
   return out; }
 function paceCard(D){
   const {M,store:S}=D; if(!M.ym) return '<section class="card sec"><div class="empty">ยังไม่มีข้อมูล</div></section>';
-  loadLY(M.ym);
   if(!(S.tgSales>0)) return '<section class="card sec pacecard"><div class="sechead"><div><h2>ยอดขายร้าน</h2><div class="hint">ยังไม่มีเป้าของเดือนนี้</div></div></div></section>';
-  const T=S.tgSales, dt=T/M.dim, day=storeDaily6(D), act=S.actSales, pace=M.pace, should=T*pace, behind=should-act;
-  const need=M.remain?Math.max(T-act,0)/M.remain:0;
-  const LY=lyCache[M.ym]; let lyCum=0, lyN=0; if(LY&&LY.d){ for(let d=1;d<=M.day;d++){ if(LY.d[d]!=null){ lyCum+=LY.d[d]; lyN++; } } }
-  const lyOk=lyN>=Math.min(M.day,3)&&lyCum>0, yoy=lyOk?act/lyCum-1:null;
+  loadLY(M.ym);
+  return paceView({M,T:S.tgSales,act:S.actSales,day:storeDaily6(D),ly:lyCache[M.ym],title:`ยอดขายร้าน · ${TH_MF[M.m-1]}`,gid:'pgS',link:d=>'#d-'+d}); }
+/* the same card for one person: target/actual/need come from the personal plan (6 Category, personal goal, shift-based need) */
+function personDaily6(p,M){ const out=new Array(M.dim+1).fill(null);
+  for(const r of state.rows){ if(!r[0].startsWith(M.ym)||r[2]!=p.id||r[1]!=p.branch) continue; const d=+r[0].slice(8); out[d]=(out[d]||0)+r[KI.macS]+r[KI.ipadS]+r[KI.iphoneS]+r[KI.awS]+r[KI.abaS]+r[KI.rdS]; }
+  return out; }
+function personPace(p,tot,D){ const M=D.M;
+  if(!(tot.t>0)) return '<section class="card sec pacecard"><div class="sechead"><div><h2>ยอดขายของฉัน</h2><div class="hint">ยังไม่มีเป้าของเดือนนี้</div></div></div></section>';
+  return paceView({M,T:tot.t,act:tot.a,day:personDaily6(p,M),need:tot.pd,needLbl:'ต้องได้วันทำงานละ',title:`ยอดขายของฉัน · ${TH_MF[M.m-1]}`,gid:'pgP',link:d=>'#d-'+d+'~'+p.id}); }
+function paceView(o){
+  const {M,T,act,day,ly:LY}=o, dt=T/M.dim, pace=M.pace, should=T*pace, behind=should-act;
+  const need=o.need!=null?o.need:(M.remain?Math.max(T-act,0)/M.remain:0), needLbl=o.needLbl||'ต้องได้วันละ';
+  let lyCum=0, lyN=0; if(LY&&LY.d){ for(let d=1;d<=M.day;d++){ if(LY.d[d]!=null){ lyCum+=LY.d[d]; lyN++; } } }
+  const lyOk=lyN>=Math.min(M.day,3)&&lyCum>0, yoy=lyOk?act/lyCum-1:null, ac=T?act/T:0;
   const vals=[]; for(let d=1;d<=M.dim;d++) vals.push(day[d]||0);
-  const mx=Math.max(...vals,need,dt)*1.1||1; const hit=vals.slice(0,M.day).filter(v=>v>=dt).length;
+  const mx=Math.max(...vals,M.remain?need:0,dt)*1.1||1; const hit=vals.slice(0,M.day).filter(v=>v>=dt).length;
   let bars=''; for(let d=1;d<=M.dim;d++){ const v=day[d]; const iso=M.ym+'-'+String(d).padStart(2,'0');
-    if(d>M.day){ bars+=`<div class="pb fut" data-h="${M.remain?need/mx*100:0}" data-t="วันที่ ${d} · ต้องได้ ${mB(need)}" style="height:0"></div>`; continue; }
+    if(d>M.day){ bars+=`<div class="pb fut" data-h="${M.remain?need/mx*100:0}" data-t="วันที่ ${d} · ${needLbl} ${mB(need)}" style="height:0"></div>`; continue; }
     const ok=(v||0)>=dt, ly=LY&&LY.d&&LY.d[d]!=null?LY.d[d]:null;
-    bars+=`<div class="pb ${ok?'hit':'miss'}" data-d="${iso}" data-h="${(v||0)/mx*100}" data-t="${thDate(iso)} · ${mB(v||0)} (${fmt((v||0)/dt*100)}% ของเป้าวัน)${ly!=null?' · ปีก่อน '+money(ly):''}" style="height:0"></div>`; }
-  const ac=S.ac, ang=Math.PI*(1-Math.min(pace,1));
+    bars+=`<div class="pb ${ok?'hit':'miss'}" data-d="${iso}" data-l="${o.link(iso)}" data-h="${(v||0)/mx*100}" data-t="${thDate(iso)} · ${mB(v||0)} (${fmt((v||0)/dt*100)}% ของเป้าวัน)${ly!=null?' · ปีก่อน '+money(ly):''}" style="height:0"></div>`; }
+  const ang=Math.PI*(1-Math.min(pace,1)), big=T>=1e6;
   const chip=!M.remain? (act>=T?`<span class="pchip ok">ปิดเดือน เกินเป้า ${mB(act-T)}</span>`:`<span class="pchip warn">ปิดเดือน ขาดเป้า ${mB(T-act)}</span>`)
-    : behind>0?`<span class="pchip warn">ช้ากว่าเส้นควรได้ ${money(behind)}</span>`:`<span class="pchip ok">นำเส้นควรได้ ${money(-behind)}</span>`;
-  return `<section class="card sec pacecard"><div class="sechead"><div><h2>ยอดขายร้าน · ${TH_MF[M.m-1]}</h2><div class="hint">6 Category · วันที่ ${M.day}/${M.dim} · แตะแท่งเพื่อดูยอดวันนั้น</div></div></div>
+    : behind>0?`<span class="pchip warn">ช้ากว่าเส้นควรได้ ${mB(behind)}</span>`:`<span class="pchip ok">นำเส้นควรได้ ${mB(-behind)}</span>`;
+  return `<section class="card sec pacecard"><div class="sechead"><div><h2>${o.title}</h2><div class="hint">6 Category · วันที่ ${M.day}/${M.dim} · แตะแท่งเพื่อดูยอดวันนั้น</div></div></div>
     <div class="ptop">
-      <svg class="pgauge" viewBox="0 0 220 132" role="img" aria-label="ทำได้ ${pct(ac,0)} ของเป้า"><defs><linearGradient id="pgG" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".55" stop-color="#f5b544"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+      <svg class="pgauge" viewBox="0 0 220 132" role="img" aria-label="ทำได้ ${pct(ac,0)} ของเป้า"><defs><linearGradient id="${o.gid}" x1="0" x2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset=".55" stop-color="#f5b544"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
         <path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="var(--surface-2)" stroke-width="16" stroke-linecap="round"/>
-        <path class="parc" d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="url(#pgG)" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="${283*(1-Math.min(ac,1))}" data-p="${Math.min(ac,1)}"/>
+        <path class="parc" d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="url(#${o.gid})" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="${283*(1-Math.min(ac,1))}" data-p="${Math.min(ac,1)}"/>
         ${M.remain?`<line x1="${110+76*Math.cos(ang)}" y1="${115-76*Math.sin(ang)}" x2="${110+104*Math.cos(ang)}" y2="${115-104*Math.sin(ang)}" stroke="var(--text-primary)" stroke-width="2.5" stroke-linecap="round"/>`:''}
         <text x="110" y="96" text-anchor="middle" class="pgnum" data-v="${Math.round(ac*100)}">${Math.round(ac*100)}%</text>
         <text x="110" y="118" text-anchor="middle" class="pgsub">${M.remain?`ขีด = ควรได้ ${Math.round(pace*100)}%`:'ปิดเดือน'}</text></svg>
-      <div class="pinfo"><div class="pbig num">${shortM(act)} <small>/ ${shortM(T)} ล้าน</small></div>
+      <div class="pinfo"><div class="pbig num">${big?shortM(act):fmt(act)} <small>/ ${big?shortM(T)+' ล้าน':fmt(T)+' บาท'}</small></div>
         ${lyOk?`<div class="psub">ปีก่อนช่วงเดียวกัน ${shortM(lyCum)} ล้าน · <b class="st ${yoy>=0?'g':'b'}">${yoy>=0?'+':''}${fmt(yoy*100,1)}%</b></div>`:''}
         ${chip}
-        ${M.remain?`<div class="psub" style="margin-top:6px">เหลือ ${M.remain} วัน · ต้องได้วันละ <b>${money(need)}</b></div>`:''}</div></div>
-    <div class="pbars">${bars}<div class="ptl" style="bottom:${dt/mx*100}%"><span>เป้าวันละ ${money(dt)}</span></div></div>
+        ${M.remain?`<div class="psub" style="margin-top:6px">เหลือ ${M.remain} วัน · ${needLbl} <b>${mB(need)}</b></div>`:''}</div></div>
+    <div class="pbars">${bars}<div class="ptl" style="bottom:${dt/mx*100}%"><span>เป้าวันละ ${mB(dt)}</span></div></div>
     <div class="paxis"><span>1</span><span>${Math.round(M.dim/4)+1}</span><span>${Math.round(M.dim/2)}</span><span>${Math.round(M.dim*3/4)}</span><span>${M.dim}</span></div>
     <div class="pleg"><span><i class="hit"></i>ถึงเป้าวัน ${hit} วัน</span><span><i class="miss"></i>ยังไม่ถึง ${M.day-hit} วัน</span>${M.remain?'<span><i class="fut"></i>วันที่เหลือ</span>':''}</div>
-    <div class="ptip" id="pTip">แตะแท่งเพื่อดูยอดวันนั้น</div></section>`; }
+    <div class="ptip">แตะแท่งเพื่อดูยอดวันนั้น</div></section>`; }
 const shortM=v=>fmt(v/1e6,v>=1e8?1:2), mB=v=>money(v)+(Math.abs(v)>=1e6?'':' บาท');
-function bindPace(el,D){ if(!el) return; const key=D.M.ym+'|'+D.M.day+'|'+Math.round(D.store.actSales), first=!paceAnim[key]; paceAnim={[key]:1};
-  const tip=el.querySelector('#pTip');
+function bindPace(el,D,tag){ if(!el) return; const key=(tag||'store')+'|'+D.M.ym+'|'+D.M.day+'|'+Math.round(D.store.actSales), first=!paceAnim[key]; paceAnim[key]=1;
+  const tip=el.querySelector('.ptip');
   el.querySelectorAll('.pb').forEach(b=>{ b.onclick=()=>{ el.querySelectorAll('.pb.sel').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
-    tip.innerHTML=esc(b.dataset.t)+(b.dataset.d?` · <a href="#d-${b.dataset.d}">ดูวันนั้น ›</a>`:''); }; });
+    tip.innerHTML=esc(b.dataset.t)+(b.dataset.l?` · <a href="${b.dataset.l}">ดูวันนั้น ›</a>`:''); }; });
   const arc=el.querySelector('.parc'), num=el.querySelector('.pgnum'), bs=[...el.querySelectorAll('.pb')];
   if(!first||matchMedia('(prefers-reduced-motion: reduce)').matches){ bs.forEach(b=>b.style.height=b.dataset.h+'%'); return; }
   arc.setAttribute('stroke-dashoffset',283); bs.forEach(b=>b.style.height='0');
