@@ -3166,24 +3166,27 @@ function bmYoY(R,D){
 function bmHeat(R,D){
   const X=bmData.dx.d, T=bmData.tr, md=bmUI.mode2||'tr', useC=bmUI.hc==='c';
   const from=useC?R.cf:R.from, to=useC?R.ct:R.to, n=dDiff(from,to)+1;
-  const blankC=()=>({t:0,u:0,s:0,b:0,n:0,nt:0});
-  const addDay=(row,d)=>{ const e=X[d], tr=T[d]; if(!e||!e.h) return; for(let i=0;i<BM_NH;i++){ const c=row.c[i]; c.s+=e.h[i][0]; c.u+=e.h[i][1]; c.b+=e.h[i][2]; c.n++; if(tr&&tr.h){ c.t+=tr.h[i]||0; c.nt++; } } row.n++; if(tr&&tr.h) row.nt++; };
+  const blankC=()=>({t:0,u:0,s:0,b:0,n:0,nt:0,both:0,tb:0,ub:0});
+  const addDay=(row,d)=>{ const e=X[d], tr=T[d], hb=!!(e&&e.h), ht=!!(tr&&tr.h); if(!hb&&!ht) return;
+    for(let i=0;i<BM_NH;i++){ const c=row.c[i]; if(hb){ c.s+=e.h[i][0]; c.u+=e.h[i][1]; c.b+=e.h[i][2]; c.n++; } if(ht){ c.t+=tr.h[i]||0; c.nt++; if(hb) c.both++, c.tb+=tr.h[i]||0, c.ub+=e.h[i][1]; } }
+    if(hb) row.n++; if(ht) row.nt++; if(hb&&ht) row.nb++; };
   let rows=[], avg=false;
-  if(n===1){ const r1={lab:`${TH_WD[wdOf(R.from)]} ${shortDY(R.from)}`,c:[...Array(BM_NH)].map(blankC),n:0,nt:0}, r2={lab:`${TH_WD[wdOf(R.cf)]} ${shortDY(R.cf)}`,c:[...Array(BM_NH)].map(blankC),n:0,nt:0,cmp:true}; addDay(r1,R.from); addDay(r2,R.cf); rows=[r1,r2]; }
-  else if(n<=7){ for(let d=from;d<=to;d=dAdd(d,1)){ const r={lab:`${TH_WD[wdOf(d)]} ${shortD(d)}`,c:[...Array(BM_NH)].map(blankC),n:0,nt:0}; addDay(r,d); rows.push(r); } }
-  else { avg=true; rows=[0,1,2,3,4,5,6].map(w=>({lab:TH_WD[w],c:[...Array(BM_NH)].map(blankC),n:0,nt:0})); for(let d=from;d<=to;d=dAdd(d,1)) addDay(rows[wdOf(d)],d); }
-  const val=c=>{ const k=avg?(md==='tr'?c.nt:c.n):1; if(!c.n) return null; if(md==='tr') return c.nt?c.t/k:null; if(md==='u') return c.u/k; if(md==='s') return c.s/k; if(md==='cv') return c.t>=20?c.u/c.t:null; if(md==='pb') return c.b?c.s/c.b:null; };
+  if(n===1){ const r1={lab:`${TH_WD[wdOf(R.from)]} ${shortDY(R.from)}`,c:[...Array(BM_NH)].map(blankC),n:0,nt:0,nb:0}, r2={lab:`${TH_WD[wdOf(R.cf)]} ${shortDY(R.cf)}`,c:[...Array(BM_NH)].map(blankC),n:0,nt:0,nb:0,cmp:true}; addDay(r1,R.from); addDay(r2,R.cf); rows=[r1,r2]; }
+  else if(n<=7){ for(let d=from;d<=to;d=dAdd(d,1)){ const r={lab:`${TH_WD[wdOf(d)]} ${shortD(d)}`,c:[...Array(BM_NH)].map(blankC),n:0,nt:0,nb:0}; addDay(r,d); rows.push(r); } }
+  else { avg=true; rows=[0,1,2,3,4,5,6].map(w=>({lab:TH_WD[w],c:[...Array(BM_NH)].map(blankC),n:0,nt:0,nb:0})); for(let d=from;d<=to;d=dAdd(d,1)) addDay(rows[wdOf(d)],d); }
+  const val=c=>{ if(md==='tr') return c.nt?c.t/(avg?c.nt:1):null; if(md==='cv') return c.both&&c.tb>=20?c.ub/c.tb:null; if(!c.n) return null; const k=avg?c.n:1; if(md==='u') return c.u/k; if(md==='s') return c.s/k; if(md==='pb') return c.b?c.s/c.b:null; };
   let mx=0; rows.forEach(r=>r.c.forEach(c=>{ const v=val(c); if(v!=null&&v>mx) mx=v; }));
   const ramp=['#eef4fc','#dbe9fa','#b5d4f4','#85b7eb','#4f94e0','#2a78d6','#185fa5'];
   const f=v=>md==='cv'?pct(v,1):md==='s'||md==='pb'?(v>=1e6?fmt(v/1e6,1)+'M':v>=1e3?fmt(v/1e3,0)+'k':fmt(v)):md==='tr'?fmt(Math.round(v)):fmt(v,avg&&v<10?1:0);
-  const tot=r=>{ const s=r.c.reduce((a,c)=>({t:a.t+c.t,u:a.u+c.u,s:a.s+c.s,b:a.b+c.b,n:Math.max(a.n,c.n),nt:Math.max(a.nt,c.nt)}),{t:0,u:0,s:0,b:0,n:0,nt:0}); return val(s); };
+  const tot=r=>{ const s=r.c.reduce((a,c)=>({t:a.t+c.t,u:a.u+c.u,s:a.s+c.s,b:a.b+c.b,n:Math.max(a.n,c.n),nt:Math.max(a.nt,c.nt),both:Math.max(a.both,c.both),tb:a.tb+c.tb,ub:a.ub+c.ub}),blankC()); return val(s); };
   const modes=[['tr','Traffic'],['u','ST unit'],['s','ยอดขาย'],['cv','Conversion'],['pb','Per bill']];
   const kind=n===1?'ค่าจริงของวัน เทียบวันที่ใช้เทียบ':avg?`ค่าเฉลี่ยต่อวัน แยกตามวันในสัปดาห์ (${shortD(from)} – ${shortDY(to)})`:'ค่าจริงรายวัน';
   return `<section class="card sec"><div class="sechead"><div><h2>ช่วงเวลา (วัน × ชั่วโมง)</h2><div class="hint"><b>${kind}</b> · ชั่วโมงตามเวลาออกบิล (ลูกค้าที่เดินเข้าช่วงบ่ายอาจจ่ายเงินตอนค่ำ)</div></div>
     <div class="bmctl"><div class="chips" id="bmMode2">${modes.map(([k,l])=>`<button data-v="${k}" class="${md===k?'on':''}">${l}</button>`).join('')}</div>${n>1||useC?`<div class="chips" id="bmHc"><button data-v="a" class="${!useC?'on':''}">ช่วงนี้</button><button data-v="c" class="${useC?'on':''}">ช่วงเทียบ</button></div>`:''}</div></div>
     <div class="tablewrap"><div class="bmheat" style="grid-template-columns:110px repeat(12,minmax(40px,1fr)) 70px"><span></span>${[...Array(BM_NH)].map((_,i)=>`<span class="muted small">${BM_H0+i}</span>`).join('')}<span class="muted small">${md==='cv'||md==='pb'?'รวม':avg?'รวม/วัน':'รวม'}</span>
-    ${rows.map(r=>`<span class="small" style="text-align:left">${r.cmp?'<span class="muted">เทียบ </span>':''}<b>${r.lab}</b>${avg?`<span class="muted"> · ${md==='tr'||md==='cv'?r.nt:r.n} วัน</span>`:''}</span>`+r.c.map(c=>{ const v=val(c); if(v==null) return '<span class="bmc empty">–</span>'; const i=Math.min(6,Math.floor(v/(mx||1)*6.99)); return `<span class="bmc" style="background:${ramp[i]};color:${i>=4?'#fff':'#14213d'}">${f(v)}</span>`; }).join('')+`<span class="small"><b>${(()=>{ const v=tot(r); return v==null?'–':f(v); })()}</b></span>`).join('')}</div></div>
-    ${(md==='tr'||md==='cv')&&!rows.some(r=>r.nt)?'<div class="muted small">ยังไม่มี Traffic ของช่วงนี้ · ใส่ได้ที่การ์ด Traffic ด้านล่าง</div>':''}</section>`;
+    ${rows.map(r=>`<span class="small" style="text-align:left">${r.cmp?'<span class="muted">เทียบ </span>':''}<b>${r.lab}</b>${avg?`<span class="muted"> · ${md==='tr'?r.nt:md==='cv'?r.nb:r.n} วัน</span>`:''}</span>`+r.c.map(c=>{ const v=val(c); if(v==null) return '<span class="bmc empty">–</span>'; const i=Math.min(6,Math.floor(v/(mx||1)*6.99)); return `<span class="bmc" style="background:${ramp[i]};color:${i>=4?'#fff':'#14213d'}">${f(v)}</span>`; }).join('')+`<span class="small"><b>${(()=>{ const v=tot(r); return v==null?'–':f(v); })()}</b></span>`).join('')}</div></div>
+    ${(md==='tr'||md==='cv')&&!rows.some(r=>r.nt)?'<div class="muted small">ยังไม่มี Traffic ของช่วงนี้ · ใส่ได้ที่การ์ด Traffic ด้านล่าง</div>':''}
+    ${(()=>{ if(md==='tr') return ''; const nB=rows.reduce((a,r)=>a+r.n,0), nT=rows.reduce((a,r)=>a+r.nt,0); return nT>nB?`<div class="muted small" style="margin-top:8px">ℹ ${md==='cv'?'Conversion':'ข้อมูลรายชั่วโมง'}ต้องใช้ไฟล์ Raw DATA ที่มีเวลาออกบิล · ช่วงนี้มีครบ ${nB} วัน จาก Traffic ${nT} วัน · อัปไฟล์ Raw ของวันที่ขาด (ทั้งเดือนในไฟล์เดียวได้) แล้วช่องจะเติมเอง</div>`:''; })()}</section>`;
 }
 /* Apple WK of the fiscal quarter, this FY vs last FY */
 function bmWeekly(R,D){
@@ -3485,6 +3488,7 @@ function storeDaily6(D){ const M=D.M, ids=new Set(state.staff.map(p=>p.branch+':
 function paceCard(D){
   const {M,store:S}=D; if(!M.ym) return '<section class="card sec"><div class="empty">ยังไม่มีข้อมูล</div></section>';
   loadLY(M.ym);
+  if(!(S.tgSales>0)) return '<section class="card sec pacecard"><div class="sechead"><div><h2>ยอดขายร้าน</h2><div class="hint">ยังไม่มีเป้าของเดือนนี้</div></div></div></section>';
   const T=S.tgSales, dt=T/M.dim, day=storeDaily6(D), act=S.actSales, pace=M.pace, should=T*pace, behind=should-act;
   const need=M.remain?Math.max(T-act,0)/M.remain:0;
   const LY=lyCache[M.ym]; let lyCum=0, lyN=0; if(LY&&LY.d){ for(let d=1;d<=M.day;d++){ if(LY.d[d]!=null){ lyCum+=LY.d[d]; lyN++; } } }
