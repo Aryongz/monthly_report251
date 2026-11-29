@@ -289,6 +289,10 @@ details.shfair>summary{cursor:pointer;list-style:none}details.shfair>summary::-w
 .pleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .pleg i.hit{background:linear-gradient(180deg,#34d399,#0ea371)}.pleg i.miss{background:linear-gradient(180deg,#ffb36b,#ff7a45)}.pleg i.fut{border:1px dashed rgba(140,150,170,.7)}
 .ptip{font-size:12.5px;color:var(--text-secondary);margin-top:8px;min-height:18px}
+.pb.off{background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(140,150,170,.12) 6px 12px);border-radius:5px;position:relative;cursor:default}
+.pb.off span{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font-size:10px;color:var(--text-muted);letter-spacing:1px}
+.pb.zero{min-height:4px!important;background:var(--text-muted);opacity:.35;border-radius:3px}
+.pleg i.offi{background:rgba(140,150,170,.25)}.pleg i.zero{background:var(--text-muted);opacity:.35}
 
 /* ---- tracker additions ---- */
 /* ---- v5 additions ---- */
@@ -3508,7 +3512,8 @@ function personDaily6(p,M){ const out=new Array(M.dim+1).fill(null);
   return out; }
 function personPace(p,tot,D){ const M=D.M;
   if(!(tot.t>0)) return '<section class="card sec pacecard"><div class="sechead"><div><h2>ยอดขายของฉัน</h2><div class="hint">ยังไม่มีเป้าของเดือนนี้</div></div></div></section>';
-  return paceView({M,T:tot.t,act:tot.a,day:personDaily6(p,M),need:tot.pd,needLbl:'ต้องได้วันทำงานละ',title:`ยอดขายของฉัน · ${TH_MF[M.m-1]}`,gid:'pgP',link:d=>'#d-'+d+'~'+p.id}); }
+  const rosterOk=SC&&SC.ym===M.ym&&SC.codes[String(p.id)];
+  return paceView({M,T:tot.t,act:tot.a,day:personDaily6(p,M),off:d=>{ if(rosterOk){ const k=shKind(p.id,d); return k?!shWork(k):false; } return false; },need:tot.pd,needLbl:'ต้องได้วันทำงานละ',title:`ยอดขายของฉัน · ${TH_MF[M.m-1]}`,gid:'pgP',link:d=>'#d-'+d+'~'+p.id}); }
 function paceView(o){
   const {M,T,act,day,ly:LY}=o, dt=T/M.dim, pace=M.pace, should=T*pace, behind=should-act;
   const need=o.need!=null?o.need:(M.remain?Math.max(T-act,0)/M.remain:0), needLbl=o.needLbl||'ต้องได้วันละ';
@@ -3516,9 +3521,11 @@ function paceView(o){
   const lyOk=lyN>=Math.min(M.day,3)&&lyCum>0, yoy=lyOk?act/lyCum-1:null, ac=T?act/T:0;
   const vals=[]; for(let d=1;d<=M.dim;d++) vals.push(day[d]||0);
   const mx=Math.max(...vals,M.remain?need:0,dt)*1.1||1; const hit=vals.slice(0,M.day).filter(v=>v>=dt).length;
-  let bars=''; for(let d=1;d<=M.dim;d++){ const v=day[d]; const iso=M.ym+'-'+String(d).padStart(2,'0');
+  let bars='', offN=0, zeroN=0; for(let d=1;d<=M.dim;d++){ const v=day[d]; const iso=M.ym+'-'+String(d).padStart(2,'0');
     if(d>M.day){ bars+=`<div class="pb fut" data-h="${M.remain?need/mx*100:0}" data-t="วันที่ ${d} · ${needLbl} ${mB(need)}" style="height:0"></div>`; continue; }
     const ok=(v||0)>=dt, ly=LY&&LY.d&&LY.d[d]!=null?LY.d[d]:null;
+    if(o.off&&!v&&o.off(d)){ offN++; bars+=`<div class="pb off" data-h="100" data-t="${thDate(iso)} · วันหยุด" style="height:0"><span>หยุด</span></div>`; continue; }
+    if(!v){ zeroN++; bars+=`<div class="pb zero" data-d="${iso}" data-l="${o.link(iso)}" data-h="0" data-t="${thDate(iso)} · ไม่มียอด" style="height:0"></div>`; continue; }
     bars+=`<div class="pb ${ok?'hit':'miss'}" data-d="${iso}" data-l="${o.link(iso)}" data-h="${(v||0)/mx*100}" data-t="${thDate(iso)} · ${mB(v||0)} (${fmt((v||0)/dt*100)}% ของเป้าวัน)${ly!=null?' · ปีก่อน '+money(ly):''}" style="height:0"></div>`; }
   const ang=Math.PI*(1-Math.min(pace,1)), big=T>=1e6;
   const chip=!M.remain? (act>=T?`<span class="pchip ok">ปิดเดือน เกินเป้า ${mB(act-T)}</span>`:`<span class="pchip warn">ปิดเดือน ขาดเป้า ${mB(T-act)}</span>`)
@@ -3537,7 +3544,7 @@ function paceView(o){
         ${M.remain?`<div class="psub" style="margin-top:6px">เหลือ ${M.remain} วัน · ${needLbl} <b>${mB(need)}</b></div>`:''}</div></div>
     <div class="pbars">${bars}<div class="ptl" style="bottom:${dt/mx*100}%"><span>เป้าวันละ ${mB(dt)}</span></div></div>
     <div class="paxis"><span>1</span><span>${Math.round(M.dim/4)+1}</span><span>${Math.round(M.dim/2)}</span><span>${Math.round(M.dim*3/4)}</span><span>${M.dim}</span></div>
-    <div class="pleg"><span><i class="hit"></i>ถึงเป้าวัน ${hit} วัน</span><span><i class="miss"></i>ยังไม่ถึง ${M.day-hit} วัน</span>${M.remain?'<span><i class="fut"></i>วันที่เหลือ</span>':''}</div>
+    <div class="pleg"><span><i class="hit"></i>ถึงเป้าวัน ${hit} วัน</span><span><i class="miss"></i>ยังไม่ถึง ${M.day-hit-offN-zeroN} วัน</span>${offN?`<span><i class="offi"></i>หยุด ${offN} วัน</span>`:''}${zeroN?`<span><i class="zero"></i>ไม่มียอด ${zeroN} วัน</span>`:''}${M.remain?'<span><i class="fut"></i>วันที่เหลือ</span>':''}</div>
     <div class="ptip">แตะแท่งเพื่อดูยอดวันนั้น</div></section>`; }
 const shortM=v=>fmt(v/1e6,v>=1e8?1:2), mB=v=>money(v)+(Math.abs(v)>=1e6?'':' บาท');
 function bindPace(el,D,tag){ if(!el) return; const key=(tag||'store')+'|'+D.M.ym+'|'+D.M.day+'|'+Math.round(D.store.actSales), first=!paceAnim[key]; paceAnim[key]=1;
