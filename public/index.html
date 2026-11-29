@@ -588,7 +588,7 @@ body.mgr #logoutBtn{display:inline-flex!important}
       <div class="logo">🎯</div>
       <div>
         <h1>Monthly Target Tracker</h1>
-        <div class="sub" id="brandSub">Studio 7 Mega Bangna · สาขา 251</div>
+        <div class="sub" id="brandSub"></div>
       </div>
     </div>
     <div class="actions">
@@ -687,6 +687,10 @@ body.mgr #logoutBtn{display:inline-flex!important}
     <div class="stab" data-s="tg">
     <div class="form" style="grid-template-columns:repeat(4,1fr)">
       <div class="field"><label>วันที่ยอดขายล่าสุด (ปล่อยว่าง = อัตโนมัติ)</label><input type="number" id="sDay" min="1" max="31" placeholder="อัตโนมัติ"><div class="help" id="sDayHelp"></div></div>
+      <div class="field"><label>ชื่อสาขา (หัวเว็บ / สไลด์)</label><input id="sStoreName" placeholder="เช่น Studio 7 สาขาของคุณ"></div>
+      <div class="field"><label>รหัสสาขา</label><input type="number" id="sBranch" placeholder="เช่น 251"></div>
+      <div class="field"><label>รหัสสาขาในเว็บ CSAT (เลขท้ายลิงก์ branch-report)</label><input type="number" id="sCsat" placeholder="เช่น 52"></div>
+      <div class="field"></div>
       <div class="field"><label>เป้า ATT Cover Plus %</label><input type="number" id="aSmile"></div>
       <div class="field"><label>เป้า MIX 3RD %</label><input type="number" id="aMix"></div>
       <div class="field"><label>เป้า AC+ %</label><input type="number" id="aAc"></div>
@@ -812,7 +816,13 @@ body.mgr #logoutBtn{display:inline-flex!important}
 <script>
 (function(){
 "use strict";
+const STORE_DEF={"name": "Studio 7 Mega Bangna", "code": 251, "csat": 52}, FEAT_BM=true;
 const BASE=JSON.parse(document.getElementById('baseline').textContent);
+/* store identity: set in ⚙ ตั้งค่า (saved with settings) · falls back to the build default */
+function storeCfg(){ const S=(typeof state!=='undefined'&&state&&state.settings)||{}; return {name:S.storeName||STORE_DEF.name||'', code:+S.branchCode||+STORE_DEF.code||0, csat:+S.csatId||+STORE_DEF.csat||0}; }
+function defBranch(){ const c=storeCfg().code; if(c) return c; const n={}; for(const r of (state.rows||[])) n[r[1]]=(n[r[1]]||0)+1; const b=Object.entries(n).sort((a,b)=>b[1]-a[1])[0]; return b?+b[0]:0; }
+function applyBrand(){ if(!FEAT_BM){ const t=document.getElementById('tabBm'); if(t) t.style.display='none'; }
+   const c=storeCfg(), el=document.getElementById('brandSub'); if(el) el.textContent=c.name?c.name+(c.code?' · สาขา '+c.code:''):(c.code?'สาขา '+c.code:'ตั้งชื่อสาขาได้ที่ ⚙ ตั้งค่า'); }
 const DEFAULT_MAP=BASE.map;
 const KEYS=['macU','macS','ipadU','ipadS','iphoneU','iphoneS','awU','awS','smileU','simU','ufundU','pvlU','acU','pencilU','airpodsU','abaS','rdS','serviceS','trueS','insS',
   'smileN','acIphN','acIpdN','acAwN','acMacN','acHpN','xS','cnS']; /* cnS = credit-note amount deducted (positive) */ /* xS = bill sales not counted in any Category */ /* *N = net pieces after returns (for commission) — older rows don't have them */
@@ -902,7 +912,7 @@ function route(){ const h=location.hash.replace('#','');
   if(h==='day') return {v:'day',date:null};
   if(h==='profile') return {v:'profile',id:null};
   if(h==='back') return {v:'back',id:null};
-  if(h==='bm') return {v:'bm'};
+  if(h==='bm') return FEAT_BM?{v:'bm'}:{v:'store'};
   if(/^b\d+$/.test(h)) return {v:'back',id:h.slice(1)};
   if(/^p\d+$/.test(h)) return {v:'profile',id:+h.slice(1)};
   if(/^d-\d{4}-\d{2}-\d{2}$/.test(h)) return {v:'day',date:h.slice(2)};
@@ -943,7 +953,7 @@ let sortKey='ac', sortDir=-1, q='';
 /* scroll a horizontal strip so the chip is centred — never moves the page itself */
 function centerX(box,el){ if(!box||!el) return; let c=box; while(c&&c!==document.body&&c.scrollWidth<=c.clientWidth+1) c=c.parentElement; if(!c||c===document.body) return;
   const br=c.getBoundingClientRect(), er=el.getBoundingClientRect(); c.scrollLeft+=er.left-br.left-(c.clientWidth-er.width)/2; }
-function render(){
+function render(){ applyBrand();
   if(viewYm&&route().v==='profile'){ restoreLive(); renderMonthSel(); }
   const D=computeAll(), {M}=D, R=route();
   for(const [v,id] of [['store','Store'],['people','People'],['day','Day'],['profile','Profile'],['back','Back'],['bm','Bm']]){ $('#v'+id).classList.toggle('on',R.v===v); $('#tab'+id).classList.toggle('on',R.v===v); }
@@ -1252,7 +1262,7 @@ function summarizeMonth(ym,rows,tgMap,staffList,source){
   const team={n:L.length,med:{fcp:median(L.map(o=>o.fcp)),smile:median(L.map(o=>o.att.smile)),mix:median(L.map(o=>o.att.mix)),aba:median(L.map(o=>o.cat.aba.fcp)),cons:median(L.map(o=>o.cons))}};
   return {sv:2,ym,dim,last,updatedAt:Date.now(),source:source||'',staff,team};
 }
-const staffLite=list=>list.map(p=>({id:p.id,name:p.name,pos:p.pos||'',branch:p.branch||251}));
+const staffLite=list=>list.map(p=>({id:p.id,name:p.name,pos:p.pos||'',branch:p.branch||defBranch()}));
 const tgMapOf=list=>Object.fromEntries(list.map(p=>[p.id,p.tg||{}]));
 async function postMonth(ym,rows,tgMap,staffList,source,x){
   const summary=summarizeMonth(ym,rows,tgMap,staffList,source);
@@ -2500,6 +2510,7 @@ function staffRows(){
 }
 const ATT_IN={smile:'#aSmile',mix:'#aMix',ac:'#aAc',sim:'#aSim',ufund:'#aUfund',pvl:'#aPvl',pencil:'#aPencil'};
 $('#openSettings').onclick=()=>{ const S=state.settings; const M=monthInfo();
+  $('#sStoreName').value=S.storeName||STORE_DEF.name||''; $('#sBranch').value=S.branchCode||STORE_DEF.code||''; $('#sCsat').value=S.csatId||STORE_DEF.csat||'';
   $('#sDay').value=S.dayOverride||''; $('#sDayHelp').textContent=M.last?`อัตโนมัติ = ${+M.last.slice(8)} (วันล่าสุดในข้อมูล) · เดือนนี้มี ${M.dim} วัน`:'';
   for(const [k,sel] of Object.entries(ATT_IN)) $(sel).value=Math.round(((S.att||{})[k]||0)*1000)/10;
   draftStaff=state.staff.map(p=>({...p,tg:{...(p.tg||{})}})); staffRows(); initExtraSettings(); showSetTab(setTab); $('#setScrim').classList.add('on'); loadAdminExtras(); };
@@ -2509,12 +2520,12 @@ $('#openMap2').onclick=()=>openMapEditor(); $('#boAdd').onclick=()=>{ draftBack.
 $('#pinSave').onclick=()=>savePin(false); $('#pinClear').onclick=()=>savePin(true); $('#pinInp').onkeydown=e=>{ if(e.key==='Enter') savePin(false); };
 $('#mgrAdd').onclick=async()=>{ const name=$('#mgrName').value.trim(), key=$('#mgrKey').value; try{ await api('managers',{method:'POST',body:{name,key}},'admin'); $('#mgrName').value=''; $('#mgrKey').value=''; toast('เพิ่มหัวหน้าร้านแล้ว'); loadAdminExtras(); }catch(e){ toast('เพิ่มไม่สำเร็จ: '+e.message); } };
 $('#fillAll').onclick=()=>{ document.querySelectorAll('[data-all]').forEach(inp=>{ const v=String(inp.value).replace(/,/g,''); if(v==='') return; draftStaff.forEach(p=>{ p.tg=p.tg||{}; p.tg[inp.dataset.all]=+v||0; }); }); staffRows(); };
-$('#addStaff').onclick=()=>{ const b=draftStaff[0]?draftStaff[0].branch:251; draftStaff.push({branch:b,id:'',pos:'PIA',name:'',tg:{}}); staffRows(); };
-$('#addFromData').onchange=e=>{ const id=+e.target.value; if(!id) return; const r=state.rows.find(r=>r[2]===id); draftStaff.push({branch:r?r[1]:251,id,pos:'PIA',name:state.names[id]||String(id),tg:{}}); staffRows(); };
+$('#addStaff').onclick=()=>{ const b=draftStaff[0]?draftStaff[0].branch:defBranch(); draftStaff.push({branch:b,id:'',pos:'PIA',name:'',tg:{}}); staffRows(); };
+$('#addFromData').onchange=e=>{ const id=+e.target.value; if(!id) return; const r=state.rows.find(r=>r[2]===id); draftStaff.push({branch:r?r[1]:defBranch(),id,pos:'PIA',name:state.names[id]||String(id),tg:{}}); staffRows(); };
 $('#saveSettings').onclick=async()=>{
   const att={}; for(const [k,sel] of Object.entries(ATT_IN)) att[k]=(+$(sel).value||0)/100;
-  const d=+$('#sDay').value; state.settings={...state.settings,dayOverride:d>0?d:null,att}; collectExtraSettings();
-  state.staff=draftStaff.filter(p=>p.id!==''&&p.name!=='').map(p=>({...p,id:+p.id,branch:+p.branch||251}));
+  const d=+$('#sDay').value; state.settings={...state.settings,dayOverride:d>0?d:null,att,storeName:$('#sStoreName').value.trim().slice(0,80),branchCode:+$('#sBranch').value||null,csatId:+$('#sCsat').value||null}; collectExtraSettings();
+  state.staff=draftStaff.filter(p=>p.id!==''&&p.name!=='').map(p=>({...p,id:+p.id,branch:+p.branch||defBranch()}));
   $('#setScrim').classList.remove('on'); render(); const ok=await save('บันทึกเป้าและการตั้งค่าแล้ว'); if(ok) syncCurrentMonth(); };
 
 /* photos */
@@ -2540,7 +2551,7 @@ const drop=$('#drop');
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
 drop.addEventListener('drop',e=>{ handleFiles([...e.dataTransfer.files]); });
 $('#file').onchange=e=>{ handleFiles([...e.target.files]); e.target.value=''; };
-async function handleFiles(fs){ const tr=fs.filter(isTrafficFile), ot=fs.filter(f=>!isTrafficFile(f));
+async function handleFiles(fs){ const tr=FEAT_BM?fs.filter(isTrafficFile):[], ot=fs.filter(f=>!tr.includes(f));
   for(const f of ot) await handleFile(f);
   if(tr.length){ try{ if(!isMgrRole()) throw new Error('ต้องเข้าสู่ระบบก่อน'); if(!bmData) await loadBM(true); const ds=await handleTrafficFiles(tr); if(!ot.length) status('ok','✓ บันทึก Traffic '+ds.length+' วันแล้ว · ดูในแท็บ BM'); }catch(e){ status('err','✕ Traffic: '+esc(e.message||e)); } } }
 function status(cls,msg){ const s=$('#upStatus'); s.className='status on '+cls; s.innerHTML=msg; }
@@ -2568,7 +2579,7 @@ function readTG(wb){
   if(c.id<0) return null; const out=[];
   for(let i=1;i<a.length;i++){ const r=a[i]; const id=num(r[c.id]); if(!id) continue;
     const tg={}; let any=false; for(const k of TGK){ const v=c[k]>=0?num(r[c[k]]):0; tg[k]=Math.round(v*100)/100; if(v) any=true; }
-    if(!any) continue; out.push({branch:c.br>=0?num(r[c.br])||251:251,id,name:String(r[c.name]||id).trim(),pos:c.pos>=0?String(r[c.pos]||'').trim():'',tg}); }
+    if(!any) continue; out.push({branch:c.br>=0?num(r[c.br])||defBranch():defBranch(),id,name:String(r[c.name]||id).trim(),pos:c.pos>=0?String(r[c.pos]||'').trim():'',tg}); }
   return out.length?out:null;
 }
 /* ---------- parse → compact raw lines (kept in memory so Category fixes can be re-applied without re-uploading) ---------- */
@@ -2670,7 +2681,7 @@ async function handleFile(f){
     let msg=[], upd=false, BX=null, bmM=null;
     const applyTG=list=>{ const old=new Map(state.staff.map(p=>[String(p.id),p])); state.staff=list.map(t=>{ const o=old.get(String(t.id)); return o? {...o,tg:t.tg,name:o.name||t.name,pos:t.pos||o.pos} : t; }); };
     if(aoa){
-      const P=parseData(aoa); if(P.fileMap) state.settings.catMapFile=P.fileMap; try{ BX=bmExtract(aoa); }catch(e){ console.warn('bm extract',e); }
+      const P=parseData(aoa); if(P.fileMap) state.settings.catMapFile=P.fileMap; if(FEAT_BM) try{ BX=bmExtract(aoa); }catch(e){ console.warn('bm extract',e); }
       lastParsed={raw:P.raw,tg,fname:f.name,merge:$('#mergeChk').checked};
       const A=aggregateRaw(P.raw,effMap()); let rows=A.rows; const names=P.names, n=P.raw.length, bad=P.bad;
       lastCheck=A.check; state.settings.lastCheck=compactCheck(A.check,f.name); if(A.check.cn) state.cnMatch=A.check.cn;
@@ -2688,7 +2699,7 @@ async function handleFile(f){
     if(tg&&upd) msg.push(`อัปเดตเป้าจากชีต TG ${tg.length} คน`);
     render();
     const ok=upd? await save() : true;
-    if(aoa&&(BX||bmM)) await bmPush(BX,bmM);
+    if(FEAT_BM&&aoa&&(BX||bmM)) await bmPush(BX,bmM);
     if(ok&&upd&&!aoa) await syncCurrentMonth();
     let rmsg=''; if(ok&&upd&&rosterCfg().url){ status('busy','⏳ กำลังดึงตารางงานจาก Google Sheet…'); try{ const R=await syncRoster(); rmsg=' · ดึงตารางงานแล้ว ('+R.tabs.join(', ')+')'; }catch(e){ rmsg=' · <span class="st b">ดึงตารางงานไม่สำเร็จ: '+esc(e.message)+'</span>'; } }
     status('ok','✓ '+msg.join(' · ')+(ok?' · บันทึกขึ้นเซิร์ฟเวอร์แล้ว ทุกคนที่เปิดลิงก์จะเห็นข้อมูลนี้':' · <b>ยังไม่ได้บันทึกขึ้นเซิร์ฟเวอร์</b>')+rmsg);
@@ -3250,7 +3261,7 @@ async function buildDeck(){
     const red={color:'8C1D16',fill:{color:'F6C9C4'}}, grn={color:'20501A',fill:{color:'CFE8C3'}}, gr=v=>v>=0?grn:red;
     const on=k=>!bmUI.off[k];
     const MONTHS=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-    if(on('cover')){ const s=P.addSlide(); s.addText('Store Review '+MONTHS[m-1]+' '+y,{x:0.8,y:2.6,w:11,h:1.1,fontSize:48,bold:true,fontFace:FONT}); s.addText('ID251 : Studio7 Mega Bangna',{x:0.8,y:3.7,w:11,h:0.6,fontSize:24,bold:true,fontFace:FONT,color:'333333'}); }
+    if(on('cover')){ const s=P.addSlide(); s.addText('Store Review '+MONTHS[m-1]+' '+y,{x:0.8,y:2.6,w:11,h:1.1,fontSize:48,bold:true,fontFace:FONT}); s.addText((storeCfg().code?'ID'+storeCfg().code+' : ':'')+(storeCfg().name||''),{x:0.8,y:3.7,w:11,h:0.6,fontSize:24,bold:true,fontFace:FONT,color:'333333'}); }
     const monthly=[...Array(12)].map((_,i)=>{ const a0=`${yr}-${String(i+1).padStart(2,'0')}-01`; if(a0>L) return {a:null,b:null}; let b0=`${yr}-${String(i+1).padStart(2,'0')}-${String(new Date(Date.UTC(yr,i+1,0)).getUTCDate()).padStart(2,'0')}`; if(b0>L) b0=L;
       const A=bmAgg(a0,b0,D), B=bmAgg(dYear(a0,-1),dYear(b0,-1),D); return {a:A.catDays?A.six:null,b:B.catDays?B.six:null}; });
     if(on('yoy')){ const s=P.addSlide(); title(s,'YOY Performance',`${yr-1} vs ${yr}`);
@@ -3340,7 +3351,7 @@ function bindBM(){
 /* =====================================================================
    v18 — NPS from CSAT (bookmarklet → postMessage → save) + store pace card
    ===================================================================== */
-const CSAT_ORIGIN='https://backoffice-csat.com7.in', CSAT_PAGE=CSAT_ORIGIN+'/portal/branch-report/52';
+const CSAT_ORIGIN='https://backoffice-csat.com7.in'; const csatPage=()=>storeCfg().csat?CSAT_ORIGIN+'/portal/branch-report/'+storeCfg().csat:CSAT_ORIGIN+'/portal';
 let npsData=null, npsLoading=false, npsPending=null, npsSel=null;
 async function loadNPS(force){ if(npsLoading||(npsData&&!force)) return; npsLoading=true;
   try{ const r=await fetch('/api/nps',{cache:'no-store'}); if(r.ok){ npsData=await r.json(); npsData.months=npsData.months||{}; } }catch(e){}
@@ -3410,10 +3421,10 @@ function npsPersonCard(p,D){
 
 /* ---------- manager: bookmarklet + paste fallback ---------- */
 function npsBookmarklet(){
-  const SITE=location.origin;
-  const code=`(async()=>{const SITE=${JSON.stringify(SITE)};if(!/csat\\.com7\\.in$/.test(location.hostname)){alert('เปิดหน้าเว็บ CSAT (backoffice-csat.com7.in) ก่อน แล้วค่อยกดบุ๊กมาร์กนี้');return}
+  const SITE=location.origin, BR=String(storeCfg().csat||'');
+  const code=`(async()=>{const SITE=${JSON.stringify(SITE)},DEFBR=${JSON.stringify(BR)};if(!/csat\\.com7\\.in$/.test(location.hostname)){alert('เปิดหน้าเว็บ CSAT (backoffice-csat.com7.in) ก่อน แล้วค่อยกดบุ๊กมาร์กนี้');return}
 const tk=localStorage.getItem('token');if(!tk){alert('ยังไม่ได้เข้าสู่ระบบ CSAT');return}
-const br=(location.pathname.match(/branch-report\\/(\\d+)/)||[])[1]||'52';const n=new Date(),p2=x=>String(x).padStart(2,'0');
+const br=(location.pathname.match(/branch-report\\/(\\d+)/)||[])[1]||DEFBR;if(!br){alert('เปิดหน้ารายงานสาขา (Branch Report) ของสาขาใน CSAT ก่อน แล้วค่อยกดบุ๊กมาร์ก');return}const n=new Date(),p2=x=>String(x).padStart(2,'0');
 let ym=prompt('ดึง NPS เดือนไหน (ปี ค.ศ.-เดือน)',n.getFullYear()+'-'+p2(n.getMonth()+1));if(!ym)return;ym=ym.trim();if(!/^\\d{4}-\\d{2}$/.test(ym)){alert('รูปแบบเดือนไม่ถูกต้อง เช่น 2026-11');return}
 const w=window.open(SITE+'/#npsin','mt_npsin');
 const box=document.createElement('div');box.style.cssText='position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:320px;background:#14213d;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)';document.body.appendChild(box);const say=t=>{box.textContent=t};
@@ -3437,7 +3448,7 @@ function npsSetup(){
   const bm=npsBookmarklet(), g=npsGoal();
   const s=npsModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">🔄 อัปเดต NPS</h2><button class="btn sm ghost" id="npsX">ปิด</button></div>
     <ol class="npssteps">
-      <li><b>เปิดหน้าเว็บ CSAT</b> แล้วเข้าสู่ระบบตามปกติ (กรอก OTP เอง)<br><a class="btn sm" href="${CSAT_PAGE}" target="_blank" rel="noopener">เปิดเว็บ CSAT ↗</a></li>
+      <li><b>เปิดหน้าเว็บ CSAT</b> แล้วเข้าสู่ระบบตามปกติ (กรอก OTP เอง)<br><a class="btn sm" href="${csatPage()}" target="_blank" rel="noopener">เปิดเว็บ CSAT ↗</a></li>
       <li><b>กดบุ๊กมาร์ก “📥 ส่ง NPS”</b> ในหน้าเว็บ CSAT → เลือกเดือน → ระบบดึงข้อมูลร้านและรายคน แล้วเปิดหน้านี้ให้กดบันทึก</li>
     </ol>
     <details class="npsbk"><summary>ยังไม่มีบุ๊กมาร์ก? ตั้งครั้งเดียว</summary>
@@ -3480,7 +3491,7 @@ if(location.hash==='#npsin') history.replaceState(null,'',location.pathname+loca
 
 /* ---------- store pace card: gauge + daily bars (orange → green) + last year ---------- */
 const lyCache={}; let paceAnim={};
-async function loadLY(ym){ if(!ym||lyCache[ym]!==undefined) return; lyCache[ym]=null;
+async function loadLY(ym){ if(!FEAT_BM||!ym||lyCache[ym]!==undefined) return; lyCache[ym]=null;
   try{ const r=await fetch('/api/ly?ym='+ym); if(r.ok){ lyCache[ym]=await r.json(); if(route().v==='store') render(); } }catch(e){} }
 function storeDaily6(D){ const M=D.M, ids=new Set(state.staff.map(p=>p.branch+':'+p.id)); internIds().forEach(i=>{ for(const r of state.rows) if(String(r[2])===i) ids.add(r[1]+':'+r[2]); });
   const out=new Array(M.dim+1).fill(null);
@@ -3534,6 +3545,7 @@ function bindPace(el,D,tag){ if(!el) return; const key=(tag||'store')+'|'+D.M.ym
   el.querySelectorAll('.pb').forEach(b=>{ b.onclick=()=>{ el.querySelectorAll('.pb.sel').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
     tip.innerHTML=esc(b.dataset.t)+(b.dataset.l?` · <a href="${b.dataset.l}">ดูวันนั้น ›</a>`:''); }; });
   const arc=el.querySelector('.parc'), num=el.querySelector('.pgnum'), bs=[...el.querySelectorAll('.pb')];
+  if(!arc||!num) return;
   if(!first||matchMedia('(prefers-reduced-motion: reduce)').matches){ bs.forEach(b=>b.style.height=b.dataset.h+'%'); return; }
   arc.setAttribute('stroke-dashoffset',283); bs.forEach(b=>b.style.height='0');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ arc.style.transition='stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)'; arc.setAttribute('stroke-dashoffset',283*(1-arc.dataset.p));
