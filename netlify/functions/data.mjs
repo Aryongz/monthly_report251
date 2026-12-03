@@ -24,7 +24,10 @@ import crypto from "node:crypto";
     POST /api/bm/traffic           {days:{date:{h:[12]}|{t}|null}}
     POST /api/bm/rep               report inputs (NPS, actions …)
     POST /api/nps                  {ym, from, to, store, staff} | {goal} | {del:ym}
+    POST /api/inc/list             incentive list from the promotion site {key,title,items:[[code,inc,start,end,name,cat]]} | {del}
+    GET  /api/inc/calc?ym=&id=     incentive per seller (staff: own only)
   Admin only
+    POST /api/inc/sku              per-SKU sales lines from uploads {months:{ym:{day:[[officer,code,qty]]}}}
     POST /api/bm/dx                {d:{date:{…}}, m:{ym:{…}}}  daily store archive from uploads
     POST /api/data, /api/photo, DELETE /api/photo
     POST /api/months               {months:[{ym, rows, tg, staff, summary, source}]}
@@ -259,6 +262,69 @@ export default async (req) => {
     const txt = JSON.stringify(b); if (txt.length > 50000) return json({ error: "too large" }, 413);
     await store.setJSON("bm_rep", b);
     return json({ ok: true });
+  }
+
+  // ----- Incentive: lists sent from the Com7 promotion site + per-SKU sales lines from each upload -----
+  if (route === "inc/list" && method === "POST") {
+    if (!isMgr) return json({ error: "forbidden" }, 403);
+    const txt = await req.text(); if (txt.length > 900000) return json({ error: "too large" }, 413);
+    let b; try { b = JSON.parse(txt); } catch { return json({ error: "bad json" }, 400); }
+    const L = await getJ("inc_lists", { lists: {} }); L.lists = L.lists || {};
+    if (b && b.del) delete L.lists[String(b.del)];
+    else {
+      const key = String((b && b.key) || "").replace(/[^\w-]/g, "").slice(0, 40);
+      if (!key || !Array.isArray(b.items)) return json({ error: "bad data" }, 400);
+      const items = {};
+      for (const r of b.items) {
+        if (!Array.isArray(r)) continue;
+        const code = String(r[0] || "").trim(), inc = +r[1], st = String(r[2] || ""), en = String(r[3] || "");
+        if (!code || !(inc > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(st) || !/^\d{4}-\d{2}-\d{2}$/.test(en)) continue;
+        (items[code] = items[code] || []).push([inc, st, en, String(r[4] || "").slice(0, 90), String(r[5] || "").slice(0, 40)]);
+      }
+      L.lists[key] = { key, title: String(b.title || key).slice(0, 80), at: Date.now(), by: w.name, n: Object.keys(items).length, items };
+      const keys = Object.values(L.lists).sort((a, c) => c.at - a.at).map((x) => x.key);
+      for (const k of keys.slice(6)) delete L.lists[k];
+    }
+    await store.setJSON("inc_lists", L);
+    return json({ ok: true, lists: Object.values(L.lists).map(({ items, ...m }) => m) });
+  }
+  if (route === "inc/sku" && method === "POST") {
+    if (!isAdmin) return json({ error: "forbidden" }, 403);
+    const b = await body();
+    if (!b || typeof b.months !== "object") return json({ error: "bad data" }, 400);
+    for (const [ym, days] of Object.entries(b.months)) {
+      if (!YM.test(ym) || typeof days !== "object") continue;
+      const cur = await getJ("inc_sku_" + ym, { d: {} });
+      if (b.replace) cur.d = {};
+      for (const [d, lines] of Object.entries(days)) if (/^\d{1,2}$/.test(d) && Array.isArray(lines)) cur.d[d] = lines.slice(0, 5000);
+      cur.at = Date.now();
+      await store.setJSON("inc_sku_" + ym, cur);
+    }
+    return json({ ok: true });
+  }
+  if (route === "inc/calc" && method === "GET") {
+    const ym = url.searchParams.get("ym") || "";
+    if (!YM.test(ym)) return json({ error: "bad ym" }, 400);
+    let only = url.searchParams.get("id");
+    if (!isMgr) { if (w.role !== "staff") return json({ error: "forbidden" }, 403); only = String(w.staffId); }
+    const [L, S] = await Promise.all([getJ("inc_lists", { lists: {} }), getJ("inc_sku_" + ym, { d: {} })]);
+    const lists = Object.values(L.lists || {});
+    const rate = (code, date) => { let best = null;
+      for (const l of lists) for (const e of (l.items[code] || [])) if (date >= e[1] && date <= e[2] && (!best || e[0] > best[0])) best = e;
+      return best; };
+    const people = {};
+    for (const [d, lines] of Object.entries(S.d || {})) {
+      const date = ym + "-" + String(d).padStart(2, "0");
+      for (const [o, code, q] of lines) {
+        if (only && String(o) !== String(only)) continue;
+        const e = rate(String(code), date); if (!e) continue;
+        const P = people[o] || (people[o] = { tot: 0, q: 0, items: {} });
+        const it = P.items[code] || (P.items[code] = { n: e[3], c: e[4], q: 0, amt: 0, r: e[0], cn: 0 });
+        it.q += q; it.amt += q * e[0]; if (q < 0) it.cn += -q; P.tot += q * e[0]; P.q += q;
+      }
+    }
+    for (const P of Object.values(people)) P.items = Object.entries(P.items).map(([code, v]) => ({ code, ...v })).filter((v) => v.q !== 0 || v.cn).sort((a, c) => c.amt - a.amt);
+    return json({ ym, at: S.at || null, lists: lists.map(({ items, ...m }) => m), people });
   }
 
   // ----- NPS from the CSAT back office (sent by the manager's bookmarklet; overwritten per month) -----
