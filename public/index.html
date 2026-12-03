@@ -293,6 +293,12 @@ details.shfair>summary{cursor:pointer;list-style:none}details.shfair>summary::-w
 .pb.off span{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font-size:10px;color:var(--text-muted);letter-spacing:1px}
 .pb.zero{min-height:4px!important;background:var(--text-muted);opacity:.35;border-radius:3px}
 .pleg i.offi{background:rgba(140,150,170,.25)}.pleg i.zero{background:var(--text-muted);opacity:.35}
+/* incentive */
+.incchips{margin:0}.incchips button{font-size:12.5px}
+.incbig{font-size:15px;color:var(--text-secondary);margin:2px 0 10px}.incbig .num{font-size:30px;font-weight:600;color:var(--text-primary);letter-spacing:-.5px}.incbig small{margin-left:6px;color:var(--text-muted)}
+.incitems{display:flex;flex-direction:column;gap:2px}.incit{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;border-top:1px solid var(--line)}.incit b{font-weight:600}
+.incboxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.incbox{background:var(--surface-2);border-radius:12px;padding:8px 10px}.incbox span{display:block;font-size:11.5px;color:var(--text-muted)}.incbox b{font-size:19px;font-weight:600}.incbox small{display:block;font-size:11.5px;color:var(--text-secondary)}
 
 /* ---- tracker additions ---- */
 /* ---- v5 additions ---- */
@@ -1494,7 +1500,7 @@ function renderProfile(D,R){
   let id=R.id;
   if(!isMgrRole()) id=staffAuth.id;
   if(isMgrRole()&&id==null){ el.innerHTML=mgrOverview(D); bindOverview(); return; }
-  el.innerHTML=profilePage(D,id); bindProfile(id);
+  el.innerHTML=profilePage(D,id); bindProfile(id); bindInc();
 }
 function loginCard(title,hint){
   return `<section class="card sec loginCard">
@@ -1546,6 +1552,7 @@ function mgrOverview(D){
   ${rosterPlanner()}
   ${shiftFairCard(D)}
   ${mgrCommTable(rows)}
+  ${incMgrTable()}
   <section class="card sec" style="margin-top:12px">
     <div class="sechead"><div><h2>โปรไฟล์พนักงานทั้งหมด</h2><div class="hint">OVR = คะแนนเฉลี่ย 6 ด้านในช่วง ${profPeriod>=99?'ทั้งหมด':profPeriod+' เดือนล่าสุด'} · คลิกเพื่อเปิดแฟ้ม</div></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${periodChips()}<input class="search" id="profQ" placeholder="ค้นหาชื่อ / รหัส" value="${esc(profMgrQ)}"></div></div>
@@ -1560,13 +1567,13 @@ function mgrCommTable(rows){
   const L=rows.map(r=>{ const m=r.ms.find(x=>x.ym===lastYm); return m?{p:r.p,C:commOf(m.me,lastYm),m}:null; }).filter(Boolean).sort((a,b)=>b.C.total-a.C.total);
   if(!L.length) return ''; const ip=L[0].m.last<L[0].m.dim;
   return `<section class="card sec" style="margin-top:12px"><div class="sechead"><div><h2>💰 ค่าคอมมิชชั่น PIA ประมาณการ · ${ymLong(lastYm)}</h2><div class="hint">เห็นเฉพาะหัวหน้าร้านและผู้ดูแล · พนักงานเห็นของตัวเองในโปรไฟล์ · ยังไม่รวม Incentive PIA และ NPI</div></div></div>
-    <div class="tablewrap"><table style="min-width:${560+COMM_CATS.length*70}px"><thead><tr><th class="l">พนักงาน</th>${COMM_CATS.map(c=>`<th>${c[1]}</th>`).join('')}<th>Cover+</th><th>AppleCare</th><th>รวมตอนนี้</th>${ip?'<th>ถ้าขายตามอัตราเดิม</th>':''}</tr></thead><tbody>
-    ${L.map(x=>`<tr data-id="${x.p.id}"><td class="l"><div class="person">${avatar(x.p)}<div class="who"><b>${esc(x.p.name)}</b><small>${esc(x.p.id)}</small></div></div></td>${x.C.rows.map(r=>`<td class="num ${r.amt?'':'zero'}">${r.set?(r.amt?fmt(r.amt):'0'):'–'}</td>`).join('')}<td class="num">${x.C.cp.rate!=null?fmt(x.C.cp.amt):'–'}</td><td class="num">${fmt(x.C.ac.reduce((s,a)=>s+a.amt,0))}</td><td class="num"><b>${fmt(x.C.total)}</b></td>${ip?`<td class="num muted">${fmt(x.C.totalFC)}</td>`:''}</tr>`).join('')}</tbody></table></div></section>`;
+    <div class="tablewrap"><table style="min-width:${560+COMM_CATS.length*70}px"><thead><tr><th class="l">พนักงาน</th>${COMM_CATS.map(c=>`<th>${c[1]}</th>`).join('')}<th>รวมตอนนี้</th>${ip?'<th>ถ้าขายตามอัตราเดิม</th>':''}</tr></thead><tbody>
+    ${L.map(x=>`<tr data-id="${x.p.id}"><td class="l"><div class="person">${avatar(x.p)}<div class="who"><b>${esc(x.p.name)}</b><small>${esc(x.p.id)}</small></div></div></td>${x.C.rows.map(r=>`<td class="num ${r.amt?'':'zero'}">${r.set?(r.amt?fmt(r.amt):'0'):'–'}</td>`).join('')}<td class="num"><b>${fmt(x.C.total)}</b></td>${ip?`<td class="num muted">${fmt(x.C.totalFC)}</td>`:''}</tr>`).join('')}</tbody></table></div></section>`;
 }
 function periodChips(){ return `<div class="chips" id="perChips">${[[3,'3 เดือน'],[6,'6 เดือน'],[12,'12 เดือน'],[99,'ทั้งหมด']].map(([v,l])=>`<button data-v="${v}" class="${profPeriod==v?'on':''}">${l}</button>`).join('')}</div>`; }
 function bindPeriod(){ document.querySelectorAll('#perChips button').forEach(b=>b.onclick=()=>{ profPeriod=+b.dataset.v; LS.set('mt_period',profPeriod); render(); }); }
 function bindOverview(){
-  bindPeriod(); bindCoach(); bindShifts(); $('#profReload').onclick=()=>loadProfiles(true);
+  bindPeriod(); bindCoach(); bindShifts(); bindInc(); $('#profReload').onclick=()=>loadProfiles(true);
   document.querySelectorAll('#profileBody .warnrow[data-id], #profileBody .pcard[data-id], #profileBody tr[data-id]').forEach(el=>el.onclick=()=>{ location.hash='p'+el.dataset.id; });
   const q=$('#profQ'); q.oninput=()=>{ profMgrQ=q.value.trim().toLowerCase(); const pos=q.selectionStart; render(); const q2=$('#profQ'); q2.focus(); q2.setSelectionRange(pos,pos); };
 }
@@ -1605,7 +1612,7 @@ function profilePage(D,id){
       ${lastM&&lastM.me.rank?`<div style="margin-top:8px"><span class="chip ${lastM.me.rank<=3?'g':''}">อันดับ ${lastM.me.rank}/${lastM.team.n} · ${ymLong(lastM.ym)}</span></div>`:''}</div></div>
     <div class="sc-ovr" style="${tier?`--tc:${tier.c}`:''}"><div class="big">${ovr!=null?ovr:'–'}</div><div class="lbl">OVR</div>${tier?`<div class="tier">${tier.i} ${tier.t}</div>`:''}<div class="muted small">ค่าเฉลี่ย ${profPeriod>=99?'ทั้งหมด':profPeriod+' เดือนล่าสุด'}</div></div>
   </section>`;
-  h+=commCard(id,ms);
+  h+=commCard(id,ms); h+=incCard(id);
   if(!ms.length){ h+=`<section class="card sec empty" style="margin-top:12px">ยังไม่มีประวัติรายเดือน — ข้อมูลจะเริ่มสะสมเมื่อผู้ดูแลอัปโหลดยอดขาย</section>`; }
   else {
     h+=`<div class="grid2">
@@ -1935,10 +1942,9 @@ function commOf(o,ym){
     let next=null; if(T.next&&t){ const need=Math.max(T.next[0]/100*t-av,0); next={th:T.next[0],need,gain:(av+need)*T.next[1]/100-amt}; }
     rows.push({k,l,t,a:av,ach,amt,amtFC,fcP,cur:T.cur,next,set:T.any,noTg:!t,L:ladderCalc(tiers,t,av,1,fcf0)}); total+=amt; totalFC+=amtFC; }
   const pieces=a.smileN!=null&&a.smileN!==0?a.smileN:(a.smileU||0); const cpRate=cfg&&cfg.cp!=null&&cfg.cp!==''?+cfg.cp:null;
-  const cp={pieces,rate:cpRate,amt:cpRate!=null?pieces*cpRate:0}; total+=cp.amt;
-  const fcf=(o.fcf)||(o.ac&&o.fcp?o.fcp/o.ac:1); totalFC+=cp.amt*(isFinite(fcf)&&fcf>0?fcf:1);
+  const cp={pieces,rate:cpRate,amt:cpRate!=null?pieces*cpRate:0};   /* Cover+ / AppleCare are shown in the Incentive card, not in this total */
   const hasAcSplit=AC_T.some(([k])=>a[k]!=null);
-  const ac=AC_T.map(([k,l,t])=>{ const r=cfg&&cfg.ac&&cfg.ac[t]!=null&&cfg.ac[t]!==''?+cfg.ac[t]:null; const n=+a[k]||0; const amt=r!=null?n*r:0; total+=amt; totalFC+=amt*(isFinite(fcf)&&fcf>0?fcf:1); return {k,l,n,rate:r,amt}; });
+  const ac=AC_T.map(([k,l,t])=>{ const r=cfg&&cfg.ac&&cfg.ac[t]!=null&&cfg.ac[t]!==''?+cfg.ac[t]:null; const n=+a[k]||0; const amt=r!=null?n*r:0; return {k,l,n,rate:r,amt}; });
   return {cfg,rows,cp,ac,hasAcSplit,total,totalFC};
 }
 function liveCat(p){ const o={}; CATS.forEach(c=>{ const t=+(p.tg||{})[c.k]||0, av=p.a[c.a]; o[c.k]={t,a:av,fcp:t?av*p.fcf/t:0}; }); return o; }
@@ -2080,8 +2086,8 @@ function commCard(id,ms){
     ${inProg?`<div class="sumcard"><div class="l">ถ้าขายตามอัตราเดิมถึงสิ้นเดือน</div><div class="v num">${fmt(C.totalFC)}<small>บาท</small></div><div class="f">คิดจาก FC ของแต่ละ Category</div></div>`:''}
     <div class="commlink"><a class="btn sm" href="#s${esc(id)}">🎯 วางแผนปิดยอด ›</a><div class="muted small">ตั้ง % ที่อยากปิด แล้วดูว่าต้องขายอีกเท่าไหร่</div></div></div>
     <div class="ladgrid">${C.rows.map(r=>ladderCard({title:r.l,L:r.L,fc:inProg})).join('')}
-    ${flatCard('Cover Plus',C.cp.rate!=null?C.cp.amt:null,`${fmt(C.cp.pieces)} ชิ้น${C.cp.rate!=null?` · ขายเพิ่ม 1 ชิ้น +${fmt(C.cp.rate)} ฿`:' · ยังไม่ได้ตั้ง Rate'}`)}
-    ${flatCard('AppleCare',C.hasAcSplit?C.ac.reduce((s,x)=>s+x.amt,0):null,C.hasAcSplit?(C.ac.filter(x=>x.n).map(x=>`${x.l.replace('AppleCare ','')} ${fmt(x.n)} ชิ้น${x.rate!=null?` (+${fmt(x.rate)} ฿/ชิ้น)`:''}`).join(' · ')||'ยังไม่มี'):'อัปไฟล์ใหม่เพื่อแยกประเภท')}</div>
+</div>
+  <div class="muted small" style="margin-top:8px">Cover Plus และ AppleCare ย้ายไปอยู่ในการ์ด 🎁 Incentive ด้านล่าง</div>
   <div class="muted small" style="margin-top:10px">⚠ ประมาณการจากยอดในระบบ ยังไม่รวม Incentive PIA, NPI และรายการหัก · ยอดจริงตามใบแจ้งค่าคอมฯ ของบริษัท</div></section>`;
   return h;
 }
@@ -2103,7 +2109,7 @@ function backPage(p,D){
   const M=D.M, C=backCalc(p,D), inProg=!!M.remain;
   let h=`<section class="card sec"><div class="sechead"><div><h2>🧾 ${esc(p.name)} <span class="muted small">${esc(p.id)} · ${esc(p.pos)}</span></h2><div class="hint">${C.intern?'ค่าคอมฯ จากยอดขายของคุณเอง · ได้ตั้งแต่บาทแรก':'ค่าคอมฯ จากยอดรวมของร้านแต่ละ Category · ร้านขายถึงขั้นไหน ทุกคนในทีมได้ตามขั้นนั้น'} · ${ymLong(M.ym)}${M.ym?` (ข้อมูลถึงวันที่ ${M.day})`:''}</div></div>
     ${staffAuth&&!isMgrRole()?'<button class="btn sm ghost" id="boOut">ออกจากระบบ</button>':''}</div>`;
-  if(!C.cfg){ return h+`<div class="empty" style="padding:16px">ผู้ดูแลยังไม่ได้ตั้ง Rate ค่าคอมมิชชั่น</div></section>`; }
+  if(!C.cfg){ return h+`<div class="empty" style="padding:16px">ผู้ดูแลยังไม่ได้ตั้ง Rate ค่าคอมมิชชั่น</div></section>`+incCard(p.id); }
   h+=`<div class="commtop"><div class="sumcard"><div class="l">${inProg?'ได้แล้วตอนนี้':'ผลสิ้นเดือน'}</div><div class="v num">${fmt(C.total)}<small>บาท</small></div><div class="f">รวม 6 Category</div></div>
     ${inProg?`<div class="sumcard"><div class="l">ถ้าขายตามอัตราเดิมถึงสิ้นเดือน</div><div class="v num">${fmt(C.totalFC)}<small>บาท</small></div><div class="f">${C.intern?'คิดจากอัตราการขายของคุณ':'คิดจากอัตราการขายของร้าน'}</div></div>`:''}</div>`;
   if(C.intern){
@@ -2114,7 +2120,7 @@ function backPage(p,D){
     h+=`<div class="ladgrid">${C.rows.map(r=>ladderCard({title:r.l,L:r.L,fc:inProg,store:true,who:'ร้านขายอีก',big:money})).join('')}</div>
       <div class="muted small" style="margin-top:8px">ตำแหน่ง ${esc(p.pos)} ในร้านมี ${C.n} คน · เงินส่วนนี้แบ่งเท่ากันในตำแหน่งเดียวกัน</div>`;
   }
-  return h+`<div class="muted small" style="margin-top:10px">⚠ ประมาณการจากยอดในระบบ ยังไม่รวม Apple Care, Service, Incentive และรายการหัก · ยอดจริงตามใบแจ้งค่าคอมฯ ของบริษัท</div></section>`;
+  return h+`<div class="muted small" style="margin-top:10px">⚠ ประมาณการจากยอดในระบบ ยังไม่รวม Service และรายการหัก · Incentive (Cover Plus, AppleCare, สินค้า 3RD และส่วนแบ่งหลังบ้าน) อยู่ในการ์ด 🎁 ด้านล่าง · ยอดจริงตามใบแจ้งค่าคอมฯ ของบริษัท</div></section>`+incCard(p.id);
 }
 function renderBack(D,R){
   const el=$('#backBody'); const L=boList();
@@ -2122,11 +2128,12 @@ function renderBack(D,R){
     if(!L.length){ el.innerHTML='<section class="card sec empty">ยังไม่มีรายชื่อทีมหลังบ้าน · เพิ่มได้ที่ ⚙ เป้า & ตั้งค่า › แท็บ "ทีมหลังบ้าน"</section>'; return; }
     const sel=L.find(p=>String(p.id)===String(R.id))||L[0];
     el.innerHTML=`<div class="chips" style="margin-bottom:12px;flex-wrap:wrap">${L.map(p=>`<a class="${p===sel?'on':''}" href="#b${esc(p.id)}" style="text-decoration:none"><button class="${p===sel?'on':''}">${esc(p.name)} · ${esc(p.pos)}</button></a>`).join('')}</div>`+backPage(sel,D);
-    return; }
+    bindInc(); return; }
   if(!staffAuth){ el.innerHTML=loginCard('🔐 ค่าคอมมิชชั่นทีมหลังบ้าน','ใส่รหัสพนักงานและ PIN เพื่อดูค่าคอมฯ ของคุณ · เห็นเฉพาะตัวคุณ'); bindLogin(); return; }
   const me=L.find(p=>String(p.id)===String(staffAuth.id));
   if(!me){ el.innerHTML=`<section class="card sec empty">รหัส ${esc(staffAuth.id)} ไม่ได้อยู่ในรายชื่อทีมหลังบ้าน · ถ้าเป็นพนักงานขายดูค่าคอมฯ ได้ที่แท็บ <a href="#profile">โปรไฟล์</a> <button class="btn sm ghost" id="boOut">ออกจากระบบ</button></section>`; }
   else el.innerHTML=backPage(me,D);
+  bindInc();
   const o=$('#boOut'); if(o) o.onclick=()=>staffLogout();
 }
 
@@ -2610,10 +2617,17 @@ function parseData(aoa){
 }
 function acType(N){ if(/iphone/.test(N)) return 'acIphN'; if(/ipad/.test(N)) return 'acIpdN'; if(/watch/.test(N)) return 'acAwN'; if(/mac/.test(N)) return 'acMacN'; if(/head|airpods|beats/.test(N)) return 'acHpN'; return null; }
 const CHK_B=[['mac','Mac'],['ipad','iPad'],['iphone','iPhone'],['aw','Apple Watch'],['aba','BTB(APPLE)'],['rd','3RD (BTB)'],['service','Service'],['oth','True / ประกัน'],['skip','ไม่นับ (ตั้งใจ)'],['unk','ยังไม่ได้จัด Category']];
+const INC_SKIP_M=new Set(['mac','ipad','iphone','apple watch','smile','apple care']);
+/* send per-SKU sales lines (3RD etc.) so the server can price incentives; merge = only the days in this file */
+async function incPushSku(sku,merge){ if(!sku||!adminKey) return; const months={};
+  for(const [ym,days] of Object.entries(sku)){ months[ym]={}; for(const [d,g] of Object.entries(days)) months[ym][d]=Object.entries(g).filter(([k,q])=>q).map(([k,q])=>{ const i=k.indexOf('|'); return [+k.slice(0,i),k.slice(i+1),Math.round(q*100)/100]; }); }
+  try{ await api('inc/sku',{method:'POST',body:{months,replace:!merge}},'admin'); incCache={}; }catch(e){ console.warn('inc sku',e); } }
 function aggregateRaw(raw,map){
   const CN=applyCN(raw); raw=raw.concat(CN.negs);
   const agg={}; const ck={tot:{},all:0,lines:raw.length,unk:{},skip:{},xd:{}}; CHK_B.forEach(b=>ck.tot[b[0]]=0);
+  const sku={};
   for(const x of raw){ const [d,b,o,F,Hh,M,N,O,D,AP,L,Nraw,PN,Braw,Mraw,BID,isCN,origPos,cnKey]=x; const pos=isCN?origPos:Hh>0;
+    if(F&&D&&/^\d{6,}$/.test(D)&&!INC_SKIP_M.has(M)){ const ym=d.slice(0,7), dd=+d.slice(8); const m=sku[ym]||(sku[ym]={}); const g=m[dd]||(m[dd]={}); const kk=o+'|'+D; g[kk]=(g[kk]||0)+F; }
     const cate=low(map[N]||'');
     const key=d+'|'+b+'|'+o; const a=agg[key]||(agg[key]=[d,b,o].concat(KEYS.map(()=>0)));
     const add=(k,v)=>{ a[KI[k]]+=v; };
@@ -2640,7 +2654,7 @@ function aggregateRaw(raw,map){
       if(Hh){ const g=(known?ck.skip:ck.unk); const e=g[N]||(g[N]={n:Nraw||'(ว่าง)',k:N,c:0,s:0,p:PN,b:Braw,m:Mraw,v:known?map[N]:''}); e.c++; e.s+=Hh; } }
     ck.tot[bk]+=Hh; ck.all+=Hh; }
   const rows=Object.values(agg).map(a=>a.map((v,j)=>j>2?Math.round(v*100)/100:v));
-  ck.cn=CN.res; return {rows,check:ck};
+  ck.cn=CN.res; return {rows,check:ck,sku};
 }
 function compactCheck(ck,fname){ return {at:Date.now(),file:fname||'',all:Math.round(ck.all),tot:Object.fromEntries(Object.entries(ck.tot).map(([k,v])=>[k,Math.round(v)])),unk:Object.values(ck.unk).sort((a,b)=>b.s-a.s).slice(0,60).map(e=>({...e,s:Math.round(e.s)}))}; }
 function renderCheck(el,ck){
@@ -2665,7 +2679,7 @@ function renderCheck(el,ck){
 async function recomputeWithMap(){
   if(!lastParsed){ const ok=await save('บันทึกการจัด Category แล้ว · จะใช้กับการอัปโหลดครั้งถัดไป (อัปไฟล์ใหม่เพื่อคำนวณยอดเดิม)'); render(); return ok; }
   try{ const A=aggregateRaw(lastParsed.raw,effMap()); lastCheck=A.check; state.settings.lastCheck=compactCheck(A.check,lastParsed.fname); if(A.check.cn) state.cnMatch=A.check.cn;
-    const stored=await storeUploadedMonths(A.rows,lastParsed.tg,lastParsed.fname,true,A.check.xd);
+    const stored=await storeUploadedMonths(A.rows,lastParsed.tg,lastParsed.fname,true,A.check.xd); await incPushSku(A.sku,true);
     const latest=stored[stored.length-1], curYm=monthInfo().ym; if(!curYm||latest.ym>=curYm){ state.rows=latest.rows; state.updatedAt=Date.now(); }
     const ok=await save('จัด Category และคำนวณยอดใหม่แล้ว'); renderCheck($('#upCheck'),lastCheck); render(); return ok;
   }catch(e){ toast('คำนวณใหม่ไม่สำเร็จ: '+e.message); return false; }
@@ -2692,7 +2706,7 @@ async function handleFile(f){
       if(!rows.length) throw new Error('ไม่พบรายการขายในไฟล์');
       state.names={...state.names,...names};
       status('busy','⏳ กำลังบันทึกประวัติรายเดือน…');
-      const stored=await storeUploadedMonths(rows,tg,f.name,$('#mergeChk').checked,lastCheck?lastCheck.xd:null);
+      const stored=await storeUploadedMonths(rows,tg,f.name,$('#mergeChk').checked,lastCheck?lastCheck.xd:null); await incPushSku(A.sku,$('#mergeChk').checked);
       const curYm=monthInfo().ym; const latest=stored[stored.length-1]; bmM=bmMonths(stored,tg); for(const sm of stored){ const c=bmDayCats(sm.rows); for(const [d,v] of Object.entries(c)){ BX=BX||{}; BX[d]=Object.assign(BX[d]||{},{c:v}); } }
       if(!state.rows.length||!curYm||latest.ym>=curYm){ state.rows=latest.rows; state.source=f.name; state.updatedAt=Date.now(); upd=true;
         if(tg){ applyTG(tg); } }
@@ -3564,6 +3578,130 @@ function bmNpsCard(){ const yms=npsYms().slice(-12); if(!yms.length) return '';
   return `<section class="card sec"><div class="sechead"><div><h2>💬 NPS รายเดือน</h2><div class="hint">จากระบบ CSAT · อัปเดตด้วยบุ๊กมาร์กในหน้าภาพรวมร้าน</div></div></div>
     <div class="tablewrap"><table><thead><tr><th class="l">เดือน</th><th>NPS</th><th>คะแนนเฉลี่ย</th><th>ตอบ</th><th>บิล</th><th>อัตราตอบ</th><th>ไม่พอใจ</th></tr></thead><tbody>
     ${yms.map(y=>{ const S=npsMonth(y).store, r=npsRate(S); return `<tr style="cursor:default"><td class="l">${ymLong(y)}</td><td class="num"><b>${npsF(S.nps)}</b></td><td class="num">${S.avg==null?'–':fmt(S.avg,2)}</td><td class="num">${fmt(S.ans)}</td><td class="num">${fmt(S.bills)}</td><td><span class="chip ${r>=npsGoal()?'g':r>=(S.tgp||20)/100?'w':'b'}">${pct(r,1)}</span></td><td class="num">${fmt(S.det)}</td></tr>`; }).join('')}</tbody></table></div></section>`; }
+
+/* =====================================================================
+   Incentive (3RD products): list from the Com7 promotion site → per-seller amounts
+   ===================================================================== */
+let incCache={}, incYm=null, incPending=null;
+const INC_ORIGIN_RE=/^https:\/\/[\w-]+\.com7btb\.workers\.dev$/;
+function incKey(ym){ return ym+'|'+(isMgrRole()?'all':(staffAuth&&staffAuth.id)); }
+function incLoad(ym,force){ const k=incKey(ym); if(!force&&incCache[k]!==undefined) return; incCache[k]=null;
+  api('inc/calc?ym='+ym).then(d=>{ incCache[k]=d; const v=route().v; if(v==='profile'||v==='back') render(); }).catch(e=>{ incCache[k]={err:e.message}; const v=route().v; if(v==='profile'||v==='back') render(); }); }
+function incYms(){ const cur=monthInfo().ym||bkkToday().slice(0,7); return [ymShift(cur,-1),cur]; }
+function incChips(){ const ys=incYms(); if(!incYm||!ys.includes(incYm)) incYm=ys[1];
+  return `<div class="chips incchips">${ys.map(y=>`<button data-iy="${y}" class="${y===incYm?'on':''}">${TH_M[+y.slice(5)-1]}</button>`).join('')}</div>`; }
+function incMeta(d){ const L=(d&&d.lists)||[]; if(!L.length) return ''; const last=Math.max(...L.map(l=>l.at));
+  return `จาก ${L.map(l=>esc(l.title)).join(', ')} · อัปเดตรายการ ${npsAt(last)}${d.at?' · อัปโหลดยอดขายล่าสุด '+npsAt(d.at):''}`; }
+function incItems(P,lim){ const it=P.items||[]; return `<div class="incitems">${it.slice(0,lim||it.length).map(v=>`<div class="incit"><div style="min-width:0"><b>${esc(v.n||v.code)}</b><div class="muted small">${esc(v.c||'')} · ${fmt(v.r)} บาท/ชิ้น${v.cn?` · คืน ${fmt(v.cn)}`:''}</div></div><div class="num" style="text-align:right">× ${fmt(v.q)}<br><b class="${v.amt<0?'st b':''}">${fmt(v.amt)}</b></div></div>`).join('')}${lim&&it.length>lim?`<div class="muted small" style="padding:6px 2px">อีก ${it.length-lim} รายการ</div>`:''}</div>`; }
+/* ---------- Cover Plus + AppleCare: rates in settings are the seller's 70% · back office gets the other 30%, split equally ---------- */
+const BO_CUT=0.3; let incRowsCache={};
+function incRowsFor(ym){
+  if(ym===liveYm()) return liveBackup?liveBackup.rows:state.rows;
+  if(incRowsCache[ym]!==undefined) return incRowsCache[ym];
+  incRowsCache[ym]=null; fetch('/api/history?ym='+ym,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{ incRowsCache[ym]=d&&d.rows||[]; const v=route().v; if(v==='profile'||v==='back') render(); }).catch(()=>{ incRowsCache[ym]=[]; });
+  return null; }
+function cpacCalc(ym){
+  const rows=incRowsFor(ym); if(!rows) return null;
+  const cfg=commCfg(ym)||{}; const cpR=cfg.cp!=null&&cfg.cp!==''?+cfg.cp:null; const acR={}; AC_T.forEach(([k,l,t])=>{ const v=cfg.ac&&cfg.ac[t]; acR[k]=v!=null&&v!==''?+v:null; });
+  const P={};
+  for(const r of rows){ if(!r[0].startsWith(ym)) continue; const o=String(r[2]); const e=P[o]||(P[o]={sN:0,sU:0,ac:{}});
+    e.sN+=r[KI.smileN]||0; e.sU+=r[KI.smileU]||0; AC_T.forEach(([k])=>{ if(KI[k]!=null) e.ac[k]=(e.ac[k]||0)+(r[KI[k]]||0); }); }
+  let pool=0;
+  for(const e of Object.values(P)){ e.cp=e.sN?e.sN:e.sU; e.cpAmt=cpR!=null?e.cp*cpR:0; e.acAmt=0; e.acList=[];
+    AC_T.forEach(([k,l])=>{ const n=e.ac[k]||0; if(!n) return; const a=acR[k]!=null?n*acR[k]:0; e.acAmt+=a; e.acList.push({l:l.replace('AppleCare ',''),n,r:acR[k],a}); });
+    e.acN=e.acList.reduce((s,x)=>s+x.n,0); e.net=e.cpAmt+e.acAmt; pool+=e.net/(1-BO_CUT)*BO_CUT; }
+  const bo=boList().filter(p=>p.pos!==INTERN), share=bo.length?pool/bo.length:0;
+  return {cpR,acR,anyRate:cpR!=null||Object.values(acR).some(v=>v!=null),P,pool,bo,boIds:new Set(bo.map(p=>String(p.id))),share}; }
+function incTotalsFor(id,d,X){ const o=String(id), S=d&&!d.err&&d.people?d.people[o]:null, e=X&&X.P[o];
+  const r3=S?S.tot:0, cp=e?e.cpAmt:0, ac=e?e.acAmt:0, sh=X&&X.boIds.has(o)?X.share:0; return {r3,cp,ac,sh,tot:r3+cp+ac+sh,S,e}; }
+function incCard(id){
+  const ys=incYms(); if(!incYm||!ys.includes(incYm)) incYm=ys[1]; incLoad(incYm);
+  const d=incCache[incKey(incYm)], X=cpacCalc(incYm), mgr=isMgrRole();
+  const head=`<div class="sechead"><div><h2>🎁 Incentive · ${ymLong(incYm)}</h2><div class="hint">สินค้า 3RD + Cover Plus + AppleCare${X&&X.boIds.has(String(id))?' + ส่วนแบ่งหลังบ้าน':''} · ประมาณการ หักคืนสินค้าแล้ว</div></div>${incChips()}</div>`;
+  if(!d||!X) return `<section class="card sec inccard" style="margin-top:12px">${head}<div class="muted small">กำลังโหลด…</div></section>`;
+  const T=incTotalsFor(id,d,X), e=T.e;
+  const box=(l,v,sub)=>`<div class="incbox"><span>${l}</span><b class="num">${v==null?'–':fmt(v)}</b><small>${sub||''}</small></div>`;
+  let h=`<div class="incbig"><span class="num">${fmt(T.tot)}</span> บาท</div><div class="incboxes">
+    ${box('สินค้า 3RD',d.err?null:T.r3,d.err?'โหลดไม่สำเร็จ':!d.lists.length?'ยังไม่มีรายการ':T.S?fmt(T.S.q)+' ชิ้น':'ยังไม่มี')}
+    ${box('Cover Plus',X.cpR==null?null:T.cp,X.cpR==null?'ยังไม่ได้ตั้ง Rate':`${fmt(e?e.cp:0)} ชิ้น × ${fmt(X.cpR)}`)}
+    ${box('AppleCare',T.ac,e&&e.acList.length?e.acList.map(x=>`${x.l} ${fmt(x.n)}${x.r!=null?'×'+fmt(x.r):' (ไม่มี Rate)'}`).join(' · '):'ยังไม่มี')}
+    ${X.boIds.has(String(id))?box('ส่วนแบ่งหลังบ้าน 30%',T.sh,`${fmt(X.pool)} ÷ ${X.bo.length} คน`):''}</div>`;
+  if(X.boIds.has(String(id))) h+=`<div class="muted small" style="margin-top:6px">ส่วนแบ่งหลังบ้าน = 30% ของ Incentive Cover Plus + AppleCare ที่ทั้งร้านขายได้ (Rate ที่ตั้งไว้คือส่วน 70% ของคนขาย) หารเท่ากันทุกตำแหน่งหลังบ้าน ${X.bo.length} คน</div>`;
+  if(T.S&&T.S.items.length) h+=`<div class="h4" style="margin:14px 0 4px">สินค้า 3RD ที่ได้ Incentive</div>${incItems(T.S)}`;
+  if(!d.err&&d.lists.length) h+=`<div class="muted small" style="margin-top:8px">${incMeta(d)}</div>`;
+  return `<section class="card sec inccard" style="margin-top:12px">${head}${h}</section>`; }
+function incMgrTable(){
+  const ys=incYms(); if(!incYm||!ys.includes(incYm)) incYm=ys[1]; incLoad(incYm);
+  const d=incCache[incKey(incYm)], X=cpacCalc(incYm);
+  const btn=`<button class="btn sm" id="incSetup">📥 อัปเดตรายการ Incentive</button>`;
+  let body;
+  if(!d||!X) body='<div class="muted small">กำลังโหลด…</div>';
+  else { const names=new Map([...state.staff,...boList()].map(p=>[String(p.id),p]));
+    const ids=new Set([...Object.keys(d.err?{}:d.people||{}),...Object.keys(X.P),...X.boIds]);
+    const L=[...ids].map(o=>({p:names.get(o)||{id:o,name:state.names[o]||o},T:incTotalsFor(o,d,X),bo:X.boIds.has(o)})).filter(x=>x.T.tot).sort((a,b)=>b.T.tot-a.T.tot);
+    const sum=k=>L.reduce((s,x)=>s+x.T[k],0);
+    body=`${d.err?`<div class="muted small">โหลดสินค้า 3RD ไม่สำเร็จ: ${esc(d.err)}</div>`:!d.lists.length?'<div class="muted small" style="margin-bottom:8px">ยังไม่มีรายการ Incentive สินค้า 3RD · กดปุ่ม 📥 ด้านบน</div>':''}
+      ${!X.anyRate?'<div class="muted small" style="margin-bottom:8px">ยังไม่ได้ตั้ง Rate Cover Plus / AppleCare (⚙ ตั้งค่า › ค่าคอมมิชชั่น)</div>':''}
+      <div class="incbig"><span class="num">${fmt(sum('tot'))}</span> บาท <small>รวมทั้งร้าน · หลังบ้าน 30% = ${fmt(X.pool)} ÷ ${X.bo.length} คน = <b>${fmt(X.share)}</b> บาท/คน</small></div>
+      ${L.length?`<div class="tablewrap"><table style="min-width:720px"><thead><tr><th class="l">พนักงาน</th><th>สินค้า 3RD</th><th>Cover Plus</th><th>AppleCare</th><th>ส่วนแบ่งหลังบ้าน</th><th>รวม (บาท)</th></tr></thead><tbody>
+      ${L.map(x=>`<tr data-id="${esc(x.p.id)}"><td class="l"><div class="person">${avatar(x.p)}<div class="who"><b>${esc(x.p.name)}</b><small>${esc(x.p.id)}${x.bo?' · '+esc(x.p.pos||'หลังบ้าน'):''}</small></div></div></td>
+        <td class="num">${x.T.r3?fmt(x.T.r3):'–'}</td><td class="num">${x.T.cp?fmt(x.T.cp):'–'}${x.T.e&&x.T.e.cp?`<div class="muted small">${fmt(x.T.e.cp)} ชิ้น</div>`:''}</td><td class="num">${x.T.ac?fmt(x.T.ac):'–'}${x.T.e&&x.T.e.acN?`<div class="muted small">${fmt(x.T.e.acN)} ชิ้น</div>`:''}</td><td class="num">${x.T.sh?fmt(x.T.sh):'–'}</td><td class="num"><b>${fmt(x.T.tot)}</b></td></tr>`).join('')}</tbody>
+      <tfoot><tr><td class="l">รวม</td><td class="num">${fmt(sum('r3'))}</td><td class="num">${fmt(sum('cp'))}</td><td class="num">${fmt(sum('ac'))}</td><td class="num">${fmt(sum('sh'))}</td><td class="num"><b>${fmt(sum('tot'))}</b></td></tr></tfoot></table></div>`:'<div class="muted small">ยังไม่มียอด Incentive ในเดือนนี้</div>'}
+      <div class="muted small" style="margin-top:8px">Rate Cover Plus / AppleCare ที่ตั้งไว้คือส่วนของคนขาย (70%) · ระบบคิดกลับเป็นยอดเต็ม ÷ 0.7 แล้วกัน 30% ให้หลังบ้าน หารเท่ากันทุกตำแหน่ง (ไม่รวมนักศึกษาทวิภาคี) · หลังบ้านที่ขายเองได้ 70% แบบเดียวกับ PIA บวกส่วนแบ่ง</div>`; }
+  return `<section class="card sec" style="margin-top:12px"><div class="sechead"><div><h2>🎁 Incentive · ${ymLong(incYm)}</h2><div class="hint">สินค้า 3RD + Cover Plus + AppleCare + ส่วนแบ่งหลังบ้าน · ${d&&!d.err?incMeta(d):''}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${incChips()}${btn}</div></div>${body}</section>`; }
+function bindInc(){
+  document.querySelectorAll('[data-iy]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); incYm=b.dataset.iy; render(); });
+  const s=$('#incSetup'); if(s) s.onclick=incSetup; }
+
+/* ---------- bookmarklet on the promotion site ---------- */
+function incBookmarklet(){
+  const SITE=location.origin;
+  const code=`(async()=>{const SITE=${JSON.stringify(SITE)};if(!/com7btb\\.workers\\.dev$/.test(location.hostname)){alert('เปิดเว็บ Promotion & Incentive (….com7btb.workers.dev) ก่อน แล้วค่อยกดบุ๊กมาร์กนี้');return}
+let D=null;for(const s of document.scripts){const t=s.text||'';const i=t.search(/(const|let|var)\\s+DATA\\s*=\\s*\\[/);if(i<0)continue;const a=t.indexOf('[',i);let dep=0,q=null,e=-1;for(let j=a;j<t.length;j++){const c=t[j];if(q){if(c==='\\\\'){j++;continue}if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='\`'){q=c;continue}if(c==='['||c==='{')dep++;else if(c===']'||c==='}'){dep--;if(!dep){e=j;break}}}if(e>0){try{D=JSON.parse(t.slice(a,e+1))}catch(err){try{D=(0,eval)('('+t.slice(a,e+1)+')')}catch(err2){}}}if(D)break}
+if(!Array.isArray(D)){alert('อ่านข้อมูลในหน้านี้ไม่ได้ (รูปแบบเว็บอาจเปลี่ยน)');return}
+const items=[];for(const x of D)for(const r of (x.rows||[]))if(r&&+r.inc>0&&r.code)items.push([String(r.code),+r.inc,r.incStart||r.start,r.incEnd||r.end,String(r.name||'').slice(0,90),String(x.cat||'')]);
+if(!items.length){alert('ไม่พบสินค้าที่มี Incentive ในหน้านี้');return}
+const title=(document.querySelector('h1')||{}).textContent||document.title;const key=((title.match(/[A-Z]{3}\\d{4}/)||[])[0]||location.hostname.split('.')[0]).replace(/[^\\w-]/g,'');
+const data={t:'inc',v:1,key,title:title.replace(/\\s+/g,' ').trim().slice(0,80),items};
+const w=window.open(SITE+'/#incin','mt_incin');const box=document.createElement('div');box.style.cssText='position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:320px;background:#3b1d6e;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 sans-serif';document.body.appendChild(box);
+if(!w){box.textContent='เบราว์เซอร์บล็อกหน้าต่างใหม่ · อนุญาตป๊อปอัปแล้วกดใหม่';setTimeout(()=>box.remove(),6000);return}
+box.textContent='พบ '+items.length+' รายการ · กำลังส่งไปที่เว็บ Monthly Target…';let ok=false;const ON=new URL(SITE).origin;
+addEventListener('message',e=>{if(e.origin===ON&&e.data&&e.data.t==='incack'){ok=true;box.textContent='✓ ส่งแล้ว · ไปกดบันทึกในหน้าเว็บ Monthly Target';setTimeout(()=>box.remove(),5000)}});
+for(let k=0;k<120&&!ok;k++){try{w.postMessage(data,ON)}catch(e){}await new Promise(r=>setTimeout(r,500))}
+if(!ok)box.textContent='ส่งไม่สำเร็จ ลองกดบุ๊กมาร์กอีกครั้ง'})()`;
+  return 'javascript:'+encodeURIComponent(code.replace(/\n/g,';')); }
+function incSetup(){
+  const bm=incBookmarklet();
+  const s=npsModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">📥 อัปเดตรายการ Incentive</h2><button class="btn sm ghost" id="incX">ปิด</button></div>
+    <ol class="npssteps"><li><b>เปิดเว็บ Promotion & Incentive</b> ของเดือนนั้น (ลิงก์ที่บริษัทส่งมา)</li>
+      <li><b>กดบุ๊กมาร์ก “📥 ส่ง Incentive”</b> ในหน้านั้น → เว็บนี้จะเปิดขึ้นมาให้ตรวจแล้วกดบันทึก</li>
+      <li>เว็บเขาเพิ่มรายการระหว่างเดือนได้ · กดซ้ำได้ทุกเมื่อ ระบบเขียนทับรายการชุดเดิม</li></ol>
+    <details class="npsbk"><summary>ยังไม่มีบุ๊กมาร์ก? ตั้งครั้งเดียว</summary>
+      <div class="hint" style="margin:8px 0">คอมพิวเตอร์: ลากปุ่มนี้ไปวางบนแถบบุ๊กมาร์ก</div><a class="btn" id="incBmLink" href="${esc(bm)}" onclick="return false">📥 ส่ง Incentive</a>
+      <div class="hint" style="margin:12px 0 6px">iPad / มือถือ: คัดลอกโค้ด → บุ๊กมาร์กหน้าใดก็ได้ → แก้ไขบุ๊กมาร์ก วางโค้ดแทน URL</div><button class="btn sm" id="incCopy">คัดลอกโค้ดบุ๊กมาร์ก</button></details>
+    <div class="hint" style="margin-top:12px">ยอด Incentive ใช้ข้อมูลภายในบริษัท · พนักงานเห็นเฉพาะของตัวเองหลังเข้าระบบ หัวหน้าร้านเห็นทั้งทีม</div>`);
+  s.querySelector('#incX').onclick=()=>s.classList.remove('on');
+  s.querySelector('#incCopy').onclick=async e=>{ try{ await navigator.clipboard.writeText(bm); e.target.textContent='✓ คัดลอกแล้ว'; }catch(err){ prompt('คัดลอกโค้ดนี้',bm); } }; }
+function incValid(d){ return d&&d.t==='inc'&&typeof d.key==='string'&&Array.isArray(d.items)&&d.items.length; }
+function incReceive(d){
+  incPending=d; const cats={}; d.items.forEach(r=>cats[r[5]||'อื่นๆ']=(cats[r[5]||'อื่นๆ']||0)+1);
+  const top=[...d.items].sort((a,b)=>b[1]-a[1]).slice(0,5), per={}; d.items.forEach(r=>{ const k=r[2]+' → '+r[3]; per[k]=(per[k]||0)+1; });
+  const s=npsModal(`<h2 style="margin:0 0 4px">📥 รายการ Incentive</h2><div class="hint">${esc(d.title)} · ${fmt(d.items.length)} SKU</div>
+    <div class="h4" style="margin:12px 0 4px">ตาม Category</div><div class="small">${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${esc(k)} ${n}`).join(' · ')}</div>
+    <div class="h4" style="margin:12px 0 4px">ช่วงวัน</div><div class="small">${Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${esc(k)}: ${n}`).join('<br>')}</div>
+    <div class="h4" style="margin:12px 0 4px">สูงสุด</div><div class="small">${top.map(r=>`${esc(r[4])} · <b>${fmt(r[1])}</b>`).join('<br>')}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="incCancel">ยกเลิก</button><button class="btn primary" id="incSave">${isMgrRole()?'บันทึก':'เข้าสู่ระบบแล้วบันทึก'}</button></div>`);
+  s.querySelector('#incCancel').onclick=()=>{ incPending=null; s.classList.remove('on'); };
+  s.querySelector('#incSave').onclick=async e=>{
+    if(!isMgrRole()){ $('#loginStatus').className='status'; $('#keyInp').value=''; $('#loginScrim').classList.add('on'); toast('เข้าสู่ระบบหัวหน้าร้านก่อน แล้วกดบันทึกอีกครั้ง'); return; }
+    const b=e.target; b.disabled=true; b.textContent='กำลังบันทึก…';
+    try{ await api('inc/list',{method:'POST',body:{key:d.key,title:d.title,items:d.items}}); incPending=null; s.classList.remove('on'); incCache={}; toast('บันทึกรายการ Incentive แล้ว'); location.hash='profile'; render(); }
+    catch(err){ b.disabled=false; b.textContent='บันทึก'; toast('บันทึกไม่สำเร็จ: '+(err.message||'')); } }; }
+addEventListener('message',e=>{ if(!INC_ORIGIN_RE.test(e.origin)||!incValid(e.data)) return;
+  try{ e.source&&e.source.postMessage({t:'incack'},e.origin); }catch(err){}
+  if(incPending&&incPending.key===e.data.key&&incPending.items.length===e.data.items.length&&$('#npsScrim.on')) return;
+  incPending=e.data; const d=e.data; let n=0; (function go(){ if(!synced&&n++<40) return setTimeout(go,400); incReceive(d); })(); });
+if(location.hash==='#incin') history.replaceState(null,'',location.pathname+location.search);
 
 async function load(light){
   try{ if(light&&lastStamp){ const q=await fetch(API+'?stamp=1',{cache:'no-store'}); if(q.ok){ const st=await q.json(); if(st&&st.s&&String(st.s)===String(lastStamp)){ synced=true; return; } } }
