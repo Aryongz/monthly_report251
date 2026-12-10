@@ -1941,7 +1941,7 @@ function commOf(o,ym){
     const amt=T.cur?av*T.cur[1]/100:0, amtFC=TF.cur?fc*TF.cur[1]/100:0;
     let next=null; if(T.next&&t){ const need=Math.max(T.next[0]/100*t-av,0); next={th:T.next[0],need,gain:(av+need)*T.next[1]/100-amt}; }
     rows.push({k,l,t,a:av,ach,amt,amtFC,fcP,cur:T.cur,next,set:T.any,noTg:!t,L:ladderCalc(tiers,t,av,1,fcf0)}); total+=amt; totalFC+=amtFC; }
-  const pieces=a.smileN!=null&&a.smileN!==0?a.smileN:(a.smileU||0); const cpRate=cfg&&cfg.cp!=null&&cfg.cp!==''?+cfg.cp:null;
+  const pieces=a.smileU||0;   /* smileU = priced Cover+ net of returns; smileN also counted free 7CARE+ lines */ const cpRate=cfg&&cfg.cp!=null&&cfg.cp!==''?+cfg.cp:null;
   const cp={pieces,rate:cpRate,amt:cpRate!=null?pieces*cpRate:0};   /* Cover+ / AppleCare are shown in the Incentive card, not in this total */
   const hasAcSplit=AC_T.some(([k])=>a[k]!=null);
   const ac=AC_T.map(([k,l,t])=>{ const r=cfg&&cfg.ac&&cfg.ac[t]!=null&&cfg.ac[t]!==''?+cfg.ac[t]:null; const n=+a[k]||0; const amt=r!=null?n*r:0; return {k,l,n,rate:r,amt}; });
@@ -2636,7 +2636,7 @@ function aggregateRaw(raw,map){
     if(M==='ipad'){ add('ipadS',Hh); if(pos) add('ipadU',F); bk='ipad'; }
     if(cate==='iphone'){ add('iphoneS',Hh); if(pos) add('iphoneU',F); bk=bk||'iphone'; }
     if(M==='apple watch'){ add('awS',Hh); if(pos) add('awU',F); bk=bk||'aw'; }
-    if(M==='smile'){ if(pos) add('smileU',F); add('smileN',F); }
+    if(M==='smile'){ if(pos){ add('smileU',F); add('smileN',F); } }
     if(L===84) add('simU',F);
     if(M==='iphone'&&AP==='ufund personal'&&N!=='iphone promo code') add('ufundU',F);
     if(PVL.has(O)) add('pvlU',F);
@@ -3607,7 +3607,7 @@ function cpacCalc(ym){
   for(const r of rows){ if(!r[0].startsWith(ym)) continue; const o=String(r[2]); const e=P[o]||(P[o]={sN:0,sU:0,ac:{}});
     e.sN+=r[KI.smileN]||0; e.sU+=r[KI.smileU]||0; AC_T.forEach(([k])=>{ if(KI[k]!=null) e.ac[k]=(e.ac[k]||0)+(r[KI[k]]||0); }); }
   let pool=0;
-  for(const e of Object.values(P)){ e.cp=e.sN?e.sN:e.sU; e.cpAmt=cpR!=null?e.cp*cpR:0; e.acAmt=0; e.acList=[];
+  for(const e of Object.values(P)){ e.cp=e.sU; e.cpAmt=cpR!=null?e.cp*cpR:0; e.acAmt=0; e.acList=[];
     AC_T.forEach(([k,l])=>{ const n=e.ac[k]||0; if(!n) return; const a=acR[k]!=null?n*acR[k]:0; e.acAmt+=a; e.acList.push({l:l.replace('AppleCare ',''),n,r:acR[k],a}); });
     e.acN=e.acList.reduce((s,x)=>s+x.n,0); e.net=e.cpAmt+e.acAmt; pool+=e.net/(1-BO_CUT)*BO_CUT; }
   const bo=boList().filter(p=>p.pos!==INTERN), share=bo.length?pool/bo.length:0;
