@@ -455,6 +455,58 @@ th.grp{text-align:center;border-bottom:0;padding-bottom:0;font-weight:600;color:
 .ring .c span{font-size:11px;color:var(--text-muted)}
 .goalbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
+/* v19 month comparison + best hours */
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:500;color:var(--text-muted)}
+.seg button.on{background:var(--surface-1);color:var(--text-primary);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cmppick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cmpk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.cmpk>div{background:var(--surface-2);border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.cmpk small{font-size:12px;color:var(--text-muted)}
+.cmpk b{font-family:Prompt;font-size:22px;font-weight:600;line-height:1.15}
+.cmpks{font-size:11.5px}
+.ctag{display:inline-flex;font-size:12px;font-weight:600;border-radius:99px;padding:1px 9px}
+.ctag.g{background:var(--good-soft);color:var(--good)}.ctag.b{background:var(--bad-soft);color:var(--bad)}.ctag.n{background:var(--surface-1);color:var(--text-muted)}
+.cmppane{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.cmpph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cmpph select{font-weight:600}
+.cmpbig{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:12px}
+.cmpbig b{font-family:Prompt;font-size:32px;font-weight:600;line-height:1.2}
+.cmpdl{border-radius:14px;padding:6px 14px;text-align:right;display:flex;flex-direction:column}
+.cmpdl b{font-family:Prompt;font-size:19px;font-weight:600}.cmpdl span{font-size:12px}
+.cmpdl.g{background:var(--good-soft);color:var(--good)}.cmpdl.b{background:var(--bad-soft);color:var(--bad)}.cmpdl.n{background:var(--surface-2);color:var(--text-muted)}
+.cmpbars{display:grid;grid-template-columns:48px 1fr 96px;gap:6px 10px;align-items:center;margin-top:12px;font-size:13px}
+.cmpbars>span:nth-child(3n){text-align:right}
+.cmpbars .trk{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.cmpbars .trk i{display:block;height:100%;border-radius:6px;transition:width .35s}
+.cmpmini-h{display:flex;justify-content:space-between;margin:14px 0 2px;font-size:12px;color:var(--text-muted)}
+.cmpmini{display:flex;align-items:flex-end;gap:10px;height:78px}
+.cmpmini div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;font-size:11px;color:var(--text-muted)}
+.cmpmini em{font-style:normal;font-size:10.5px}
+.cmpmini i{display:block;width:100%;max-width:40px;border-radius:6px 6px 0 0;background:var(--line-2)}
+.cmpmini i.a{background:var(--s1)}.cmpmini i.b{background:var(--text-muted)}
+.cmpsum{margin-top:12px;background:var(--surface-2);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.85}
+.cmpsum .h{font-weight:600;font-family:Prompt}
+.cmpsum .g,.cmpsum b.g{color:var(--good)}.cmpsum .b,.cmpsum b.b{color:var(--bad)}.cmpsum .m{color:var(--text-secondary)}
+.hrctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrtot,.hrgrid{display:grid;grid-template-columns:64px repeat(12,minmax(34px,1fr));gap:3px}
+.hrtot{align-items:end;height:74px}
+.hrtot div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;font-size:10.5px;color:var(--text-muted)}
+.hrtot em{font-style:normal}
+.hrtot i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--line-2)}
+.hrtot div.top{color:var(--text-primary);font-weight:600}.hrtot div.top i{background:var(--s1)}
+.hrgrid{margin-top:4px;font-size:11px}
+.hrgrid .hh{text-align:center;color:var(--text-muted)}
+.hrgrid b{font-weight:500;display:flex;flex-direction:column;justify-content:center;font-size:12px;line-height:1.1}
+.hrgrid b.we{color:var(--s2)}
+.hrgrid b small{font-size:10px;color:var(--text-muted);font-weight:400}
+.hrgrid i{display:flex;align-items:center;justify-content:center;height:28px;border-radius:6px;font-style:normal;font-size:11px;cursor:default}
+.hrgrid i.top{outline:2px solid var(--text-primary);outline-offset:-2px;font-weight:700}
+.hrgrid i.off{background:var(--surface-2);color:var(--text-muted);justify-content:flex-start;padding-left:10px}
+.hrins{margin-top:12px;background:var(--s1-soft);color:var(--s1);border-radius:12px;padding:9px 14px;font-size:13px;line-height:1.75}
+.hrscroll{overflow-x:auto;padding-bottom:2px}.hrscroll>div{min-width:520px}
+@media (max-width:640px){.cmpk{grid-template-columns:repeat(2,minmax(0,1fr))}.cmpbig b{font-size:26px}.hrtot,.hrgrid{grid-template-columns:52px repeat(12,minmax(30px,1fr))}}
+
 .chips button{border:1px solid var(--line-2);background:var(--surface-1);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:500}
 .chips button.on{background:var(--s1);border-color:var(--s1);color:#fff}
 .pctin{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--surface-1)}
@@ -1252,30 +1304,38 @@ const r2=v=>Math.round((v||0)*100)/100;
 function median(arr){ const s=arr.filter(v=>isFinite(v)).sort((a,b)=>a-b); if(!s.length) return 0; const h=s.length>>1; return s.length%2?s[h]:(s[h-1]+s[h])/2; }
 
 /* ---------- month summaries (computed by admin at upload/save) ---------- */
-function summarizeMonth(ym,rows,tgMap,staffList,source){
+/* per-staff extras (v19): dd = daily by Category (baht + units), hr = sales by hour 10–21 (from the raw file), crk = rank per Category */
+const DD_K=['macS','ipadS','iphoneS','awS','abaS','rdS','macU','ipadU','iphoneU','awU','smileU','acU','airpodsU'];
+function summarizeMonth(ym,rows,tgMap,staffList,source,hx){
   const [y,m]=ym.split('-').map(Number); const dim=new Date(Date.UTC(y,m,0)).getUTCDate();
   let last=0; rows.forEach(r=>{ const d=+r[0].slice(8); if(d>last) last=d; });
   const M={ym,dim,day:last||1,remain:dim-last,pace:last/dim};
   const staff={}, list=[];
   for(const p of staffList){
-    const tg=tgMap[p.id]||tgMap[String(p.id)]||{}; const a=blank(); const daily={};
-    for(const r of rows){ if(r[2]!=p.id||(p.branch&&r[1]!=p.branch)) continue; for(const k of KEYS) a[k]+=r[KI[k]]||0; daily[r[0]]=(daily[r[0]]||0)+SALES_CATS.reduce((s,c)=>s+r[KI[c.a]],0); }
+    const tg=tgMap[p.id]||tgMap[String(p.id)]||{}; const a=blank(); const daily={}, dd={};
+    for(const r of rows){ if(r[2]!=p.id||(p.branch&&r[1]!=p.branch)) continue; for(const k of KEYS) a[k]+=r[KI[k]]||0; daily[r[0]]=(daily[r[0]]||0)+SALES_CATS.reduce((s,c)=>s+r[KI[c.a]],0);
+      const dk=String(+r[0].slice(8)), e=dd[dk]||(dd[dk]=DD_K.map(()=>0)); DD_K.forEach((k,i)=>e[i]+=r[KI[k]]||0); }
+    Object.values(dd).forEach(e=>e.forEach((v,i)=>e[i]=Math.round(v)));
+    const hr={}; if(hx) for(const [iso,byO] of Object.entries(hx)){ if(!iso.startsWith(ym)) continue; const h=byO[String(p.id)]; if(h) hr[String(+iso.slice(8))]=h; }
     const x=derive(a,tg,M); if(!x.tgSales&&!x.total) continue;
     const dT=x.tgSales/dim, dv=Object.values(daily), daysSales=dv.filter(v=>v>0).length, daysHit=dT?dv.filter(v=>v>=dT).length:0;
     const cat={}; CATS.forEach(c=>{ const t=+tg[c.k]||0, av=a[c.a]; cat[c.k]={t:r2(t),a:r2(av),fcp:t?av*x.fcf/t:0}; });
     const aa={}; KEYS.forEach(k=>aa[k]=r2(a[k]));
     const dly={}; Object.entries(daily).forEach(([d,v])=>{ dly[String(+d.slice(8))]=r2(v); });
-    const o={id:p.id,name:p.name,pos:p.pos||'',tgSales:r2(x.tgSales),actSales:r2(x.actSales),total:r2(x.total),ac:x.ac,fcp:x.fcp,att:x.att,cat,a:aa,daysSales,daysHit,cons:daysSales?daysHit/daysSales:0,rank:null,daily:dly,dT:r2(dT)};
+    const o={id:p.id,name:p.name,pos:p.pos||'',tgSales:r2(x.tgSales),actSales:r2(x.actSales),total:r2(x.total),ac:x.ac,fcp:x.fcp,att:x.att,cat,a:aa,daysSales,daysHit,cons:daysSales?daysHit/daysSales:0,rank:null,daily:dly,dT:r2(dT),dd,crk:{}};
+    if(Object.keys(hr).length) o.hr=hr;
     staff[p.id]=o; list.push(o);
   }
   const L=list.filter(o=>o.tgSales>0); L.sort((a,b)=>b.fcp-a.fcp).forEach((o,i)=>o.rank=i+1);
+  SALES_CATS.forEach(c=>{ [...L].filter(o=>o.cat[c.k].a>0).sort((x,y)=>y.cat[c.k].a-x.cat[c.k].a).forEach((o,i)=>o.crk[c.k]=i+1); });
+  CMP_UK.forEach(k=>{ [...L].filter(o=>o.a[k]>0).sort((x,y)=>y.a[k]-x.a[k]).forEach((o,i)=>o.crk[k]=i+1); });
   const team={n:L.length,med:{fcp:median(L.map(o=>o.fcp)),smile:median(L.map(o=>o.att.smile)),mix:median(L.map(o=>o.att.mix)),aba:median(L.map(o=>o.cat.aba.fcp)),cons:median(L.map(o=>o.cons))}};
-  return {sv:2,ym,dim,last,updatedAt:Date.now(),source:source||'',staff,team};
+  return {sv:3,ym,dim,last,updatedAt:Date.now(),source:source||'',staff,team};
 }
 const staffLite=list=>list.map(p=>({id:p.id,name:p.name,pos:p.pos||'',branch:p.branch||defBranch()}));
 const tgMapOf=list=>Object.fromEntries(list.map(p=>[p.id,p.tg||{}]));
-async function postMonth(ym,rows,tgMap,staffList,source,x){
-  const summary=summarizeMonth(ym,rows,tgMap,staffList,source);
+async function postMonth(ym,rows,tgMap,staffList,source,x,hx){
+  const summary=summarizeMonth(ym,rows,tgMap,staffList,source,hx);
   const mo={ym,rows,tg:tgMap,staff:staffLite(staffList),summary,source}; if(x!==undefined) mo.x=x;
   await api('months',{method:'POST',body:{months:[mo]}},'admin');
   return summary;
@@ -1283,11 +1343,19 @@ async function postMonth(ym,rows,tgMap,staffList,source,x){
 async function syncCurrentMonth(){
   if(!adminKey||!state.rows.length||viewYm) return false;
   const M=monthInfo(); if(!M.ym) return false;
-  try{ await postMonth(M.ym,state.rows,tgMapOf(state.staff),state.staff,state.source); profCache.all=null; return true; }
+  try{ let ex=null; try{ ex=await api('months?ym='+M.ym,{},'admin'); }catch(e){}
+    await postMonth(M.ym,state.rows,tgMapOf(state.staff),state.staff,state.source,undefined,hrCarry(M.ym,ex,null)); profCache.all=null; return true; }
   catch(e){ console.error(e); toast('บันทึกประวัติรายเดือนไม่สำเร็จ: '+e.message); return false; }
 }
 /* called by the upload handler: store every month found in the file */
-async function storeUploadedMonths(rowsAll,tgList,source,merge,xd){
+/* hours per staff kept inside the month summary: take the new file's days, keep older days from the stored summary */
+function hrCarry(ym,existing,hx,newDays){
+  const out={}; const S=existing&&existing.summary&&existing.summary.staff;
+  if(S) for(const o of Object.values(S)) if(o&&o.hr) for(const [d,h] of Object.entries(o.hr)){ const iso=ym+'-'+String(d).padStart(2,'0'); if(hx&&newDays&&newDays.has(iso)) continue; (out[iso] ||= {})[String(o.id)]=h; }
+  if(hx) for(const [iso,byO] of Object.entries(hx)) if(iso.startsWith(ym)){ out[iso]={...(out[iso]||{}),...byO}; }
+  return out;
+}
+async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx){
   const byM={}; rowsAll.forEach(r=>{ (byM[r[0].slice(0,7)] ||= []).push(r); });
   const yms=Object.keys(byM).sort(); const out=[];
   for(const ym of yms){
@@ -1300,7 +1368,8 @@ async function storeUploadedMonths(rowsAll,tgList,source,merge,xd){
     else if(existing&&existing.tg&&Object.keys(existing.tg).length){ tgMap=existing.tg; staffList=existing.staff&&existing.staff.length?existing.staff:state.staff; tgFrom='เป้าเดิมของเดือนนี้'; }
     else { tgMap=tgMapOf(state.staff); staffList=state.staff; tgFrom='เป้าปัจจุบัน'; }
     let x; if(xd){ const nd=new Set(byM[ym].map(r=>r[0])); x={}; if(merge&&existing&&existing.x) for(const [d,o] of Object.entries(existing.x)) if(!nd.has(d)) x[d]=o; for(const [d,o] of Object.entries(xd)) if(d.startsWith(ym)) x[d]=o; xCache[ym]=x; }
-    await postMonth(ym,rows,tgMap,staffList,source,x);
+    const nd2=new Set(byM[ym].map(r=>r[0])); const hxm=hrCarry(ym,merge?existing:null,hx,nd2);
+    await postMonth(ym,rows,tgMap,staffList,source,x,(hx||merge)?hxm:undefined);
     out.push({ym,rows,tgMap,staffList,tgFrom});
   }
   profCache.all=null;
@@ -1626,6 +1695,7 @@ function profilePage(D,id){
     <section class="card sec" style="margin-top:12px"><div class="sechead"><div><h2>แนวโน้มรายเดือน</h2><div class="hint">เส้นทึบ = ของฉัน · เส้นประ = ค่ากลางทีม · เดือนที่ยังไม่จบใช้ค่าคาดการณ์ (FC)</div></div>
       <div class="chips" id="metChips">${Object.entries(metricDef).map(([k,d])=>`<button data-k="${k}" class="${profMetric===k?'on':''}">${d.l}</button>`).join('')}</div></div>
       <div class="chart" id="trendChart"></div></section>
+    ${cmpCard(id,ms)}${hourCard(id,ms)}
     <section class="card sec" style="margin-top:12px"><div class="sechead"><div><h2>ผลงานรายเดือน</h2><div class="hint">FC% = คาดการณ์สิ้นเดือน (เดือนที่จบแล้ว = ผลจริง)</div></div></div>
       <div class="tablewrap"><table style="min-width:900px"><thead><tr><th class="l">เดือน</th><th>ยอด 6 Category</th><th>เป้า</th><th>FC%</th><th>ค่ากลางทีม</th><th>อันดับ</th><th>Cover+</th><th>MIX 3RD</th><th>ABA</th><th>สม่ำเสมอ</th><th>OVR</th></tr></thead><tbody>
       ${perMonth.slice().reverse().map(m=>{ const inProg=m.last<m.dim; return `<tr style="cursor:default"><td class="l"><b>${ymLong(m.ym)}</b>${inProg?`<div class="muted small">ข้อมูลถึงวันที่ ${m.last}</div>`:''}</td>
@@ -1670,8 +1740,190 @@ function printView(p,pm,S,T,ovr,logs){
   <div class="pv-lines">${'<div></div>'.repeat(6)}</div>
   <div class="pv-sign"><div>ลงชื่อ ............................................<br>พนักงาน<br>วันที่ ......../......../........</div><div>ลงชื่อ ............................................<br>หัวหน้าร้าน / ผู้ดูแล<br>วันที่ ......../......../........</div></div>`;
 }
+/* =====================================================================
+   v19 — profile: month-comparison card + best-hours card
+   ===================================================================== */
+const CMP_UK=['smileU','acU'];
+const CMP_CATS=[
+  {k:'all',l:'รวมทั้งหมด',b:['macS','ipadS','iphoneS','awS','abaS','rdS'],u:['macU','ipadU','iphoneU','awU'],ul:'เครื่องหลัก'},
+  {k:'iphone',l:'iPhone',b:['iphoneS'],u:['iphoneU']},{k:'mac',l:'Mac',b:['macS'],u:['macU']},
+  {k:'ipad',l:'iPad',b:['ipadS'],u:['ipadU']},{k:'aw',l:'Apple Watch',b:['awS'],u:['awU']},
+  {k:'aba',l:'ABA (BTB Apple)',b:['abaS'],u:null},{k:'rd',l:'3RD',b:['rdS'],u:null},
+  {k:'smileU',l:'Cover+',b:null,u:['smileU']},{k:'acU',l:'AppleCare',b:null,u:['acU']}];
+let cmpUI={m:'prev',u:'b',p:'same',cat:'all',A:null,B:null};
+let hrUI={u:'b',p:'m',ym:null,w:null,wc:'',d:null};
+const cmpUnit=c=>cmpUI.m==='tg'?(c.b?'b':'u'):cmpUI.u==='b'?(c.b?'b':'u'):(c.u?'u':'b');
+const cmpFmt=(v,u)=>v==null?'–':u==='b'?fmt(v):(Math.abs(v)<100&&Math.round(v)!==v?fmt(v,1):fmt(v));
+const cmpUnitL=u=>u==='b'?' ฿':' ชิ้น';
+const cmpShort=(v,u)=>u!=='b'?cmpFmt(v,u):v>=1e6?fmt(v/1e6,v>=1e7?1:2)+'M':v>=1000?fmt(v/1000,0)+'k':fmt(v);
+const TH_WDF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสฯ','ศุกร์','เสาร์'];
+function cmpFull(m,keys){ const a=m.me.a||{}; return keys.reduce((s,k)=>s+(+a[k]||0),0); }
+function cmpUpto(m,keys,n,allB){
+  if(n>=m.last) return {v:cmpFull(m,keys)};
+  const dd=m.me.dd;
+  if(dd){ let v=0; for(const [d,e] of Object.entries(dd)) if(+d<=n) keys.forEach(k=>{ const i=DD_K.indexOf(k); if(i>=0) v+=e[i]||0; }); return {v}; }
+  if(allB&&m.me.daily){ let v=0; for(const [d,x] of Object.entries(m.me.daily)) if(+d<=n) v+=x; return {v}; }
+  return {v:cmpFull(m,keys)*n/m.dim,approx:true};
+}
+/* value of month m for Category c: role A = the month being looked at, B = the month it is compared with */
+function cmpVal(m,c,u,role,A){
+  const keys=u==='b'?c.b:c.u; if(!keys||!m) return null;
+  const inProg=A.last<A.dim;
+  if(role==='A'){ const f=cmpFull(m,keys); return inProg&&cmpUI.p==='fc'?{v:f*m.dim/m.last,fc:true}:{v:f}; }
+  if(inProg&&cmpUI.p==='same') return cmpUpto(m,keys,A.last,c.k==='all'&&u==='b');
+  const f=cmpFull(m,keys); return m.last<m.dim?{v:f*m.dim/m.last,fc:true}:{v:f};
+}
+function cmpRefs(ms,A){
+  const by=new Map(ms.map(m=>[m.ym,m])); const P=by.get(ymShift(A.ym,-1))||null;
+  if(cmpUI.m==='avg3'){ const L=[1,2,3].map(i=>by.get(ymShift(A.ym,-i))).filter(Boolean); return {list:L,P,label:L.length?`เฉลี่ย ${L.length} เดือนก่อน`:'ไม่มีข้อมูลย้อนหลัง'}; }
+  if(cmpUI.m==='pick'){ const B=by.get(cmpUI.B)||null; return {list:B?[B]:[],P:B,label:B?ymLong(B.ym):'–'}; }
+  if(cmpUI.m==='tg') return {list:P?[P]:[],P,label:P?'เป้า '+ymLong(P.ym):'ไม่มีเป้าเดือนก่อน',tg:true};
+  return {list:P?[P]:[],P,label:P?ymLong(P.ym):'ไม่มีข้อมูลเดือนก่อน'};
+}
+/* the comparison value for Category c */
+function cmpRef(R,c,u,A){
+  if(R.tg){ if(!R.P||u!=='b') return null; const t=c.k==='all'?R.P.me.tgSales:((R.P.me.cat||{})[c.k]||{}).t; if(!t) return null;
+    const inProg=A.last<A.dim; return {v:inProg&&cmpUI.p==='same'?t*A.last/A.dim:t,pro:inProg&&cmpUI.p==='same'}; }
+  const vs=R.list.map(m=>cmpVal(m,c,u,'B',A)).filter(Boolean); if(!vs.length) return null;
+  return {v:vs.reduce((s,x)=>s+x.v,0)/vs.length,approx:vs.some(x=>x.approx)};
+}
+const cmpPct=(a,b)=>b?((a-b)/Math.abs(b))*100:null;
+function cmpTag(d,kind){ if(d==null||!isFinite(d)) return '<span class="ctag n">–</span>';
+  const up=d>0.05, dn=d<-0.05, t=kind==='pt'?`${Math.abs(d).toFixed(0)} จุด`:kind==='rk'?(d?`${d>0?'ขึ้น':'ลง'} ${Math.abs(d)}`:'เท่าเดิม'):`${Math.abs(d).toFixed(0)}%`;
+  return `<span class="ctag ${up?'g':dn?'b':'n'}">${up?'▲':dn?'▼':'•'} ${t}</span>`; }
+
+function cmpCard(id,ms){
+  if(!ms.length) return '';
+  const yms=ms.map(m=>m.ym);
+  if(cmpUI.m!=='pick'||!yms.includes(cmpUI.A)) cmpUI.A=yms[yms.length-1];
+  if(cmpUI.m==='pick'&&!yms.includes(cmpUI.B)) cmpUI.B=yms[Math.max(0,yms.indexOf(cmpUI.A)-1)];
+  const A=ms.find(m=>m.ym===cmpUI.A), inProg=A.last<A.dim, R=cmpRefs(ms,A);
+  const cat=CMP_CATS.find(c=>c.k===cmpUI.cat)||CMP_CATS[0], u=cmpUnit(cat);
+  const per=!inProg?'ทั้งเดือน':cmpUI.p==='same'?`ช่วงวันเดียวกัน 1–${A.last}`:'คาดการณ์ทั้งเดือน (FC)';
+  let approx=false;
+  /* KPI row */
+  const call=CMP_CATS[0], uk=cmpUI.u==='u'&&cmpUI.m!=='tg'?'u':'b';
+  const kA=cmpVal(A,call,uk,'A',A), kB=cmpRef(R,call,uk,A); if(kB&&kB.approx) approx=true;
+  const PB=cmpUI.m==='tg'?(R.P?[R.P]:[]):R.list, avg=f=>PB.length?PB.reduce((s,m)=>s+f(m),0)/PB.length:null;
+  const k2=cmpUI.m==='tg'
+    ? {l:'เป้าเดือนนี้',v:money(A.me.tgSales),t:cmpTag(R.P?cmpPct(A.me.tgSales,R.P.me.tgSales):null),s:R.P?'เทียบเป้า '+TH_M[+R.P.ym.slice(5)-1]:''}
+    : {l:'% เป้า (FC)',v:pct(A.me.fcp,0),t:cmpTag(PB.length?(A.me.fcp-avg(m=>m.me.fcp))*100:null,'pt')};
+  const rB=avg(m=>m.me.rank||0), kp=[
+    {l:uk==='b'?'ยอด 6 Category':'เครื่องหลัก (ชิ้น)',v:cmpFmt(kA&&kA.v,uk),t:cmpTag(kA&&kB?cmpPct(kA.v,kB.v):null),s:kB?`${R.tg?'เป้า':R.list.length===1?TH_M[+R.list[0].ym.slice(5)-1]:'เฉลี่ย'} ${cmpFmt(kB.v,uk)}`:''},
+    k2,
+    {l:'Cover+ ATT',v:pct(A.me.att.smile,0),t:cmpTag(PB.length?(A.me.att.smile-avg(m=>m.me.att.smile))*100:null,'pt')},
+    {l:'อันดับ',v:A.me.rank?`${A.me.rank}/${A.team.n}`:'–',t:A.me.rank&&rB?cmpTag(Math.round(rB-A.me.rank),'rk'):cmpTag(null)}];
+  /* selected Category */
+  const vA=cmpVal(A,cat,u,'A',A), vB=cmpRef(R,cat,u,A); if(vB&&vB.approx) approx=true;
+  const d=vA&&vB?vA.v-vB.v:null, p=vA&&vB?cmpPct(vA.v,vB.v):null, up=d!=null&&d>=0;
+  const mx=Math.max(vA?vA.v:0,vB?vB.v:0)*1.05||1;
+  const rk=cat.k==='all'?(A.me.rank?`อันดับ ${A.me.rank}/${A.team.n} (FC%)`:''):((A.me.crk||{})[cat.k]?`อันดับ ${(A.me.crk||{})[cat.k]}/${A.team.n} ใน ${cat.l}`:'');
+  const hist=ms.filter(m=>m.ym<=A.ym).slice(-6).map(m=>({ym:m.ym,v:m.ym===A.ym?(vA?vA.v:0):(cmpVal(m,cat,u,'B',{last:1,dim:1})||{v:0}).v}));
+  const hm=Math.max(...hist.map(h=>h.v),1), bYm=R.list.length===1?R.list[0].ym:null;
+  /* short summary */
+  const rows=CMP_CATS.filter(c=>c.k!=='all'&&c.b).map(c=>{ const a=cmpVal(A,c,'b','A',A), b=cmpRef(R,c,'b',A); return a&&b?{c,d:a.v-b.v}:null; }).filter(Boolean).sort((x,y)=>y.d-x.d);
+  const gains=rows.filter(x=>x.d>0).slice(0,2), drops=rows.filter(x=>x.d<0).slice(-1);
+  const unitL=R.tg?[]:CMP_CATS.filter(c=>!c.b).map(c=>{ const a=cmpVal(A,c,'u','A',A), b=cmpRef(R,c,'u',A); return a&&b?`${c.l} ${cmpFmt(a.v,'u')} ชิ้น (${a.v-b.v>=0?'▲':'▼'}${cmpFmt(Math.abs(a.v-b.v),'u')})`:null; }).filter(Boolean);
+  let sum='';
+  if(gains.length) sum+=`<div class="g">▲ ${R.tg?'เกินเป้ามากสุด':'ดีขึ้นมากสุด'}: ${gains.map(x=>`${x.c.l} (+${fmt(x.d)} บาท)`).join(' และ ')}</div>`;
+  if(drops.length) sum+=`<div class="b">▼ ${R.tg?'ต่ำกว่าเป้ามากสุด':'ลดลงมากสุด'}: ${drops.map(x=>`${x.c.l} (−${fmt(-x.d)} บาท)`).join('')}</div>`;
+  if(unitL.length) sum+=`<div>🛡️ ${unitL.join(' · ')}</div>`;
+  if(!R.tg&&PB.length&&A.team&&A.team.med){ const me=(A.me.fcp-avg(m=>m.me.fcp))*100, tm=(A.team.med.fcp-avg(m=>m.team&&m.team.med?m.team.med.fcp:0))*100;
+    sum+=`<div class="m">FC% ของคุณ ${me>=0?'▲':'▼'} ${Math.abs(me).toFixed(0)} จุด · ค่ากลางทีม ${tm>=0?'▲':'▼'} ${Math.abs(tm).toFixed(0)} จุด → <b class="${me>=tm?'g':'b'}">${me>=tm?'ดีกว่าทีม':'ต่ำกว่าทีม'}</b></div>`; }
+  if(!sum) sum='<div class="m">ยังไม่มีข้อมูลให้เทียบ</div>';
+  const modes=[['prev','เดือนก่อน'],['avg3','เฉลี่ย 3 เดือนก่อน'],['tg','เป้าเดือนก่อน'],['pick','เลือกเดือนเอง']];
+  const opt=sel=>ms.slice().reverse().map(m=>`<option value="${m.ym}" ${m.ym===sel?'selected':''}>${ymLong(m.ym)}</option>`).join('');
+  return `<section class="card sec" id="cmpCard" style="margin-top:12px">
+    <div class="sechead" style="margin-bottom:8px"><div><h2>🔍 เทียบผลงานระหว่างเดือน</h2><div class="hint">${ymLong(A.ym)}${inProg?` (ถึงวันที่ ${A.last})`:''} เทียบกับ ${esc(R.label)} · ${per}</div></div>
+      ${cmpUI.m==='tg'?'<span class="muted small">เป้าเป็นบาท</span>':`<div class="seg" id="cmpU"><button data-v="b" class="${cmpUI.u==='b'?'on':''}">บาท</button><button data-v="u" class="${cmpUI.u==='u'?'on':''}">ชิ้น</button></div>`}</div>
+    <div class="chips" id="cmpM">${modes.map(([k,l])=>`<button data-v="${k}" class="${cmpUI.m===k?'on':''}">${l}</button>`).join('')}</div>
+    ${cmpUI.m==='pick'?`<div class="cmppick"><select class="btn sm" id="cmpA">${opt(cmpUI.A)}</select><span class="muted small">เทียบกับ</span><select class="btn sm" id="cmpB">${opt(cmpUI.B)}</select></div>`:''}
+    ${inProg?`<div class="chips" id="cmpP" style="margin-top:8px"><button data-v="same" class="${cmpUI.p==='same'?'on':''}">ช่วงวันเดียวกัน (1–${A.last})</button><button data-v="fc" class="${cmpUI.p==='fc'?'on':''}">คาดการณ์ทั้งเดือน (FC)</button></div>`:''}
+    <div class="cmpk">${kp.map(k=>`<div><small>${k.l}</small><b class="num">${k.v}</b>${k.t}${k.s?`<span class="muted small cmpks">${k.s.trim()}</span>`:''}</div>`).join('')}</div>
+    <div class="cmppane">
+      <div class="cmpph"><select class="btn sm" id="cmpCat">${CMP_CATS.map(c=>`<option value="${c.k}" ${c.k===cat.k?'selected':''}>${c.l}</option>`).join('')}</select><span class="muted small">${rk}</span></div>
+      <div class="cmpbig"><div><div class="muted small">${esc(cat.k==='all'&&u==='u'?cat.ul:cat.l)} · ${ymLong(A.ym)}${vA&&vA.fc?' (FC)':''}</div><b class="num">${vA?cmpFmt(vA.v,u)+cmpUnitL(u):'–'}</b></div>
+        ${d!=null?`<div class="cmpdl ${up?'g':'b'}"><b>${up?'▲':'▼'} ${p==null?'':Math.abs(p).toFixed(0)+'%'}</b><span>${up?'+':'−'}${cmpFmt(Math.abs(d),u)}${cmpUnitL(u)}</span></div>`:`<div class="cmpdl n"><span>${R.tg&&u!=='b'?'ไม่มีเป้าเป็นชิ้น':'ไม่มีข้อมูลให้เทียบ'}</span></div>`}</div>
+      <div class="cmpbars">
+        <span>${TH_M[+A.ym.slice(5)-1]}</span><div class="trk"><i style="width:${vA?vA.v/mx*100:0}%;background:${up||d==null?'var(--good)':'var(--bad)'}"></i></div><span class="num">${vA?cmpFmt(vA.v,u):'–'}</span>
+        <span class="muted">${R.tg?'เป้า':R.list.length===1?TH_M[+R.list[0].ym.slice(5)-1]:'เฉลี่ย'}</span><div class="trk"><i style="width:${vB?vB.v/mx*100:0}%;background:var(--text-muted)"></i></div><span class="num muted">${vB?cmpFmt(vB.v,u):'–'}</span></div>
+      <div class="cmpmini-h"><span>${hist.length} เดือนล่าสุด</span>${vB&&vB.pro?'<span>เป้าคิดตามสัดส่วนวัน</span>':''}</div>
+      <div class="cmpmini">${hist.map(h=>`<div title="${ymLong(h.ym)} · ${cmpFmt(h.v,u)}${cmpUnitL(u)}"><em class="num">${cmpShort(h.v,u)}</em><i class="${h.ym===A.ym?'a':h.ym===bYm?'b':''}" style="height:${Math.max(3,h.v/hm*46)}px"></i>${TH_M[+h.ym.slice(5)-1]}${h.ym===A.ym&&inProg&&cmpUI.p==='same'?'*':''}</div>`).join('')}</div>
+      ${inProg&&cmpUI.p==='same'?`<div class="muted small" style="margin-top:4px">* ${TH_M[+A.ym.slice(5)-1]} = ยอดถึงวันที่ ${A.last} (เดือนยังไม่จบ)</div>`:''}
+    </div>
+    <div class="cmpsum"><div class="h">สรุปสั้นๆ</div>${sum}</div>
+    ${approx?'<div class="muted small" style="margin-top:6px">≈ บางเดือนยังไม่มียอดรายวันแยก Category จึงประมาณตามสัดส่วนวัน</div>':''}
+  </section>`;
+}
+function bindCmp(id){
+  const re=()=>{ const el=$('#cmpCard'); if(!el) return; el.outerHTML=cmpCard(id,monthsFor(id)); bindCmp(id); };
+  const grp=(sel,fn)=>document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{ fn(b.dataset.v); re(); });
+  grp('#cmpM',v=>{ cmpUI.m=v; }); grp('#cmpU',v=>{ cmpUI.u=v; }); grp('#cmpP',v=>{ cmpUI.p=v; });
+  const c=$('#cmpCat'); if(c) c.onchange=()=>{ cmpUI.cat=c.value; re(); };
+  const a=$('#cmpA'); if(a) a.onchange=()=>{ cmpUI.A=a.value; re(); };
+  const b=$('#cmpB'); if(b) b.onchange=()=>{ cmpUI.B=b.value; re(); };
+}
+
+/* ---------- best hours (day × hour, 10:00–22:00) ---------- */
+function hrWeeks(ym,dim){ const W=[]; let s=1; for(let d=2; d<=dim; d++){ if(new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5)-1,d)).getUTCDay()===0){ W.push([s,d-1]); s=d; } } W.push([s,dim]); return W; }
+const hrWd=(ym,d)=>new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5)-1,d)).getUTCDay();
+function hrWorked(m,id,from,to){
+  const marks=shiftOf(m.ym,id), hasR=Object.keys(rosterOf(m.ym,id)).length>0||Object.keys(marks).length>0, out=[];
+  for(let d=from; d<=Math.min(to,m.last); d++){ const h=m.me.hr[String(d)], sold=!!(h&&h.some(v=>v)); if(hasR?(!marks[String(d)]||sold):sold) out.push(d); }
+  return out;
+}
+const hrShort=(v,u)=>{ if(!v) return ''; if(u==='u') return v<10&&Math.round(v)!==v?fmt(v,1):fmt(v); return v>=1000?(v>=9950?fmt(v/1000,0):fmt(v/1000,1))+'k':fmt(v); };
+function hourCard(id,ms){
+  const HM=ms.filter(m=>m.me.hr&&Object.keys(m.me.hr).length);
+  const head=`<div class="sechead" style="margin-bottom:8px"><div><h2>⏰ ช่วงเวลาที่ฉันขายดี</h2><div class="hint">10:00–22:00 · ตามเวลาออกบิล อาจคลาดจากเวลาขายจริง · เฉลี่ยเฉพาะวันที่มาทำงาน</div></div>`;
+  if(!HM.length) return `<section class="card sec" id="hrCard" style="margin-top:12px">${head}</div><div class="empty" style="padding:14px 0">ยังไม่มีข้อมูลรายชั่วโมง — จะเริ่มมีหลังอัปโหลดไฟล์ยอดขายครั้งถัดไป (เดือนเก่าต้องอัปโหลดไฟล์เดือนนั้นซ้ำ)</div></section>`;
+  if(!HM.some(m=>m.ym===hrUI.ym)) hrUI.ym=HM[HM.length-1].ym;
+  const m=HM.find(x=>x.ym===hrUI.ym), u=hrUI.u, off=u==='b'?0:BM_NH, W=hrWeeks(m.ym,m.dim).filter(w=>w[0]<=m.last);
+  if(hrUI.w==null||hrUI.w>=W.length) hrUI.w=W.length-1;
+  const dayList=Object.keys(m.me.hr).map(Number).filter(d=>d<=m.last).sort((a,b)=>a-b);
+  if(!dayList.includes(hrUI.d)) hrUI.d=dayList[dayList.length-1];
+  const cell=(d,i)=>{ const h=m.me.hr[String(d)]; return h?h[off+i]||0:0; };
+  const avgOf=days=>[...Array(BM_NH)].map((_,i)=>days.length?days.reduce((s,d)=>s+cell(d,i),0)/days.length:0);
+  let rows=[], used=[];
+  if(hrUI.p==='m'){ const wk=hrWorked(m,id,1,m.dim); used=wk;
+    for(let wd=0; wd<7; wd++){ const ds=wk.filter(d=>hrWd(m.ym,d)===wd); rows.push({l:TH_WD[wd],s:ds.length?`${ds.length} วัน`:'',v:ds.length?avgOf(ds):null,wd}); } }
+  else if(hrUI.p==='w'){ const [a,b]=W[hrUI.w], wk=hrWorked(m,id,a,b); used=wk;
+    for(let d=a; d<=Math.min(b,m.last); d++) rows.push({l:`${TH_WD[hrWd(m.ym,d)]} ${d}`,v:wk.includes(d)?avgOf([d]):null,s:wk.includes(d)?'':'หยุด',wd:hrWd(m.ym,d),d}); }
+  else { used=[hrUI.d]; rows.push({l:`${TH_WD[hrWd(m.ym,hrUI.d)]} ${hrUI.d}`,v:avgOf([hrUI.d]),wd:hrWd(m.ym,hrUI.d),d:hrUI.d}); }
+  const col=avgOf(used), cm=Math.max(...col), ch=cm>0?col.indexOf(cm):-1;
+  let mx=0, top=null; rows.forEach((r,ri)=>r.v&&r.v.forEach((v,i)=>{ if(v>mx){ mx=v; top=[ri,i]; } }));
+  const full=v=>u==='b'?fmt(v)+' บาท':(Math.round(v*10)/10).toLocaleString('th-TH')+' ชิ้น';
+  let ins=ch>=0?`ชั่วโมงที่ขายดีสุด: <b>${BM_H0+ch}:00–${BM_H0+ch+1}:00</b> ${hrUI.p==='d'?'':'เฉลี่ย '}${full(cm)}${hrUI.p==='d'?'':'/วัน'}`:'ยังไม่มียอดในช่วงที่เลือก';
+  if(top&&hrUI.p!=='d') { const r=rows[top[0]]; ins+=`<br>ช่องที่ดีที่สุด: วัน${TH_WDF[r.wd]}${r.d?' ที่ '+r.d:''} เวลา ${BM_H0+top[1]}:00–${BM_H0+top[1]+1}:00 (${full(mx)})`; }
+  if(hrUI.p==='w'&&hrUI.wc!==''&&W[+hrUI.wc]){ const [a,b]=W[+hrUI.wc], o=hrWorked(m,id,a,b), x=avgOf(used).reduce((s,v)=>s+v,0), y=avgOf(o).reduce((s,v)=>s+v,0);
+    if(y) { const pc=(x-y)/y*100; ins+=`<br>เทียบสัปดาห์ที่ ${+hrUI.wc+1} (${a}–${b}): เฉลี่ยต่อวันทำงาน ${pc>=0?'▲':'▼'} ${Math.abs(pc).toFixed(0)}%`; } }
+  const wLab=(w,i)=>`สัปดาห์ ${i+1} (${w[0]}–${Math.min(w[1],m.last)})`;
+  return `<section class="card sec" id="hrCard" style="margin-top:12px">${head}
+      <div class="seg" id="hrU"><button data-v="b" class="${u==='b'?'on':''}">บาท</button><button data-v="u" class="${u==='u'?'on':''}">ชิ้น</button></div></div>
+    <div class="hrctl"><div class="chips" id="hrP">${[['m','ทั้งเดือน'],['w','รายสัปดาห์'],['d','รายวัน']].map(([k,l])=>`<button data-v="${k}" class="${hrUI.p===k?'on':''}">${l}</button>`).join('')}</div>
+      <select class="btn sm" id="hrYm">${HM.slice().reverse().map(x=>`<option value="${x.ym}" ${x.ym===m.ym?'selected':''}>${ymLong(x.ym)}</option>`).join('')}</select>
+      ${hrUI.p==='w'?`<select class="btn sm" id="hrW">${W.map((w,i)=>`<option value="${i}" ${i===hrUI.w?'selected':''}>${wLab(w,i)}</option>`).join('')}</select><span class="muted small">เทียบกับ</span><select class="btn sm" id="hrWc"><option value="">ไม่เทียบ</option>${W.map((w,i)=>i===hrUI.w?'':`<option value="${i}" ${String(i)===String(hrUI.wc)?'selected':''}>${wLab(w,i)}</option>`).join('')}</select>`:''}
+      ${hrUI.p==='d'?`<select class="btn sm" id="hrD">${dayList.slice().reverse().map(d=>`<option value="${d}" ${d===hrUI.d?'selected':''}>${TH_WD[hrWd(m.ym,d)]} ${d} ${TH_M[+m.ym.slice(5)-1]}</option>`).join('')}</select>`:''}
+      ${hrUI.p==='m'?`<span class="muted small">เฉลี่ยทุกสัปดาห์ แยก อา.–ส.</span>`:''}</div>
+    <div class="muted small" style="margin-top:12px">${hrUI.p==='d'?'ยอดแต่ละชั่วโมง':'เฉลี่ยต่อวันทำงาน แต่ละชั่วโมง'}</div>
+    <div class="hrscroll"><div class="hrtot"><span></span>${col.map((v,i)=>`<div class="${i===ch?'top':''}"><em class="num">${hrShort(v,u)}</em><i style="height:${cm?Math.max(v?3:0,v/cm*46):0}px"></i></div>`).join('')}</div>
+    <div class="hrgrid"><span></span>${[...Array(BM_NH)].map((_,i)=>`<span class="hh">${BM_H0+i}</span>`).join('')}
+      ${rows.map((r,ri)=>`<b class="${r.wd===0||r.wd===6?'we':''}">${r.l}${r.s?`<small>${r.s}</small>`:''}</b>`+(r.v?r.v.map((v,i)=>{ const k=mx?Math.round(8+87*v/mx):0, isTop=top&&top[0]===ri&&top[1]===i;
+        return `<i class="num${isTop?' top':''}" title="${r.d?'':'วัน'}${r.l} ${BM_H0+i}:00–${BM_H0+i+1}:00 · ${full(v)}" style="background:color-mix(in srgb,var(--s1) ${v?k:0}%,var(--surface-2));color:${k>55?'#fff':'var(--text-primary)'}">${hrShort(v,u)}</i>`; }).join(''):`<i class="off" style="grid-column:span ${BM_NH}">${r.s||'ไม่ได้มาทำงาน'}</i>`)).join('')}
+    </div></div>
+    <div class="hrins">${ins}</div>
+  </section>`;
+}
+function bindHour(id){
+  const re=()=>{ const el=$('#hrCard'); if(!el) return; el.outerHTML=hourCard(id,monthsFor(id)); bindHour(id); };
+  const grp=(sel,fn)=>document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{ fn(b.dataset.v); re(); });
+  grp('#hrU',v=>{ hrUI.u=v; }); grp('#hrP',v=>{ hrUI.p=v; });
+  const on=(s,fn)=>{ const e=$(s); if(e) e.onchange=()=>{ fn(e.value); re(); }; };
+  on('#hrYm',v=>{ hrUI.ym=v; hrUI.w=null; hrUI.wc=''; hrUI.d=null; }); on('#hrW',v=>{ hrUI.w=+v; if(String(hrUI.wc)===v) hrUI.wc=''; }); on('#hrWc',v=>{ hrUI.wc=v; }); on('#hrD',v=>{ hrUI.d=+v; });
+}
+
 function bindProfile(id){
-  bindPeriod(); bindShifts();
+  bindPeriod(); bindShifts(); bindCmp(id); bindHour(id);
   document.querySelectorAll('#commMonths button').forEach(b=>b.onclick=()=>{ commYm=b.dataset.ym; render(); });
   const ms=monthsFor(id); const g=goals();
   const metricDef={fcp:{l:'ยอดขาย (FC%)',v:m=>m.me.fcp,t:m=>m.team.med.fcp,goal:1,fmt:v=>pct(v,0)},smile:{l:'Cover+ ATT',v:m=>m.me.att.smile,t:m=>m.team.med.smile,goal:g.smile,fmt:v=>pct(v,0)},
@@ -2679,7 +2931,7 @@ function renderCheck(el,ck){
 async function recomputeWithMap(){
   if(!lastParsed){ const ok=await save('บันทึกการจัด Category แล้ว · จะใช้กับการอัปโหลดครั้งถัดไป (อัปไฟล์ใหม่เพื่อคำนวณยอดเดิม)'); render(); return ok; }
   try{ const A=aggregateRaw(lastParsed.raw,effMap()); lastCheck=A.check; state.settings.lastCheck=compactCheck(A.check,lastParsed.fname); if(A.check.cn) state.cnMatch=A.check.cn;
-    const stored=await storeUploadedMonths(A.rows,lastParsed.tg,lastParsed.fname,true,A.check.xd); await incPushSku(A.sku,true);
+    const stored=await storeUploadedMonths(A.rows,lastParsed.tg,lastParsed.fname,true,A.check.xd,lastParsed.hx); await incPushSku(A.sku,true);
     const latest=stored[stored.length-1], curYm=monthInfo().ym; if(!curYm||latest.ym>=curYm){ state.rows=latest.rows; state.updatedAt=Date.now(); }
     const ok=await save('จัด Category และคำนวณยอดใหม่แล้ว'); renderCheck($('#upCheck'),lastCheck); render(); return ok;
   }catch(e){ toast('คำนวณใหม่ไม่สำเร็จ: '+e.message); return false; }
@@ -2700,13 +2952,14 @@ async function handleFile(f){
     const applyTG=list=>{ const old=new Map(state.staff.map(p=>[String(p.id),p])); state.staff=list.map(t=>{ const o=old.get(String(t.id)); return o? {...o,tg:t.tg,name:o.name||t.name,pos:t.pos||o.pos} : t; }); };
     if(aoa){
       const P=parseData(aoa); if(P.fileMap) state.settings.catMapFile=P.fileMap; if(FEAT_BM) try{ BX=bmExtract(aoa); }catch(e){ console.warn('bm extract',e); }
-      lastParsed={raw:P.raw,tg,fname:f.name,merge:$('#mergeChk').checked};
+      let HX=null; try{ HX=staffHourExtract(aoa); }catch(e){ console.warn('hour extract',e); }
+      lastParsed={raw:P.raw,tg,fname:f.name,merge:$('#mergeChk').checked,hx:HX};
       const A=aggregateRaw(P.raw,effMap()); let rows=A.rows; const names=P.names, n=P.raw.length, bad=P.bad;
       lastCheck=A.check; state.settings.lastCheck=compactCheck(A.check,f.name); if(A.check.cn) state.cnMatch=A.check.cn;
       if(!rows.length) throw new Error('ไม่พบรายการขายในไฟล์');
       state.names={...state.names,...names};
       status('busy','⏳ กำลังบันทึกประวัติรายเดือน…');
-      const stored=await storeUploadedMonths(rows,tg,f.name,$('#mergeChk').checked,lastCheck?lastCheck.xd:null); await incPushSku(A.sku,$('#mergeChk').checked);
+      const stored=await storeUploadedMonths(rows,tg,f.name,$('#mergeChk').checked,lastCheck?lastCheck.xd:null,HX); await incPushSku(A.sku,$('#mergeChk').checked);
       const curYm=monthInfo().ym; const latest=stored[stored.length-1]; bmM=bmMonths(stored,tg); for(const sm of stored){ const c=bmDayCats(sm.rows); for(const [d,v] of Object.entries(c)){ BX=BX||{}; BX[d]=Object.assign(BX[d]||{},{c:v}); } }
       if(!state.rows.length||!curYm||latest.ym>=curYm){ state.rows=latest.rows; state.source=f.name; state.updatedAt=Date.now(); upd=true;
         if(tg){ applyTG(tg); } }
@@ -2960,6 +3213,24 @@ function bmExtract(aoa){
   for(const x of Object.values(bills)) if(x.s>0){ const e=D[x.d]; e.b++; if(x.hi!=null) e.h[x.hi][2]++; }
   for(const e of Object.values(D)){ e.s=Math.round(e.s); e.ar=Math.round(e.ar); e.h=e.h.map(a=>[Math.round(a[0]),a[1],a[2]]); }
   return D;
+}
+/* per-staff sales by hour (10:00–21:00 slots) from the raw DATA sheet: {date:{officerId:[baht×12, ST units×12]}} */
+function staffHourExtract(aoa){
+  const H=aoa[0].map(x=>String(x==null?'':x).trim()), ix=k=>H.indexOf(k);
+  const c={o:ix('Officer (ID)'),n:ix('Number'),p:ix('ราคาขายตามบิล'),cat:ix('Category (ID)'),dt:ix('Doc Date')};
+  const subs=H.map((h,i)=>h==='Sub Category'?i:-1).filter(i=>i>=0);
+  if(c.o<0||c.p<0||c.dt<0) return null;
+  const out={};
+  for(let i=1;i<aoa.length;i++){ const r=aoa[i]; const o=Math.round(num(r[c.o])); if(!o||o===1) continue;
+    const d=parseDate(r[c.dt]); if(!d) continue;
+    let hr=null; const v=r[c.dt]; if(typeof v==='number'){ hr=Math.floor((v%1)*24+1e-6); } else { const m=String(v).match(/(\d{1,2}):(\d{2})/); if(m) hr=+m[1]; }
+    if(hr==null) continue; const hi=Math.min(BM_NH-1,Math.max(0,hr-BM_H0));
+    const p=num(r[c.p]), q=num(r[c.n]), cat=c.cat>=0?Math.round(num(r[c.cat])):0;
+    const e=((out[d] ||= {})[String(o)] ||= Array(BM_NH*2).fill(0));
+    e[hi]+=p;
+    if(p>0&&(BM_LOB[cat]||subs.some(j=>BM_PODS.has(low(r[j]))))) e[BM_NH+hi]+=q; }
+  for(const byO of Object.values(out)) for(const e of Object.values(byO)) e.forEach((v,i)=>e[i]=Math.round(v));
+  return out;
 }
 /* monthly Category totals for year-on-year: every seller except online bills (ID 1), so staff who have left still count */
 function bmMonthOf(rows,tgL,last){
@@ -3717,7 +3988,11 @@ $('#loginGo').onclick=async()=>{ const k=$('#keyInp').value.trim(); if(!k) retur
     if(r2.ok){ const w=await r2.json(); mgrKey=k; mgrName=w.name; LS.set('mt_mkey',k); LS.set('mt_mname',w.name); setAdmin(false); $('#loginScrim').classList.remove('on'); toast('เข้าสู่ระบบหัวหน้าร้าน: '+w.name); profCache.all=null; if(!location.hash.startsWith('#p')) location.hash='profile'; render(); return; }
     s.className='status on err'; s.textContent='✕ รหัสไม่ถูกต้อง'; }catch(e){ s.className='status on err'; s.textContent='✕ ติดต่อเซิร์ฟเวอร์ไม่ได้'; } };
 $('#logoutBtn').onclick=()=>{ adminKey=null; LS.set('mt_key',null); mgrKey=null; LS.set('mt_mkey',null); profCache.all=null; setAdmin(false); toast('ออกจากระบบแล้ว'); render(); };
-async function ensureMonthHistory(){ if(!adminKey||!state.rows.length) return; try{ const idx=await api('months',{},'admin'); const ym=monthInfo().ym; const e=idx.find(x=>x.ym===ym); if(ym&&(!e||(e.sv||1)<2)) await syncCurrentMonth(); }catch(e){} }
+async function ensureMonthHistory(){ if(!adminKey||!state.rows.length) return; try{ const idx=await api('months',{},'admin'); const ym=monthInfo().ym; const e=idx.find(x=>x.ym===ym); if(ym&&(!e||(e.sv||1)<3)) await syncCurrentMonth();
+    /* one-time: re-summarize older months from their stored rows so the month-comparison card has daily Category data */
+    for(const x of idx){ if(x.ym===ym||(x.sv||1)>=3) continue; try{ const ex=await api('months?ym='+x.ym,{},'admin'); if(!ex||!ex.rows||!ex.rows.length) continue;
+      await postMonth(x.ym,ex.rows,ex.tg||{},ex.staff&&ex.staff.length?ex.staff:state.staff,ex.source||'',undefined,hrCarry(x.ym,ex,null)); profCache.all=null; }catch(err){ console.warn('backfill',x.ym,err); } }
+  }catch(e){} }
 
 setAdmin(!!adminKey);
 $('#monthSel').onchange=e=>viewMonth(e.target.value);
