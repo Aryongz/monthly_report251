@@ -1344,7 +1344,7 @@ async function syncCurrentMonth(){
   if(!adminKey||!state.rows.length||viewYm) return false;
   const M=monthInfo(); if(!M.ym) return false;
   try{ let ex=null; try{ ex=await api('months?ym='+M.ym,{},'admin'); }catch(e){}
-    await postMonth(M.ym,state.rows,tgMapOf(state.staff),state.staff,state.source,undefined,hrCarry(M.ym,ex,null)); profCache.all=null; return true; }
+    summaryFor.p=null; await postMonth(M.ym,state.rows,tgMapOf(state.staff),state.staff,state.source,undefined,hrCarry(M.ym,await summaryFor(M.ym,ex),null)); profCache.all=null; return true; }
   catch(e){ console.error(e); toast('บันทึกประวัติรายเดือนไม่สำเร็จ: '+e.message); return false; }
 }
 /* called by the upload handler: store every month found in the file */
@@ -1355,7 +1355,14 @@ function hrCarry(ym,existing,hx,newDays){
   if(hx) for(const [iso,byO] of Object.entries(hx)) if(iso.startsWith(ym)){ out[iso]={...(out[iso]||{}),...byO}; }
   return out;
 }
+/* the stored month summary (for carrying hours over). months?ym may not include the summary, so fall back to the profiles list */
+async function summaryFor(ym,existing){
+  if(existing&&existing.summary&&existing.summary.staff) return existing;
+  try{ if(!summaryFor.p) summaryFor.p=api('profiles'); const P=await summaryFor.p; const m=((P&&P.months)||[]).find(x=>x&&x.ym===ym); return m?{summary:m}:null; }
+  catch(e){ summaryFor.p=null; return null; }
+}
 async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx){
+  summaryFor.p=null;
   const byM={}; rowsAll.forEach(r=>{ (byM[r[0].slice(0,7)] ||= []).push(r); });
   const yms=Object.keys(byM).sort(); const out=[];
   for(const ym of yms){
@@ -1368,7 +1375,7 @@ async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx){
     else if(existing&&existing.tg&&Object.keys(existing.tg).length){ tgMap=existing.tg; staffList=existing.staff&&existing.staff.length?existing.staff:state.staff; tgFrom='เป้าเดิมของเดือนนี้'; }
     else { tgMap=tgMapOf(state.staff); staffList=state.staff; tgFrom='เป้าปัจจุบัน'; }
     let x; if(xd){ const nd=new Set(byM[ym].map(r=>r[0])); x={}; if(merge&&existing&&existing.x) for(const [d,o] of Object.entries(existing.x)) if(!nd.has(d)) x[d]=o; for(const [d,o] of Object.entries(xd)) if(d.startsWith(ym)) x[d]=o; xCache[ym]=x; }
-    const nd2=new Set(byM[ym].map(r=>r[0])); const hxm=hrCarry(ym,merge?existing:null,hx,nd2);
+    const nd2=new Set(byM[ym].map(r=>r[0])); const hxm=hrCarry(ym,merge?await summaryFor(ym,existing):null,hx,nd2);
     await postMonth(ym,rows,tgMap,staffList,source,x,(hx||merge)?hxm:undefined);
     out.push({ym,rows,tgMap,staffList,tgFrom});
   }
@@ -3991,7 +3998,7 @@ $('#logoutBtn').onclick=()=>{ adminKey=null; LS.set('mt_key',null); mgrKey=null;
 async function ensureMonthHistory(){ if(!adminKey||!state.rows.length) return; try{ const idx=await api('months',{},'admin'); const ym=monthInfo().ym; const e=idx.find(x=>x.ym===ym); if(ym&&(!e||(e.sv||1)<3)) await syncCurrentMonth();
     /* one-time: re-summarize older months from their stored rows so the month-comparison card has daily Category data */
     for(const x of idx){ if(x.ym===ym||(x.sv||1)>=3) continue; try{ const ex=await api('months?ym='+x.ym,{},'admin'); if(!ex||!ex.rows||!ex.rows.length) continue;
-      await postMonth(x.ym,ex.rows,ex.tg||{},ex.staff&&ex.staff.length?ex.staff:state.staff,ex.source||'',undefined,hrCarry(x.ym,ex,null)); profCache.all=null; }catch(err){ console.warn('backfill',x.ym,err); } }
+      await postMonth(x.ym,ex.rows,ex.tg||{},ex.staff&&ex.staff.length?ex.staff:state.staff,ex.source||'',undefined,hrCarry(x.ym,await summaryFor(x.ym,ex),null)); profCache.all=null; }catch(err){ console.warn('backfill',x.ym,err); } }
   }catch(e){} }
 
 setAdmin(!!adminKey);
