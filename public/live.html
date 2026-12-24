@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผังร้านมีชีวิต สาขา 251</title>
+<meta name="claude:search" content="An animated store floor-plan dashboard in Thai for a wall screen. Cartoon staff stand at their positions and serve simulated customers among product tables that turn green, orange or red by sales against target. It alternates between today and the month, and tapping a staff member shows their sales.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#123c42;--deep:#0b2a2f;--ink:#fff;--soft:#b9d3d3;--sun:#ffd23f;--g:#1c9a58;--o:#ffb02e;--r:#d8402f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Kanit,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#app{height:100dvh;display:grid;grid-template-rows:auto 1fr}
+header{background:var(--deep);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,2.4vw,48px);padding:clamp(8px,.8vw,16px) clamp(14px,1.8vw,36px)}
+h1{margin:0;font-size:clamp(20px,1.7vw,34px);font-weight:600;line-height:1.15}
+#sub{color:var(--soft);font-size:clamp(13px,.95vw,19px)}
+#kpi{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:clamp(10px,1.2vw,24px)}
+#big{font-size:clamp(28px,3.1vw,62px);font-weight:700;line-height:1;white-space:nowrap}
+#kl{font-size:clamp(13px,.95vw,19px);color:var(--soft)}
+#pc{font-size:clamp(26px,2.6vw,52px);font-weight:700;line-height:1;color:var(--sun)}
+.bar{height:clamp(12px,1.1vw,22px);background:#ffffff22;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px;transition:width 1s}
+#ctl{display:flex;align-items:center;gap:8px}
+#clock{font-size:clamp(24px,2.3vw,46px);font-weight:600;font-variant-numeric:tabular-nums;margin-right:8px}
+.seg{display:flex;background:#ffffff1c;border-radius:12px;padding:3px}
+.seg button,.ic{background:none;min-height:44px;padding:0 14px;border-radius:10px;font-size:16px}
+.ic{background:#ffffff1c;min-width:44px;padding:0 12px}
+.seg [aria-pressed=true]{background:var(--sun);color:#17292b}
+#stage{position:relative;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+#side{position:absolute;display:flex;flex-direction:column;gap:.35em;font-size:clamp(13px,calc(var(--s,1)*11.4px),32px)}
+#side h2{margin:0;font-size:1.25em;font-weight:600;line-height:1.2}
+#side ol{list-style:none;margin:0;padding:0;display:grid;gap:.3em}
+#side li{display:grid;grid-template-columns:1.7em 1fr auto;align-items:center;gap:.5em;background:#ffffff14;border-radius:.6em;padding:.22em .7em}
+#side li:first-child{background:var(--sun);color:#17292b}
+#side li b{font-weight:700;font-size:1.15em}
+#gap{font-weight:600}#gap b{color:var(--sun);font-size:1.35em}
+#note{color:var(--soft);font-size:max(13px,.8em)}
+#tip{position:absolute;z-index:5;background:#fff;color:#17292b;border-radius:14px;padding:12px 16px;width:min(280px,calc(100vw - 16px));box-shadow:0 10px 30px #0007;pointer-events:none}
+#tip[hidden]{display:none}#tip h3{margin:0;font-size:22px;line-height:1.2}#tip p{margin:0;color:#4b6163;font-size:14px}
+#tip .t{font-size:26px;font-weight:700;margin-top:4px;line-height:1.2}
+#tip dl{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:6px 0 0;font-size:15px}#tip dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--sun);color:#17292b;border-radius:99px;padding:8px 24px;font-size:clamp(18px,1.6vw,32px);font-weight:600;white-space:nowrap}
+#toast[hidden]{display:none}
+@media(max-width:900px){
+#app{height:auto;min-height:100dvh;grid-template-rows:auto auto}
+header{grid-template-columns:1fr;gap:10px}#ctl{flex-wrap:wrap}
+#stage{overflow:visible}canvas{position:static;height:auto}
+#side{position:static;padding:14px 16px 24px;font-size:16px;background:var(--bg)}}
+</style></head><body>
+<div id="app">
+<header>
+ <div><h1 id="store">Studio 7 Mega Bangna</h1><div id="sub">กำลังโหลดข้อมูล</div></div>
+ <div id="kpi"><div><div id="kl">ยอดขายวันนี้</div><div id="big">–</div></div><div><div id="tgt" style="font-size:clamp(13px,.95vw,19px);color:var(--soft)"></div><div class="bar"><i id="fill"></i></div></div><div id="pc">–</div></div>
+ <div id="ctl"><span id="clock"></span><div class="seg"><button id="bd" aria-pressed="true">วันนี้</button><button id="bm" aria-pressed="false">เดือนนี้</button></div><button class="ic" id="bp">หยุด</button><button class="ic" id="bf">เต็มจอ</button></div>
+</header>
+<div id="stage"><canvas id="c" role="img" aria-label="ผังร้านจำลอง มีพนักงานและลูกค้าเคลื่อนไหว"></canvas>
+ <section id="side"><h2 id="st"></h2><ol id="top"></ol><div id="gap"></div><div id="note"></div></section>
+ <div id="tip" hidden></div><div id="toast" hidden></div></div>
+</div>
+<script>
+{
+/* ===== ส่วนที่แก้เองได้ ===== */
+const NICK={2220:'พี่แชมป์',22898:'กอฟ',20358:'พรีม',13063:'จิ๊บ',24145:'หญิง',25624:'เนส',12669:'เตย',10273:'อั๋น',12171:'นนท์',7700:'บอส',14306:'แบงค์',35835:'กัน',20353:'เจม',35202:'สร้อยจัย',12165:'นิกกี้',12558:'ฝน',24600:'พี่กุ้ง',31607:'ลิลลี่',21095:'ตี๋',31408:'ผบ',33384:'โฟล์ค',24737:'ยุ้ย',32548:'เมย์'};
+const DAY_SEC=40, MONTH_SEC=20, POLL_MIN=10;
+const HOURS={'2':[10,19],'🔑':[10,19],'4':[11,20],'8':[13,22],'53':[9,22],'MT':[14,22],'AT':[14,22]};
+const ROLE={PIA:['PIA','#2b6be4'],Cashier:['แคชเชียร์','#e0a100'],PIS:['ช่าง (PIS)','#128a7d'],Trainer:['Trainer','#128a7d'],Presenter:['Presenter','#8a46c9'],BM:['BM','#22282b'],ABM:['ABM','#22282b'],'Stock Monitoring':['Stock','#a8551e'],'Bilateral Student':['นักศึกษาฝึกงาน','#57a5d8']};
+/* ===== ข้อมูลตัวอย่าง: ใช้เมื่อเปิดนอกเว็บ monthly-report251 =====
+   ลำดับ: mac ipad iphone aw aba 3rd | sim coverplus จำนวนiPhone */
+const T1=[832236.9,815153.2,6006759.8,538305.2,605839.1,382515.7,11];
+const SNAP={demo:true,date:'2026-12-24',updated:'24 ธ.ค. 18:50',store:'Studio 7 Mega Bangna',cpT:.22,
+ names:{21095:'ชัยสิทธิ',14306:'พิสุทธิ์',7700:'วรชัย',12558:'นุชจิรา',35202:'ศรีสุดา',20353:'วัชรพงษ์',12165:'อภิชาติ',24600:'สุพรรณี',24737:'นันท์นภัส',31607:'ประวีณา',31408:'ณัทญา',32548:'จีรวรรณ',33384:'ธนากร',35835:'กัญญารัตน์',34692:'กฤติกา',34575:'ขวัญชนก',34593:'น้ำเพชร',28539:'นรินทร'},
+ pos:{12669:'Presenter',13063:'Cashier',24145:'Cashier',20358:'Cashier',2220:'BM',28539:'Stock Monitoring',12171:'PIS',10273:'PIS',22898:'ABM',25624:'Trainer',34692:'Bilateral Student',34575:'Bilateral Student',34593:'Bilateral Student'},
+ tg:{21095:[...T1.slice(0,6),22.2],35835:[725832.2,710932.7,5238772.3,469480.8,528380.3,333609.5,11]},
+ day:{7700:[0,0,156800,0,2390,1590,0,1,2],12165:[237400,0,107905,7590,33020,17540,1,1,2],12558:[0,59600,52900,21240,1390,8380,0,0,1],14306:[0,35300,100800,0,11620,7250,0,0,2],20353:[69500,61900,332500,0,32070,12756,0,1,5],24737:[140600,0,205660,0,30830,11300,1,1,4],31607:[0,55800,69800,0,47200,2550,0,1,2],32548:[0,62600,39980,0,16560,70700,0,0,1],33384:[0,41300,0,7590,11080,30139,0,0,0],34692:[0,0,0,14650,0,0,0,0,0],35202:[61900,0,446200,39950,17200,17684,0,2,8],35835:[0,0,142378,55200,16730,4606,2,2,3]},
+ mon:{7700:[753000,379700,4241183,169280,328379,205466,4,16,81],12165:[806850,738776,4847289,351240,512289,247871,4,18,91],12558:[478800,472100,4665212,292250,320960,219546,2,13,89],14306:[580400,423300,4651493,90500,332940,263257,12,21,91],20353:[765000,1091428,5913953,391320,516620,347845,12,15,111],21095:[888300,1392328,7036970,329080,569160,492583,14,27,124],24600:[228500,622675,4182958,150950,305580,237458,4,7,78],24737:[646861,788438,5656480,250766,461499,340224,10,19,106],31408:[396100,596155,4718093,248220,416835,189337,14,16,87],31607:[401300,715036,3676553,322640,389930,268285,6,17,73],32548:[424400,800800,3804292,310920,291930,252705,5,12,75],33384:[555200,585385,3234676,180670,428970,199567,7,11,59],34575:[0,0,0,239360,33290,12939,0,0,0],34593:[0,0,0,438478,45469,34749,1,0,0],34692:[0,0,0,190960,34350,22270,0,0,0],35202:[566475,573400,4380003,121920,307100,257150,5,16,81],35835:[260900,402300,2549977,285330,281052,170980,3,11,51]},
+ code:{2220:'H',7700:'8',10273:'H',12165:'8',12171:'8',12558:'8',12669:'4',13063:'8',14306:'8',20353:'🔑',20358:'8',21095:'H',22898:'8',24145:'8',24600:'L',24737:'2',25624:'8',28539:'4',31408:'H',31607:'8',32548:'2',33384:'H',34575:'4',34593:'4',34692:'4',35202:'4',35835:'🔑'},
+ off:['H','F','MT/H','AT/H','EV','L','V','MT/L']};
+for(const i of [21095,14306,7700,12558,35202,20353,12165,24600,24737,31607,31408,32548,33384,35835]){SNAP.pos[i]='PIA';SNAP.tg[i]??=T1}
+
+/* ===== ข้อมูลจริง ===== */
+const $=i=>document.getElementById(i), K6=['mac','ipad','iphone','aw','aba','rd'], CN={mac:'Mac',ipad:'iPad',iphone:'iPhone',aw:'Apple Watch',aba:'ABA',rd:'3RD',sim:'Sim',cp:'Cover+'};
+const fmt=n=>Math.round(n||0).toLocaleString('en-US'), money=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(2)+' ล้าน':fmt(n);
+const bkk=()=>new Date(Date.now()+7*36e5), iso=()=>bkk().toISOString().slice(0,10);
+const TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const thD=d=>+d.slice(8)+' '+TH[+d.slice(5,7)-1];
+function build(D,codes){ /* แปลงข้อมูลดิบ /api/data เป็นรูปแบบเดียวกับ SNAP */
+ const IX=[4,6,8,10,18,19,12,11,7], o={store:D.settings.storeName||'',cpT:+D.settings.att.smile||.22,names:{},pos:{},tg:{},day:{},mon:{},code:{}};
+ for(const p of D.staff){o.pos[p.id]='PIA';o.names[p.id]=p.name;o.tg[p.id]=[...K6,'sim'].map(k=>+(p.tg||{})[k]||0)}
+ for(const b of D.settings.backoffice||[]){if(!o.pos[b.id])o.pos[b.id]=b.pos;o.names[b.id]??=String(b.name||'').replace(/^(นางสาว|นาง|นาย)\s*/,'').split(' ')[0]}
+ o.date=D.rows.reduce((m,r)=>r[0]>m?r[0]:m,'');
+ for(const r of D.rows){const id=r[2],ps=o.pos[id];if(r[0].slice(0,7)!==o.date.slice(0,7)||(ps!=='PIA'&&ps!=='Bilateral Student'))continue;
+  for(const b of r[0]===o.date?['day','mon']:['mon']){const a=o[b][id]??=Array(9).fill(0);IX.forEach((c,i)=>a[i]+=r[c]||0)}}
+ const u=new Date((D.updatedAt||0)+7*36e5).toISOString();o.updated=thD(u)+' '+u.slice(11,16);
+ const t=iso(),c=(D.settings.roster||{}).codes||{};o.off=[c.off,c.leave].join(',').split(',').map(s=>s.trim()).filter(Boolean);
+ for(const id in codes)o.code[id]=String(codes[id][+t.slice(8)]??'');
+ return o}
+function stat(M){ /* สรุปยอดร้านและรายคน */
+ const dim=new Date(Date.UTC(+M.date.slice(0,4),+M.date.slice(5,7),0)).getUTCDate(), dn=+M.date.slice(8), sum=o=>Object.values(o).reduce((a,r)=>r.map((v,i)=>v+a[i]),Array(9).fill(0));
+ const tg=Object.values(M.tg).reduce((a,r)=>r.map((v,i)=>v+a[i]),Array(7).fill(0)), s6=a=>a.slice(0,6).reduce((x,y)=>x+y,0), out={dim,dn};
+ for(const [m,div] of [['day',dim],['mon',1]]){const a=sum(M[m]),z={};
+  [...K6,'sim'].forEach((k,i)=>z[k]={a:a[i],t:tg[i]/div});
+  z.cp={a:a[7],n:a[8],t:M.cpT,p:a[8]?a[7]/a[8]/M.cpT:0,cp:1};
+  for(const k in z){const q=z[k];if(!q.cp)q.p=q.t?q.a/q.t:0;const c=m==='mon'&&!q.cp?q.p*dim/dn:q.p;q.c=c>=1?'g':c>=.85?'o':'r';q.f=c}
+  const pp={};for(const id in M.tg){const r=M[m][id]||Array(9).fill(0),T=s6(M.tg[id])/div;pp[id]={r,v:s6(r),t:T,p:T?s6(r)/T:0}}
+  out[m]={z,v:s6(a),t:s6(tg)/div,pp,rank:Object.keys(pp).filter(i=>pp[i].v>0).sort((x,y)=>pp[y].p-pp[x].p)}}
+ return out}
+let M=SNAP,S=stat(M),mode='day',modeT=0;
+const nm=id=>NICK[id]||M.names[id]||String(id);
+let codeDay='',codes={};
+async function load(){
+ try{const r=await fetch('/api/data',{cache:'no-store'});if(!r.ok)throw 0;const D=await r.json();if(!D.rows||!D.staff)throw 0;
+  if(codeDay!==iso()){try{const q=await fetch('/api/shifts/public?ym='+iso().slice(0,7));if(q.ok){codes=(await q.json()).codes||{};codeDay=iso()}}catch(e){}}
+  const old=M.demo?null:[M.date,S.day.v];M=build(D,codes);S=stat(M);
+  if(old&&old[0]===M.date&&S.day.v>old[1]){toast('ยอดเพิ่ม +'+money(S.day.v-old[1])+' บาท');party(12)}
+ }catch(e){if(!M.demo)M.stale=true}
+ hud();sync()}
+let toT;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toT);toT=setTimeout(()=>$('toast').hidden=true,9000)}
+
+/* เวลา: นอกเวลาเปิดร้านหรือหน้าตัวอย่าง จะเล่นภาพช่วง 18:50 */
+const hour=()=>{const d=bkk();return d.getUTCHours()+d.getUTCMinutes()/60};
+const simH=()=>{const h=hour();return M.demo||h<10||h>=22?18.83:h};
+function onDuty(){const h=simH();return Object.keys(M.pos).filter(id=>{const c=(M.code[id]||'').trim();if(!c||c==='-'||M.off.includes(c))return false;const w=HOURS[c]||[10,22];return h>=w[0]&&h<w[1]})}
+
+function hud(){const q=S[mode],d=mode==='day',today=M.date===iso()||M.demo;
+ $('store').textContent=M.store;$('sub').textContent=(M.demo?'ตัวอย่าง ข้อมูล ':M.stale?'ต่อข้อมูลไม่ได้ ใช้ชุดล่าสุด ':'อัปเดต ')+M.updated;
+ $('kl').textContent=d?(today?'ยอดขายวันนี้':'ยอดขาย '+thD(M.date)):'ยอดสะสมเดือนนี้';
+ $('big').textContent=money(q.v);$('tgt').textContent=(d?'เป้าเฉลี่ยต่อวัน ':'เป้าเดือน ')+money(q.t)+' บาท';
+ $('pc').textContent=Math.round(q.v/q.t*100)+'%';$('fill').style.width=Math.min(100,q.v/q.t*100)+'%';
+ $('bd').setAttribute('aria-pressed',d);$('bm').setAttribute('aria-pressed',!d);
+ $('st').textContent=d?'Top 3 วันนี้':'Top 3 เดือนนี้';
+ $('top').replaceChildren(...q.rank.slice(0,3).map((id,i)=>{const l=document.createElement('li');[['b',i+1],['span',nm(id)],['b',Math.round(q.pp[id].p*100)+'%']].forEach(([t,x])=>{const e=document.createElement(t);e.textContent=x;l.append(e)});return l}));
+ const left=q.t-q.v;$('gap').innerHTML=left>0?(d?'วันนี้ขาดอีก':'เดือนนี้ขาดอีก')+' <b>'+money(left)+'</b> บาท':'<b>ถึงเป้าแล้ว</b> เกินมา '+money(-left)+' บาท';
+ $('note').textContent=(d?'% เทียบเป้าเฉลี่ยต่อวัน':'สีโต๊ะดูจากแนวโน้มสิ้นเดือน (วันที่ '+S.dn+'/'+S.dim+')')+' · ลูกค้าและการเดินเป็นภาพจำลอง'}
+function setMode(m){mode=m;modeT=0;hud();hideTip()}
+
+/* ===== ผังร้าน (พิกัดตามแปลน Planogram) ===== */
+const KY=.74, TB=(x,y,z,g)=>({x,y,w:84,d:36,h:17,z,g,k:'table'});
+const F=[TB(631,743,'aw','watch'),TB(631,819,'iphone','phone'),TB(631,955,'iphone','phone'),TB(787,803,'ipad','pad'),TB(787,887,'iphone','mix'),TB(943,743,'mac','desk'),TB(943,819,'mac','lap'),TB(943,955,'ipad','pad'),
+ {x:645,y:894,w:56,d:15,h:17,k:'block'},{x:957,y:894,w:56,d:15,h:17,k:'block'},
+ {x:771,y:555,w:115,d:24,h:22,k:'cash',z:'sim'},{x:631,y:570,w:84,d:40,h:16,k:'svc'},{x:944,y:577,w:84,d:35,h:16,k:'svc'},{x:787,y:647,w:84,d:38,h:16,k:'svc',z:'cp'},
+ ...[[626,'rd'],[694,'rd'],[942,'rd'],[1012,'rd']].map(([x,z])=>({x,y:655,w:22,d:44,h:27,k:'gon',z})),
+ {x:779,y:729,w:21,d:21,h:44,k:'col'},{x:779,y:979,w:21,d:21,h:44,k:'col'},{x:1093,y:658,w:24,d:24,h:44,k:'col'},{x:1108,y:953,w:24,d:24,h:44,k:'col'},
+ {x:549,y:755,w:11,d:226,h:36,k:'bay',z:'aba'},{x:1101,y:750,w:11,d:135,h:36,k:'bay',z:'aba'},{x:573,y:508,w:140,d:12,h:36,k:'bay',z:'aba'},{x:945,y:508,w:136,d:12,h:36,k:'bay',z:'aba'},
+ {x:318,y:512,w:120,d:20,h:34,k:'rack'},{x:318,y:590,w:22,d:110,h:34,k:'rack'},{x:420,y:620,w:60,d:34,h:16,k:'svc0'}];
+const LAB=[['aw',673,743,30],['iphone',673,955,30],['mac',985,743,24],['ipad',985,955,30],['aba',606,508,10],['rd',1068,655,14],['sim',828,555,59],['cp',914,648,2]];
+const WALK=[[566,524,1096,1040],[830,1036,1050,1066],[552,1062,1138,1104],[312,506,540,734],[536,514,570,545],[536,700,570,730]];
+const CELL=10,GX=300,GY=500,GW=86,GH=62,free=new Uint8Array(GW*GH);
+for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=GX+i*CELL+5,y=GY+j*CELL+5;free[j*GW+i]=WALK.some(r=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])&&!F.some(f=>x>f.x-6&&x<f.x+f.w+6&&y>f.y-5&&y<f.y+f.d+7)?1:0}
+const cell=(x,y)=>{let bi=0,b=1e9;for(let k=0;k<free.length;k++)if(free[k]){const dx=GX+(k%GW)*CELL+5-x,dy=GY+(k/GW|0)*CELL+5-y,d=dx*dx+dy*dy;if(d<b){b=d;bi=k}}return bi};
+const ctr=k=>[GX+(k%GW)*CELL+5,GY+(k/GW|0)*CELL+5];
+const isF=(x,y)=>{const i=(x-GX)/CELL|0,j=(y-GY)/CELL|0;return i>=0&&j>=0&&i<GW&&j<GH&&free[j*GW+i]};
+const los=(a,b)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3);for(let i=0;i<=n;i++)if(!isF(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true};
+function route(x0,y0,x1,y1){const s=cell(x0,y0),t=cell(x1,y1),prev=new Int32Array(GW*GH).fill(-1),q=[t];prev[t]=t;
+ for(let h=0;h<q.length&&prev[s]<0;h++){const k=q[h],i=k%GW,j=k/GW|0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const u=i+a,v=j+b,n=v*GW+u;if(u<0||v<0||u>=GW||v>=GH||!free[n]||prev[n]>=0)continue;if(a&&b&&(!free[j*GW+u]||!free[v*GW+i]))continue;prev[n]=k;q.push(n)}}
+ if(prev[s]<0)return[[x1,y1]];
+ const p=[ctr(s)];for(let k=s;k!==t;){k=prev[k];p.push(ctr(k))}
+ const o=[];let a=0;while(a<p.length-1){let b=p.length-1;while(b>a+1&&!los(p[a],p[b]))b--;o.push(p[b]);a=b}
+ o.push([x1,y1]);return o}
+
+/* ===== ตัวละคร ===== */
+const R=Math.random,pick=a=>a[R()*a.length|0],rnd=(a,b)=>a+R()*(b-a);
+const SKIN=['#f3cda6','#e8b88a','#d9a06f','#f7d9bb'],HAIR=['#231a17','#3b2620','#15171a','#5a3b28'],CLO=['#e2725b','#7fa36b','#d9b44a','#8d7bb8','#c8c2b6','#5f8d9c','#d58ca5','#6b6f76','#f0efe9'];
+const SPOT={iphone:[[655,869],[692,869],[655,1004],[692,1004],[815,936]],ipad:[[808,852],[850,852],[965,1004],[1008,1004],[852,936]],mac:[[965,868],[1006,868],[965,792],[1006,792]],aw:[[655,792],[692,792]],aba:[[577,790],[577,850],[577,920],[985,537],[1045,537],[1088,810]],rd:[[989,672],[989,694],[1052,680],[671,680]]};
+const HOME=[[905,1022],[605,975],[1044,975],[772,822],[730,840],[886,825],[930,838],[1046,765],[730,765],[885,910],[605,835],[770,905],[930,765],[1046,842],[730,975],[930,975],[606,765],[900,770]];
+const SEAT={tech:[[960,628],[986,628],[1012,628]],pres:[[648,626],[673,626],[699,626]],close:[[803,701],[829,701],[855,701]]},PAY=[[800,598],[832,598],[864,598],[815,622],[850,622]];
+let P=[],conf=[],used=new Set(),clk=0;
+const mk=o=>({path:[],ph:R()*9,sp:46,face:1,t:0,skin:pick(SKIN),hair:pick(HAIR),hs:R()*4|0,...o});
+const go=(p,x,y)=>{p.path=route(p.x,p.y,x,y);p.arr=false};
+const take=l=>{const f=l.filter(s=>!used.has(s));if(!f.length)return null;const s=pick(f);used.add(s);return s};
+const drop=p=>{if(p.spot){used.delete(p.spot);p.spot=null}};
+const seat=(p,l,st)=>{drop(p);const s=take(l);if(!s)return false;p.spot=s;p.st=st;go(p,...s);return true};
+function fixed(role,n){return{Cashier:[[797,543],[828,543],[859,543]],PIS:[[962,564],[1011,564]],Trainer:[[987,564]],Presenter:[[673,557]]}[role]?.[n]}
+function sync(){const on=new Set(onDuty()),cnt={};
+ for(const p of P)if(p.id&&!on.has(p.id)&&p.st!=='bye'){if(p.cust){p.cust.staff=null;p.cust.st='look';p.cust.t=2;p.cust=null}drop(p);p.st='bye';go(p,900,1095)}
+ const first=!P.length;
+ for(const id of on){const role=M.pos[id];cnt[role]=(cnt[role]||0)+1;if(P.some(p=>p.id===id&&p.st!=='bye'))continue;
+  const c=ROLE[role]||[role,'#57a5d8'],n=+id;const p=mk({id,role,shirt:c[1],x:900,y:1095,st:'idle',t:rnd(3,14),skin:SKIN[n%4],hair:HAIR[n%3],hs:n%4,sp:52});
+  const fx=fixed(role,cnt[role]-1);
+  if(fx)p.fx=fx;else if(role==='Stock Monitoring')p.fx=[380,600];
+  const h=p.fx||take(HOME)||[rnd(740,770),rnd(770,1000)];if(!p.fx)p.spot=h;
+  if(first){[p.x,p.y]=h}else go(p,...h);P.push(p)}}
+function want(){const h=simH(),d=M.demo?4:bkk().getUTCDay(),b=h<11?5:h<13?9:h<17?12:h<20?15:h<21?10:5;return Math.round(b*(d%6?1:1.25)*(innerWidth<900?.7:1))}
+const WZ=['iphone','iphone','iphone','iphone','ipad','ipad','mac','mac','aw','aba','aba','rd'];
+function spawn(inside){const l=R()<.5,p=mk({cust0:1,x:l?556:1132,y:1092,shirt:pick(CLO),sp:rnd(34,46),left:1+(R()*2|0),st:'in',pants:pick(['#39424a','#54483d','#2c3a52','#6d6a62'])});P.push(p);const r=R();
+ if(!(r<.13&&seat(p,SEAT.tech,'svc')||r<.22&&r>.13&&seat(p,SEAT.pres,'svc')))browse(p);
+ if(inside&&p.path.length){const e=p.path.at(-1);p.x=e[0];p.y=e[1];p.path=[]}}
+function browse(p){for(let i=0;i<8;i++){const z=pick(WZ);if(seat(p,SPOT[z],'browse')){p.z=z;return}}leave(p)}
+function leave(p){drop(p);p.st='out';go(p,R()<.5?560:1130,1092)}
+function freeStaff(p){if(!p.staff)return;const s=p.staff;p.staff=null;s.cust=null;s.st='idle';s.t=rnd(1,4);s.say=null}
+function pay(p){freeStaff(p);if(!seat(p,PAY,'pay')){p.st='browse';p.t=2}}
+function tick(p,dt){
+ if(p.path.length){const [x,y]=p.path[0],dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy),s=p.sp*dt;p.ph+=dt*9;if(Math.abs(dx)>2)p.face=dx>0?1:-1;if(d<=s){p.x=x;p.y=y;p.path.shift()}else{p.x+=dx/d*s;p.y+=dy/d*s}p.mv=true;return}
+ p.mv=false;p.t-=dt;
+ if(p.cust0){
+  if(p.st==='out'){p.gone=true;return}
+  if(p.st==='browse'){p.st='look';p.t=rnd(3,8);p.face=1;return}
+  if(p.st==='look'&&p.t<=0){let b=null,bd=1e9;for(const s of P)if(s.role&&!s.fx&&!s.cust&&s.st==='idle'&&(s.role==='PIA'||s.role==='Bilateral Student')){const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<bd){bd=d;b=s}}
+   if(b){p.staff=b;b.cust=p;drop(b);b.st='serve';const sd=isF(p.x+19,p.y)?19:-19;go(b,p.x+sd,p.y+1);p.face=sd>0?1:-1;p.st='wait'}else if(--p.left<0)leave(p);else p.t=4;return}
+  if(p.st==='wait'){if(p.staff&&!p.staff.path.length){p.st='talk';p.t=rnd(7,13);p.staff.face=-p.face;p.staff.say=CN[p.z]}else if(!p.staff){p.st='look';p.t=2}return}
+  if(p.st==='talk'&&p.t<=0){const r=R();if(r<.28){const s=p.staff;s.say=null;if(seat(p,SEAT.close,'close')){go(s,p.spot[0],634);return}pay(p)}else if(r<.5)pay(p);else{freeStaff(p);if(--p.left>0)browse(p);else leave(p)}return}
+  if(p.st==='close'){p.st='closing';p.t=rnd(7,12);if(p.staff)p.staff.say='สรุปโปร';return}
+  if(p.st==='closing'&&p.t<=0){pay(p);return}
+  if(p.st==='pay'){p.st='paying';p.t=rnd(4,7);p.say='ชำระเงิน';return}
+  if(p.st==='paying'&&p.t<=0){p.say=null;p.bag=true;leave(p);return}
+  if(p.st==='svc'){p.st='sit';p.t=rnd(15,35);return}
+  if(p.st==='sit'&&p.t<=0){if(R()<.3)browse(p);else leave(p)}
+  return}
+ if(p.st==='bye'){p.gone=true;return}
+ if(p.fx&&p.role!=='Stock Monitoring'){if(p.role!=='Cashier'){const c=p.role==='Presenter'?SEAT.pres:SEAT.tech;const b=P.some(q=>q.st==='sit'&&c.includes(q.spot));p.say=b&&(clk/6+p.ph|0)%3===0?(p.role==='Presenter'?'สอนใช้งาน':'เช็กเครื่อง'):null}return}
+ if(p.role==='Stock Monitoring'){if(p.t<=0){if(p.box){p.box=false;go(p,...p.fx);p.t=rnd(6,14)}else if(Math.abs(p.x-p.fx[0])<4){p.box=true;go(p,...pick([[770,850],[730,900],[890,870],[1046,900],[760,620]]));p.t=2}else p.t=1}return}
+ if(p.st==='idle'&&p.t<=0){p.t=rnd(9,22);if(p.role==='BM'||p.role==='ABM'||R()<.6){const s=take(HOME);if(s){drop(p);p.spot=s;go(p,...s);p.t=p.role==='PIA'?p.t:rnd(4,9)}}else if(!p.spot){const s=take(HOME);if(s){p.spot=s;go(p,...s)}}}}
+
+/* ===== วาด ===== */
+const C=$('c'),g=C.getContext('2d');let sc=1,ox=0,oy=0,dpr=1,nar=false,bgc=null;
+const FF='Kanit,"Noto Sans Thai",Thonburi,Tahoma,sans-serif',COL={g:'#1c9a58',o:'#ffb02e',r:'#d8402f'};
+function size(){nar=innerWidth<=900;const x0=nar?540:286,x1=nar?1146:1150,y0=495*KY-52,y1=1106*KY;
+ let w=$('stage').clientWidth,h=nar?Math.round(w*(y1-y0)/(x1-x0)):$('stage').clientHeight;if(nar)C.style.height=h+'px';else C.style.height='';
+ dpr=Math.min(devicePixelRatio||1,2);C.width=w*dpr;C.height=h*dpr;sc=Math.min(w/(x1-x0),h/(y1-y0));ox=(w-(x1-x0)*sc)/2-x0*sc;oy=(h-(y1-y0)*sc)/2-y0*sc;
+ const sd=$('side').style;$('side').style.setProperty('--s',sc);sd.left=nar?'':ox+300*sc+'px';sd.top=nar?'':oy+762*KY*sc+'px';sd.width=nar?'':232*sc+'px';
+ bgc=document.createElement('canvas');bgc.width=C.width;bgc.height=C.height;const k=g;back(bgc.getContext('2d'),w,h)}
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const poly=(c,p,f)=>{c.fillStyle=f;c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]*KY-(q[2]||0)));c.closePath();c.fill()};
+function back(c,w,h){c.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
+ c.fillStyle='#1b525a';c.fillRect(-2000,1046*KY,5000,900);/* ทางเดินห้าง */
+ c.fillStyle='#ffffff10';for(let x=-1000;x<2200;x+=62)c.fillRect(x,1046*KY,1,400);
+ poly(c,[[548,497],[1109,497],[1141,1064],[548,1040]],'#efeae1');
+ c.save();c.beginPath();[[548,497],[1109,497],[1141,1064],[548,1040]].forEach((q,i)=>c[i?'lineTo':'moveTo'](q[0],q[1]*KY));c.clip();c.strokeStyle='#ddd5c7';c.lineWidth=.8;for(let x=548;x<1150;x+=48){c.beginPath();c.moveTo(x,360);c.lineTo(x,800);c.stroke()}for(let y=500;y<1070;y+=48){c.beginPath();c.moveTo(540,y*KY);c.lineTo(1150,y*KY);c.stroke()}c.restore();
+ poly(c,[[306,497],[546,497],[546,738],[306,738]],'#c9c4b8');
+ /* ผนังหลัง */
+ poly(c,[[302,498,46],[546,498,46],[546,498],[302,498]],'#a9b4b1');poly(c,[[548,498,46],[1109,498,46],[1109,498],[548,498]],'#fbfaf6');
+ poly(c,[[300,494,46],[1112,494,46],[1112,498,46],[300,498,46]],'#2b3335');
+ poly(c,[[298,494,46],[304,494,46],[304,738],[298,738]],'#2b3335');
+ /* จอใหญ่หลังแคชเชียร์ */
+ c.fillStyle='#14181a';rr(c,765,498*KY-41,127,31,2);c.fill();const gr=c.createLinearGradient(765,0,892,0);gr.addColorStop(0,'#1c6f7c');gr.addColorStop(.5,'#ffd23f');gr.addColorStop(1,'#d8402f');c.fillStyle=gr;rr(c,768,498*KY-38,121,25,1);c.fill();
+ /* ผนังซ้ายร้าน + ห้องหลัง */
+ poly(c,[[545,545,30],[549,545,30],[549,700],[545,700]],'#3b4548');poly(c,[[300,736,14],[549,736,14],[549,742],[300,742]],'#3b4548');poly(c,[[545,736,30],[549,736,30],[549,1042],[545,1042]],'#3b4548');
+ c.fillStyle='#5d6a68';c.font='600 13px '+FF;c.textAlign='left';c.fillText('หลังร้าน',352,560*KY+2);
+ poly(c,[[1109,498,40],[1113,498,40],[1145,1064],[1141,1064]],'#3b4548');
+ /* พรมทางเข้า */
+ poly(c,[[832,1012],[1048,1012],[1050,1054],[830,1050]],'#ffd23f');c.fillStyle='#17292b';c.font='600 13px '+FF;c.textAlign='center';c.fillText('ทางเข้า',980,1037*KY+3)}
+function box(c,x,y,w,d,h,t,f){const Y=y*KY;c.fillStyle=f;c.fillRect(x,Y+d*KY-h,w,h);c.fillStyle=t;c.fillRect(x,Y-h,w,d*KY)}
+function furn(f){const c=g,Y=f.y*KY,dz=f.d*KY,T=Y-f.h,z=f.z&&S[mode].z[f.z],col=z&&COL[z.c];
+ if(f.k==='table'){c.fillStyle='#0002';c.fillRect(f.x-2,Y+4,f.w+4,dz);c.fillStyle='#8c6236';c.fillRect(f.x+4,Y+dz-13,5,13);c.fillRect(f.x+f.w-9,Y+dz-13,5,13);
+  c.fillStyle=col;c.fillRect(f.x-2,T+dz-1,f.w+4,7);c.fillStyle='#d3a670';rr(c,f.x-2,T-1,f.w+4,dz+1,3);c.fill();c.strokeStyle=col;c.lineWidth=2.5;c.stroke();
+  const D=(x,y,w,h,s)=>{c.fillStyle='#1b2022';rr(c,x,y,w,h,1);c.fill();c.fillStyle=s;c.fillRect(x+.8,y+.8,w-1.6,h-1.6)},s=['#7fc4d6','#f4b08a','#c3a6e0','#a9d48b'];
+  for(let i=0;i<6;i++){const x=f.x+6+i*13;
+   if(f.g==='phone'){D(x,T+3,4,7,s[i%4]);D(x+2,T+15,4,7,s[(i+1)%4])}
+   else if(f.g==='watch'){for(const y of[4,16]){c.fillStyle=s[(i+y)%4];c.fillRect(x+1,T+y-2,3,9);D(x,T+y,5,5,'#dfe9ea')}}
+   else if(f.g==='pad'){if(i%2===0){D(x,T+3,11,8,s[i%4]);D(x+7,T+14,11,8,s[(i+2)%4])}}
+   else if(f.g==='mix'){if(i<3)D(x,T+6,4,7,s[i]);else if(i%2)D(x,T+5,13,10,s[i%4])}
+   else if(i%2===0){const b=f.g==='desk';D(x,T-(b?9:3),b?18:15,b?12:9,s[(i/2)%4]);c.fillStyle='#d9dcdc';c.fillRect(x-(b?-6:1),T+(b?3:6),b?6:17,b?3:6);if(b)c.fillRect(x+1,T+13,16,4)}}}
+ else if(f.k==='svc'||f.k==='svc0'){for(let i=0;i<3&&f.k==='svc';i++)for(const y of[f.y-9,f.y+f.d+15]){c.fillStyle='#b08a5c';c.beginPath();c.ellipse(f.x+16+i*26,y*KY-8,6,4,0,0,7);c.fill();c.fillStyle='#7a5b38';c.fillRect(f.x+15+i*26,y*KY-6,2,7)}
+  box(c,f.x,f.y,f.w,f.d,f.h,'#f8f5ee',col||'#cfc7b8');if(f.k==='svc'){c.fillStyle='#33393b';for(let i=0;i<3;i++)c.fillRect(f.x+12+i*26,T+10,11,7);}}
+ else if(f.k==='cash'){box(c,f.x,f.y,f.w,f.d,f.h,'#fffdf8',col);c.fillStyle='#22282b';for(const x of[22,53,84])c.fillRect(f.x+x,T-4,13,9)}
+ else if(f.k==='gon'){box(c,f.x,f.y,f.w,f.d,f.h,'#fbfaf6',col);for(let i=0;i<4;i++)for(let j=0;j<3;j++){c.fillStyle=['#e2725b','#2f7f8f','#d9b44a'][(i+j)%3];c.fillRect(f.x+3+j*6,T+3+i*7,4,5)}}
+ else if(f.k==='bay'){const v=f.d>40;if(v){c.fillStyle='#fbfaf6';c.fillRect(f.x,T,f.w,dz+f.h);c.fillStyle=col;c.fillRect(f.x,T,f.w,4);c.fillRect(f.x,T+dz+f.h-4,f.w,4);for(let y=T+8;y<T+dz+f.h-10;y+=9)for(let j=0;j<2;j++){c.fillStyle=['#5f8d9c','#e2725b','#d9b44a','#8d7bb8'][(y/9+j|0)%4];c.fillRect(f.x+1.5+j*5,y,3.6,6)}}
+  else{box(c,f.x,f.y,f.w,f.d,f.h,'#e5ded0','#fbfaf6');c.fillStyle=col;c.fillRect(f.x,Y+dz-4,f.w,4);for(let i=0;i<f.w/9-1;i++)for(let j=0;j<3;j++){c.fillStyle=['#5f8d9c','#e2725b','#d9b44a','#8d7bb8'][(i*3+j)%4];c.fillRect(f.x+4+i*9,Y+dz-f.h+4+j*9,6,6)}}}
+ else if(f.k==='rack'){box(c,f.x,f.y,f.w,f.d,f.h,'#8b9593','#6d7876');for(let i=0;i<(f.w-6)/14;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?'#c08a52':'#e9e4d8';c.fillRect(f.x+3+i*14,Y+dz-f.h+5+j*14,11,9)}}
+ else if(f.k==='col')box(c,f.x,f.y,f.w,f.d,f.h,'#e8e3d9','#cbc4b6');
+ else box(c,f.x,f.y,f.w,f.d,f.h,'#d3a670','#a87c49')}
+const seated=p=>p.st==='sit'||p.st==='closing';
+function person(p){const c=g,x=p.x,Y=p.y*KY-(seated(p)?5:0),sw=p.mv?Math.sin(p.ph)*3:0,b=p.mv?Math.abs(Math.sin(p.ph))*1.2:Math.sin(clk*2+p.ph)*.4,top3=p.id&&S[mode].rank.indexOf(p.id);
+ if(p.id&&crown(p)){c.fillStyle='#ffd23f';c.globalAlpha=.55+.25*Math.sin(clk*3+p.ph);c.beginPath();c.ellipse(x,Y,14,7,0,0,7);c.fill();c.globalAlpha=1}
+ c.fillStyle='#0003';c.beginPath();c.ellipse(x,Y+.5,8.5,3.6,0,0,7);c.fill();
+ c.strokeStyle=p.pants||'#2a3134';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(x-2.8,Y-9);c.lineTo(x-2.8+sw*.7,Y-1);c.moveTo(x+2.8,Y-9);c.lineTo(x+2.8-sw*.7,Y-1);c.stroke();
+ const B=Y-9-b;c.fillStyle=p.shirt;rr(c,x-7,B-13,14,15,5);c.fill();
+ c.strokeStyle=p.shirt;c.lineWidth=3.6;const tk=p.st==='serve'&&!p.mv&&p.say||p.st==='talk';const wav=tk?Math.sin(clk*5+p.ph)*3:0;c.beginPath();c.moveTo(x-6.5,B-9);c.lineTo(x-8.5-sw*.5,B-2);c.moveTo(x+6.5,B-9);if(tk)c.lineTo(x+6.5+4*p.face,B-9-3+wav);else c.lineTo(x+8.5+sw*.5,B-2);c.stroke();
+ if(p.id){c.fillStyle='#fff';c.fillRect(x+1.5,B-9,3.4,2.4)}
+ const H=B-19;c.fillStyle=p.skin;c.beginPath();c.arc(x,H,7.6,0,7);c.fill();
+ c.fillStyle=p.hair;c.beginPath();c.arc(x,H-.8,8,Math.PI*1.02,Math.PI*1.98);c.quadraticCurveTo(x+(p.hs%2?3:-3),H-5,x-8,H-1);c.fill();if(p.hs===2){c.fillRect(x-8.2,H-2,2.8,7);c.fillRect(x+5.4,H-2,2.8,7)}if(p.hs===3){c.beginPath();c.arc(x,H-9,3,0,7);c.fill()}
+ c.fillStyle='#22282b';const e=p.face*1.4;c.beginPath();c.arc(x-2.5+e,H+1.4,1,0,7);c.arc(x+2.5+e,H+1.4,1,0,7);c.fill();c.strokeStyle='#22282b';c.lineWidth=.8;c.beginPath();c.arc(x+e,H+2.8,2,.4,2.7);c.stroke();
+ if(p.bag){c.fillStyle='#fff';c.fillRect(x+7,B-3,7,8);c.strokeStyle='#8a9494';c.lineWidth=.8;c.strokeRect(x+7,B-3,7,8)}
+ if(p.box){c.fillStyle='#c08a52';c.fillRect(x-7,B-9,14,10);c.fillStyle='#e9d9b8';c.fillRect(x-1,B-9,2,10)}}
+const crown=p=>{const q=S[mode],i=q.rank.indexOf(p.id);return(i>=0&&i<3)||(q.pp[p.id]&&q.pp[p.id].p>=1)};
+function over(p){const c=g,x=p.x,Y=p.y*KY-(seated(p)?5:0);
+ if(p.id){const cr=crown(p),hy=Y-41;
+  if(cr){c.fillStyle='#ffd23f';c.strokeStyle='#8a6400';c.lineWidth=.8;c.beginPath();c.moveTo(x-6,hy+7);c.lineTo(x-7,hy);c.lineTo(x-3,hy+3);c.lineTo(x,hy-2);c.lineTo(x+3,hy+3);c.lineTo(x+7,hy);c.lineTo(x+6,hy+7);c.closePath();c.fill();c.stroke()}
+  if(!nar||cr){const f=Math.max(9.5,nar?10/sc:0);c.font='600 '+f+'px '+FF;c.textAlign='center';const t=nm(p.id),w=c.measureText(t).width+7;c.fillStyle=p.shirt;const ny=p.fx&&p.role!=='Stock Monitoring'||p.st==='serve'&&p.y<645&&p.y>625?Y-39-f*1.35:Y+3;rr(c,x-w/2,ny,w,f*1.35,f*.6);c.fill();c.fillStyle=p.role==='Cashier'?'#17292b':'#fff';c.fillText(t,x,ny+f*1.02);
+   if(cr&&!p.say){const v=money(S[mode].pp[p.id].v),q=c.measureText(v).width+8;c.fillStyle='#17292b';rr(c,x-q/2,hy-4-f*1.4,q,f*1.4,4);c.fill();c.fillStyle='#ffd23f';c.fillText(v,x,hy-4-f*.38)}}}
+ if(p.say&&!p.mv){const f=Math.max(9,nar?9/sc:0);c.font='500 '+f+'px '+FF;c.textAlign='center';const w=c.measureText(p.say).width+10,y=Y-46-f-(p.fx?f*1.5:0);c.fillStyle='#fff';rr(c,x-w/2,y,w,f*1.6,5);c.fill();c.beginPath();c.moveTo(x-3,y+f*1.6-.5);c.lineTo(x+3,y+f*1.6-.5);c.lineTo(x,y+f*1.6+4);c.fill();c.fillStyle='#17292b';c.fillText(p.say,x,y+f*1.15)}}
+function label([k,x,y,h]){const c=g,z=S[mode].z[k],f=Math.max(11.5,nar?11/sc:0),bf=f*1.4;
+ const a=CN[k],b=k==='cp'?Math.round(z.n?z.a/z.n*100:0)+'%':Math.round(z.p*100)+'%';
+ const s=k==='cp'?'เป้า '+Math.round(z.t*100)+'%':k==='sim'?fmt(z.a)+' / '+z.t.toFixed(mode==='day'?1:0)+' เครื่อง':(z.t>=1e6?(z.a/1e6).toFixed(2)+' / '+(z.t/1e6).toFixed(2)+' ล้าน':Math.round(z.a/1e3)+' / '+Math.round(z.t/1e3)+' พัน');
+ c.font='600 '+f+'px '+FF;const wa=c.measureText(a).width;c.font='700 '+bf+'px '+FF;const wb=c.measureText(b).width;c.font='500 '+f*.78+'px '+FF;const ws=c.measureText(s).width;
+ const w=Math.max(wa+wb+7,nar?0:ws)+14,H=nar?bf*1.35:bf*1.25+f*1.05,X=x-w/2,Y=y*KY-h-H,ink=z.c==='o'?'#17292b':'#fff';
+ c.fillStyle='#0003';rr(c,X,Y+2,w,H,7);c.fill();c.fillStyle=COL[z.c];rr(c,X,Y,w,H,7);c.fill();c.fillStyle=ink;const st=x-(wa+wb+7)/2;c.textAlign='left';
+ c.font='600 '+f+'px '+FF;c.fillText(a,st,Y+bf*1.02);c.font='700 '+bf+'px '+FF;c.fillText(b,st+wa+7,Y+bf*1.04);if(!nar){c.font='500 '+f*.78+'px '+FF;c.textAlign='center';c.fillText(s,x,Y+bf*1.25+f*.62)}}
+function party(n){for(const p of P)if(p.id&&crown(p))for(let i=0;i<n;i++)conf.push({x:p.x,y:p.y*KY-38,vx:rnd(-28,28),vy:rnd(-55,-20),t:rnd(1,1.9),c:pick(['#ffd23f','#d8402f','#2b6be4','#1c9a58','#fff'])})}
+function draw(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,C.width,C.height);g.drawImage(bgc,0,0);g.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
+ const L=[...F.map(f=>[f.k==='bay'&&f.d>40?f.y:f.y+f.d,furn,f]),...P.map(p=>[p.y,person,p])].sort((a,b)=>a[0]-b[0]);for(const l of L)l[1](l[2]);
+ /* กระจกหน้าร้าน */
+ g.fillStyle='#bfe3e655';g.fillRect(549,1041*KY-32,276,32);g.fillRect(1054,1060*KY-32,88,32);g.fillStyle='#2b3335';g.fillRect(549,1041*KY-34,276,3);g.fillRect(1054,1060*KY-34,88,3);for(const x of[823,1052])g.fillRect(x,1046*KY-34,3,36);
+ for(const p of[...P].sort((a,b)=>(a.id?crown(a)?2:1:0)-(b.id?crown(b)?2:1:0)||a.y-b.y))over(p);for(const l of LAB)label(l);
+ for(const q of conf){g.fillStyle=q.c;g.fillRect(q.x,q.y,2.6,2.6)}}
+
+/* ===== วงรอบ ===== */
+let last=0,run=true,held=0,spT=0,pT=6,syT=0;
+function step(dt){clk+=dt;for(const p of P)tick(p,dt);for(const p of P)if(p.gone){drop(p);if(p.staff)freeStaff(p)}P=P.filter(p=>!p.gone);
+ if((spT-=dt)<=0){spT=rnd(1,2.6);if(P.filter(p=>p.cust0&&p.st!=='out').length<want())spawn()}
+ if((pT-=dt)<=0){pT=14;party(5)}for(const q of conf){q.t-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=75*dt}conf=conf.filter(q=>q.t>0);
+ if((syT+=dt)>30){syT=0;sync()}
+ if(!tipP&&(modeT+=dt)>(mode==='day'?DAY_SEC:MONTH_SEC))setMode(mode==='day'?'mon':'day')}
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run){step(dt);draw();if(tipP)place()}requestAnimationFrame(loop)}
+function clock(){const d=bkk();$('clock').textContent=M.demo?'18:50':d.toISOString().slice(11,16)}
+
+/* ===== ชี้หรือจิ้มที่พนักงาน ===== */
+let tipP=null,pin=false;
+function hit(e){const r=C.getBoundingClientRect(),x=(e.clientX-r.left-ox)/sc,y=(e.clientY-r.top-oy)/sc,m=nar?16:4;let b=null,bd=1e9;for(const p of P){if(!p.id)continue;const Y=p.y*KY;if(Math.abs(x-p.x)<11+m&&y>Y-42-m&&y<Y+16+m){const d=Math.hypot(x-p.x,y-Y+18);if(d<bd){bd=d;b=p}}}return b}
+function show(p){tipP=p;const T=$('tip'),q=S[mode].pp[p.id],c=(M.code[p.id]||'').trim(),h=HOURS[c],el=(t,x,k)=>{const e=document.createElement(t);e.textContent=x;if(k)e.className=k;return e};
+ T.replaceChildren(el('h3',nm(p.id)),el('p',(ROLE[p.role]||[p.role])[0]+(h?' · กะ '+h[0]+':00–'+h[1]+':00':'')));
+ if(q){T.append(el('div',fmt(q.v)+' บาท','t'),el('p',Math.round(q.p*100)+'% ของเป้า'+(mode==='day'?'วัน':'เดือน')+' ('+money(q.t)+')'));const dl=document.createElement('dl');K6.forEach((k,i)=>{if(q.r[i])dl.append(el('dt',CN[k]),el('dd',fmt(q.r[i])))});if(q.r[6])dl.append(el('dt','Sim'),el('dd',q.r[6]+' เครื่อง'));if(q.r[7])dl.append(el('dt','Cover+'),el('dd',q.r[7]+' ชิ้น'));T.append(dl)}
+ else T.append(el('p',p.role==='Bilateral Student'?'ยอดนับรวมกับร้าน ไม่แสดงรายคน':'ตำแหน่งนี้ไม่มีเป้ายอดขายรายคน'));
+ T.hidden=false;place()}
+function place(){const T=$('tip'),W=C.clientWidth,H=C.clientHeight,x=ox+tipP.x*sc,y=oy+tipP.y*KY*sc,w=T.offsetWidth,h=T.offsetHeight;let l=x+20*sc;if(l+w>W-8)l=x-20*sc-w;l=Math.max(8,Math.min(W-w-8,l));T.style.left=l+'px';T.style.top=Math.max(8,Math.min(Math.max(8,H-h-8),y-h/2-15*sc))+'px'}
+function hideTip(){tipP=null;pin=false;$('tip').hidden=true}
+C.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||pin)return;const p=hit(e);C.style.cursor=p?'pointer':'';if(p){if(p!==tipP)show(p)}else if(tipP)hideTip()});
+C.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!pin&&tipP)hideTip()});
+C.addEventListener('click',e=>{const p=hit(e);if(p&&!(pin&&p===tipP)){show(p);pin=true;const me=p;setTimeout(()=>{if(pin&&tipP===me)hideTip()},12000)}else hideTip()});
+$('bd').onclick=()=>setMode('day');$('bm').onclick=()=>setMode('mon');
+const setRun=v=>{run=v;$('bp').textContent=v?'หยุด':'เล่น'};$('bp').onclick=()=>setRun(!run);
+$('bf').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen();await navigator.wakeLock?.request('screen')}catch(e){}};
+addEventListener('resize',()=>{size();draw()});
+const paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+hud();sync();size();for(let i=0;i<10;i++)spawn(true);for(let i=0;i<500;i++)step(.05);setMode('day');clock();draw();
+document.fonts?.ready.then(()=>{size();draw()});if(paused)setRun(false);requestAnimationFrame(loop);
+load().then(()=>{clock();draw()});setInterval(clock,5000);
+/* ดึงข้อมูลใหม่เฉพาะช่วงเปิดร้านและตอนเปิดหน้าอยู่ เพื่อประหยัดเครดิต */
+setInterval(()=>{const h=hour();if(!document.hidden&&h>=9.8&&h<22.6)load()},POLL_MIN*6e4);
+
+}
+</script></body></html>
