@@ -456,6 +456,34 @@ th.grp{text-align:center;border-bottom:0;padding-bottom:0;font-weight:600;color:
 .goalbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 /* v19 month comparison + best hours */
+/* v20 model mix */
+.mxctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.mxt{background:var(--surface-1);border:1px solid var(--line);border-radius:16px;padding:14px 13px 11px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.mxt::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--cc)}
+.mxt:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.mxt.big{grid-column:1/-1;cursor:default}.mxt.big:hover{transform:none}
+.mxt.mxempty{cursor:default;opacity:.75}
+.mxhd{display:flex;align-items:center;gap:8px}.mxhd b{font-family:Prompt;font-weight:600}
+.mxic{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.mxtr{position:absolute;top:14px;right:12px;font-size:11.5px;border-radius:99px;padding:1px 8px;font-weight:600}
+.mxtr.g{background:var(--good-soft);color:var(--good)}.mxtr.b{background:var(--bad-soft);color:var(--bad)}
+.mxrw{display:flex;justify-content:center;margin:8px 0 2px}
+.mxsg{transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1),stroke-width .2s,opacity .2s;cursor:pointer}
+.mxcr{font-size:11.5px;margin:2px 0 6px;color:var(--text-muted)}.mxcr b{color:var(--text-primary);font-weight:600}
+.mxlg{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:2px 6px;border-radius:8px;transition:background .15s}
+.mxlg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mxlg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.mxmore{font-size:11px;color:var(--text-muted);text-align:center;margin-top:6px}
+.mxx{position:absolute;top:9px;right:9px;width:30px;height:30px;padding:0;border-radius:50%;background:var(--surface-2);color:var(--text-primary);border:1px solid var(--line);cursor:pointer}
+.mxbw{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;margin-top:8px}
+.mxrk{display:grid;grid-template-columns:24px 1fr 1.3fr 72px 46px 84px;gap:8px;align-items:center;font-size:12.5px;padding:5px 6px;border-radius:8px}
+.mxrk>span:nth-child(n+4){text-align:right}
+.mxrk.h{color:var(--text-muted);font-size:11.5px}
+.mxrk .b{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.mxrk .b i{display:block;height:100%;border-radius:5px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:620px){.mxbw{grid-template-columns:1fr}.mxrk{grid-template-columns:22px 1fr 1fr 52px 40px}.mxrk .dl{display:none}}
+
 .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:500;color:var(--text-muted)}
 .seg button.on{background:var(--surface-1);color:var(--text-primary);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -1306,7 +1334,7 @@ function median(arr){ const s=arr.filter(v=>isFinite(v)).sort((a,b)=>a-b); if(!s
 /* ---------- month summaries (computed by admin at upload/save) ---------- */
 /* per-staff extras (v19): dd = daily by Category (baht + units), hr = sales by hour 10–21 (from the raw file), crk = rank per Category */
 const DD_K=['macS','ipadS','iphoneS','awS','abaS','rdS','macU','ipadU','iphoneU','awU','smileU','acU','airpodsU'];
-function summarizeMonth(ym,rows,tgMap,staffList,source,hx){
+function summarizeMonth(ym,rows,tgMap,staffList,source,hx,mx){
   const [y,m]=ym.split('-').map(Number); const dim=new Date(Date.UTC(y,m,0)).getUTCDate();
   let last=0; rows.forEach(r=>{ const d=+r[0].slice(8); if(d>last) last=d; });
   const M={ym,dim,day:last||1,remain:dim-last,pace:last/dim};
@@ -1324,6 +1352,9 @@ function summarizeMonth(ym,rows,tgMap,staffList,source,hx){
     const dly={}; Object.entries(daily).forEach(([d,v])=>{ dly[String(+d.slice(8))]=r2(v); });
     const o={id:p.id,name:p.name,pos:p.pos||'',tgSales:r2(x.tgSales),actSales:r2(x.actSales),total:r2(x.total),ac:x.ac,fcp:x.fcp,att:x.att,cat,a:aa,daysSales,daysHit,cons:daysSales?daysHit/daysSales:0,rank:null,daily:dly,dT:r2(dT),dd,crk:{}};
     if(Object.keys(hr).length) o.hr=hr;
+    if(mx){ const keys=[], kix={}, om={}; for(const [iso,byO] of Object.entries(mx)){ if(!iso.startsWith(ym)) continue; const e=byO[String(p.id)]; if(!e) continue;
+        const L=[]; for(const [k,v] of Object.entries(e)){ if(!(k in kix)){ kix[k]=keys.length; keys.push(k); } L.push([kix[k],v[0],v[1]]); } if(L.length) om[String(+iso.slice(8))]=L; }
+      if(keys.length){ o.mxk=keys; o.mx=om; } }
     staff[p.id]=o; list.push(o);
   }
   const L=list.filter(o=>o.tgSales>0); L.sort((a,b)=>b.fcp-a.fcp).forEach((o,i)=>o.rank=i+1);
@@ -1334,8 +1365,8 @@ function summarizeMonth(ym,rows,tgMap,staffList,source,hx){
 }
 const staffLite=list=>list.map(p=>({id:p.id,name:p.name,pos:p.pos||'',branch:p.branch||defBranch()}));
 const tgMapOf=list=>Object.fromEntries(list.map(p=>[p.id,p.tg||{}]));
-async function postMonth(ym,rows,tgMap,staffList,source,x,hx){
-  const summary=summarizeMonth(ym,rows,tgMap,staffList,source,hx);
+async function postMonth(ym,rows,tgMap,staffList,source,x,hx,mx){
+  const summary=summarizeMonth(ym,rows,tgMap,staffList,source,hx,mx);
   const mo={ym,rows,tg:tgMap,staff:staffLite(staffList),summary,source}; if(x!==undefined) mo.x=x;
   await api('months',{method:'POST',body:{months:[mo]}},'admin');
   return summary;
@@ -1344,7 +1375,7 @@ async function syncCurrentMonth(){
   if(!adminKey||!state.rows.length||viewYm) return false;
   const M=monthInfo(); if(!M.ym) return false;
   try{ let ex=null; try{ ex=await api('months?ym='+M.ym,{},'admin'); }catch(e){}
-    summaryFor.p=null; await postMonth(M.ym,state.rows,tgMapOf(state.staff),state.staff,state.source,undefined,hrCarry(M.ym,await summaryFor(M.ym,ex),null)); profCache.all=null; return true; }
+    summaryFor.p=null; const exS=await summaryFor(M.ym,ex); await postMonth(M.ym,state.rows,tgMapOf(state.staff),state.staff,state.source,undefined,hrCarry(M.ym,exS,null),mxCarry(M.ym,exS,null)); profCache.all=null; return true; }
   catch(e){ console.error(e); toast('บันทึกประวัติรายเดือนไม่สำเร็จ: '+e.message); return false; }
 }
 /* called by the upload handler: store every month found in the file */
@@ -1361,7 +1392,15 @@ async function summaryFor(ym,existing){
   try{ if(!summaryFor.p) summaryFor.p=api('profiles'); const P=await summaryFor.p; const m=((P&&P.months)||[]).find(x=>x&&x.ym===ym); return m?{summary:m}:null; }
   catch(e){ summaryFor.p=null; return null; }
 }
-async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx){
+/* model mix kept per staff in the summary: o.mxk = keys, o.mx = {day:[[keyIndex,units,baht],...]} */
+function mxCarry(ym,existing,mx,newDays){
+  const out={}; const S=existing&&existing.summary&&existing.summary.staff;
+  if(S) for(const o of Object.values(S)) if(o&&o.mx&&o.mxk) for(const [d,L] of Object.entries(o.mx)){ const iso=ym+'-'+String(d).padStart(2,'0'); if(mx&&newDays&&newDays.has(iso)) continue;
+    const e=((out[iso] ||= {})[String(o.id)] ||= {}); for(const [ki,u,b] of L){ const k=o.mxk[ki]; if(k) e[k]=[u,b]; } }
+  if(mx) for(const [iso,byO] of Object.entries(mx)) if(iso.startsWith(ym)) out[iso]={...(out[iso]||{}),...byO};
+  return out;
+}
+async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx,mx){
   summaryFor.p=null;
   const byM={}; rowsAll.forEach(r=>{ (byM[r[0].slice(0,7)] ||= []).push(r); });
   const yms=Object.keys(byM).sort(); const out=[];
@@ -1375,8 +1414,8 @@ async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx){
     else if(existing&&existing.tg&&Object.keys(existing.tg).length){ tgMap=existing.tg; staffList=existing.staff&&existing.staff.length?existing.staff:state.staff; tgFrom='เป้าเดิมของเดือนนี้'; }
     else { tgMap=tgMapOf(state.staff); staffList=state.staff; tgFrom='เป้าปัจจุบัน'; }
     let x; if(xd){ const nd=new Set(byM[ym].map(r=>r[0])); x={}; if(merge&&existing&&existing.x) for(const [d,o] of Object.entries(existing.x)) if(!nd.has(d)) x[d]=o; for(const [d,o] of Object.entries(xd)) if(d.startsWith(ym)) x[d]=o; xCache[ym]=x; }
-    const nd2=new Set(byM[ym].map(r=>r[0])); const hxm=hrCarry(ym,merge?await summaryFor(ym,existing):null,hx,nd2);
-    await postMonth(ym,rows,tgMap,staffList,source,x,(hx||merge)?hxm:undefined);
+    const nd2=new Set(byM[ym].map(r=>r[0])); const ex2=merge?await summaryFor(ym,existing):null; const hxm=hrCarry(ym,ex2,hx,nd2), mxm=mxCarry(ym,ex2,mx,nd2);
+    await postMonth(ym,rows,tgMap,staffList,source,x,(hx||merge)?hxm:undefined,(mx||merge)?mxm:undefined);
     out.push({ym,rows,tgMap,staffList,tgFrom});
   }
   profCache.all=null;
@@ -1702,7 +1741,7 @@ function profilePage(D,id){
     <section class="card sec" style="margin-top:12px"><div class="sechead"><div><h2>แนวโน้มรายเดือน</h2><div class="hint">เส้นทึบ = ของฉัน · เส้นประ = ค่ากลางทีม · เดือนที่ยังไม่จบใช้ค่าคาดการณ์ (FC)</div></div>
       <div class="chips" id="metChips">${Object.entries(metricDef).map(([k,d])=>`<button data-k="${k}" class="${profMetric===k?'on':''}">${d.l}</button>`).join('')}</div></div>
       <div class="chart" id="trendChart"></div></section>
-    ${cmpCard(id,ms)}${hourCard(id,ms)}
+    ${cmpCard(id,ms)}${hourCard(id,ms)}${mixCard('p',id)}
     <section class="card sec" style="margin-top:12px"><div class="sechead"><div><h2>ผลงานรายเดือน</h2><div class="hint">FC% = คาดการณ์สิ้นเดือน (เดือนที่จบแล้ว = ผลจริง)</div></div></div>
       <div class="tablewrap"><table style="min-width:900px"><thead><tr><th class="l">เดือน</th><th>ยอด 6 Category</th><th>เป้า</th><th>FC%</th><th>ค่ากลางทีม</th><th>อันดับ</th><th>Cover+</th><th>MIX 3RD</th><th>ABA</th><th>สม่ำเสมอ</th><th>OVR</th></tr></thead><tbody>
       ${perMonth.slice().reverse().map(m=>{ const inProg=m.last<m.dim; return `<tr style="cursor:default"><td class="l"><b>${ymLong(m.ym)}</b>${inProg?`<div class="muted small">ข้อมูลถึงวันที่ ${m.last}</div>`:''}</td>
@@ -1929,8 +1968,116 @@ function bindHour(id){
   on('#hrYm',v=>{ hrUI.ym=v; hrUI.w=null; hrUI.wc=''; hrUI.d=null; }); on('#hrW',v=>{ hrUI.w=+v; if(String(hrUI.wc)===v) hrUI.wc=''; }); on('#hrWc',v=>{ hrUI.wc=v; }); on('#hrD',v=>{ hrUI.d=+v; });
 }
 
+/* =====================================================================
+   v20 — model mix card (profile = one person, BM = whole store)
+   ===================================================================== */
+const MX_G=[
+  {k:'iphone',n:'iPhone',u:'เครื่อง',c:'var(--s1)',ic:'<rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>'},
+  {k:'mac',n:'Mac',u:'เครื่อง',c:'#4a5bb8',ic:'<rect x="4" y="5" width="16" height="10.5" rx="1.6"/><path d="M2 19h20"/>'},
+  {k:'ipad',n:'iPad',u:'เครื่อง',c:'#1c9a85',ic:'<rect x="5" y="2.5" width="14" height="19" rx="2.2"/><path d="M11 18.5h2"/>'},
+  {k:'aw',n:'Apple Watch',u:'เรือน',c:'var(--s2)',ic:'<rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6l.8-3.5h4.4L15 6M9 18l.8 3.5h4.4L15 18"/>'},
+  {k:'aba',n:'BTB Apple',u:'ชิ้น',c:'var(--gold)',ic:'<path d="M8 4.5a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3V19M16 4.5a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3V19"/>'}];
+const mxUI={p:{per:'m',ym:null,wk:null,day:null,lv:'m',u:'u',big:-1},bm:{per:'m',ym:null,wk:null,day:null,lv:'m',u:'u',big:-1}};
+let mxCtxId=null;
+function mxSources(ctx,id){
+  if(ctx==='bm'){ const A=profCache.all; return A&&A.months?A.months.filter(s=>s&&s.staff).map(s=>({ym:s.ym,dim:s.dim,last:s.last,objs:Object.values(s.staff)})):[]; }
+  return monthsFor(id).map(m=>({ym:m.ym,dim:m.dim,last:m.last,objs:[m.me]}));
+}
+const mxHas=s=>s.objs.some(o=>o&&o.mx&&o.mxk);
+function mxCollect(SRC,from,to){
+  const out={};
+  for(const s of SRC){ const a=s.ym+'-01', b=s.ym+'-'+String(s.dim).padStart(2,'0'); if(b<from||a>to) continue;
+    for(const o of s.objs){ if(!o||!o.mx||!o.mxk) continue;
+      for(const [d,L] of Object.entries(o.mx)){ const iso=s.ym+'-'+String(d).padStart(2,'0'); if(iso<from||iso>to) continue;
+        for(const [ki,u,bb] of L){ const k=o.mxk[ki]; if(!k) continue; const e=out[k]||(out[k]=[0,0]); e[0]+=u; e[1]+=bb; } } } }
+  return out;
+}
+const mxShort=d=>`${+d.slice(8)} ${TH_M[+d.slice(5,7)-1]}`;
+function mxRange(U,SRC){
+  const W=SRC.filter(mxHas); if(!W.length) return null;
+  const last=W.map(s=>s.ym+'-'+String(s.last).padStart(2,'0')).sort().pop();
+  if(U.per==='w'){ const cur=wkOf(last); const start0=wkRange(cur.fy,cur.wk)[0];
+    const list=[...Array(10)].map((_,i)=>{ const st=dAdd(start0,-7*i), w=wkOf(st); return {st,en:dAdd(st,6),l:`WK${w.wk} FY${String(w.fy).slice(2)} · ${mxShort(st)}–${mxShort(dAdd(st,6))}`}; }).filter(x=>W.some(s=>x.en>=s.ym+'-01'&&x.st<=s.ym+'-31'));
+    if(!list.some(x=>x.st===U.wk)) U.wk=list[0].st; const x=list.find(y=>y.st===U.wk);
+    return {from:x.st,to:x.en,pf:dAdd(x.st,-7),pt:dAdd(x.st,-1),label:x.l,list,pl:'สัปดาห์ก่อน'}; }
+  if(U.per==='d'){ const days=[]; for(const s of W.slice(-2).reverse()) for(let d=s.last; d>=1; d--){ const iso=s.ym+'-'+String(d).padStart(2,'0'); if(s.objs.some(o=>o&&o.mx&&o.mx[String(d)])) days.push(iso); }
+    if(!days.length) days.push(last); if(!days.includes(U.day)) U.day=days[0];
+    return {from:U.day,to:U.day,pf:dAdd(U.day,-1),pt:dAdd(U.day,-1),label:`${TH_WD[wdOf(U.day)]} ${mxShort(U.day)} ${+U.day.slice(0,4)+543}`,days,pl:'วันก่อน'}; }
+  const yms=W.map(s=>s.ym); if(!yms.includes(U.ym)) U.ym=yms[yms.length-1];
+  const s=W.find(x=>x.ym===U.ym), pv=ymShift(U.ym,-1), part=s.last<s.dim;
+  /* month still running → compare with the same days of last month */
+  return {from:U.ym+'-01',to:U.ym+'-'+String(s.dim).padStart(2,'0'),pf:pv+'-01',pt:pv+'-'+(part?String(s.last).padStart(2,'0'):'31'),label:ymLong(U.ym)+(part?` (ถึงวันที่ ${s.last})`:''),yms,pl:part?`เดือนก่อน (1–${s.last})`:'เดือนก่อน'};
+}
+function mxItems(map,g,lv,u){
+  const agg={};
+  for(const [k,v] of Object.entries(map)){ const i=k.indexOf('|'), j=k.indexOf('|',i+1); if(k.slice(0,i)!==g) continue;
+    const main=k.slice(i+1,j), vr=k.slice(j+1), name=lv==='m'?main:(g==='aba'?vr:main+' '+vr);
+    const e=agg[name]||(agg[name]=[0,0]); e[0]+=v[0]; e[1]+=v[1]; }
+  const L=Object.entries(agg).map(([n,v])=>({n,v:u==='u'?v[0]:v[1]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  const t=L.reduce((a,x)=>a+x.v,0); L.forEach(x=>x.pc=t?x.v/t*100:0); return {t,L};
+}
+const mxVf=(v,u)=>u==='u'?(Math.abs(v)<10&&Math.round(v)!==v?fmt(v,1):fmt(v)):v>=1e6?fmt(v/1e6,2)+'M':fmt(v);
+const mxPal=(g,i,n)=>`color-mix(in srgb, ${g.c} ${Math.round(100-i*(62/Math.max(1,n-1)))}%, var(--surface-1))`;
+const mxSoft=(g,a)=>`color-mix(in srgb, ${g.c} ${a}%, var(--surface-1))`;
+function mxRing(ctx,gi,g,L,t,u,size){ let off=25; const gap=L.length>1?1.4:0, n=L.length;
+  return `<svg viewBox="0 0 42 42" width="${size}" height="${size}" style="overflow:visible" role="img" aria-label="${g.n}"><circle cx="21" cy="21" r="15.5" fill="none" stroke="var(--surface-2)" stroke-width="5.2"/>
+  ${L.map((x,i)=>{ const p=x.pc, s=`<circle class="mxsg" data-g="${gi}" data-i="${i}" cx="21" cy="21" r="15.5" fill="none" stroke="${mxPal(g,i,n)}" stroke-width="5.2" pathLength="100" stroke-dasharray="0 100" data-d="${Math.max(0.01,p-gap)} ${100-p+gap}" stroke-dashoffset="${off}"/>`; off-=p; return s; }).join('')}
+  <g id="mxc_${ctx}_${gi}">${mxCtr(g,t,u,true)}</g></svg>`; }
+const mxCtr=(g,t,u,anim)=>`<text x="21" y="21.2" text-anchor="middle" class="${anim?'mxcnt':''}" data-to="${t}" data-u="${u}" style="font-family:Prompt;font-size:7.2px;font-weight:600;fill:var(--text-primary)">${anim?0:mxVf(t,u)}</text><text x="21" y="26.6" text-anchor="middle" style="font-size:3.5px;fill:var(--text-muted)">${u==='u'?g.u:'บาท'} ทั้งหมด</text>`;
+function mixCard(ctx,id){
+  const U=mxUI[ctx];
+  if(ctx==='bm'&&!profCache.all){ if(!profCache.loading) loadProfiles(); return `<section class="card sec" id="mx_bm" style="margin-top:12px"><h2>🧩 สัดส่วนรุ่นที่ขาย</h2><div class="empty" style="padding:12px 0">กำลังโหลดข้อมูล…</div></section>`; }
+  const SRC=mxSources(ctx,id), R=mxRange(U,SRC);
+  const head=`<div class="sechead" style="margin-bottom:8px"><div><h2>🧩 สัดส่วนรุ่นที่ขาย</h2><div class="hint">${ctx==='bm'?'ทั้งร้าน':'ของ '+esc((SRC[0]&&SRC[0].objs[0]&&SRC[0].objs[0].name)||'พนักงาน')}${R?' · '+R.label:''} · ${U.lv==='m'?'รุ่นหลัก':'รุ่นย่อย (ความจุ / ขนาด)'}</div></div>`;
+  if(!R) return `<section class="card sec" id="mx_${ctx}" style="margin-top:12px">${head}</div><div class="empty" style="padding:12px 0">ยังไม่มีข้อมูลรุ่น — จะเริ่มมีหลังอัปโหลดไฟล์ยอดขายครั้งถัดไป (เดือนเก่าต้องอัปโหลดไฟล์เดือนนั้นซ้ำ)</div></section>`;
+  const cur=mxCollect(SRC,R.from,R.to), prv=mxCollect(SRC,R.pf,R.pt);
+  const seg=(k,opts)=>`<div class="seg" data-mx="${k}">${opts.map(([v,l])=>`<button data-v="${v}" class="${U[k]===v?'on':''}">${l}</button>`).join('')}</div>`;
+  let pick='';
+  if(U.per==='m') pick=`<select class="btn sm" data-mxs="ym">${R.yms.slice().reverse().map(y=>`<option value="${y}" ${y===U.ym?'selected':''}>${ymLong(y)}</option>`).join('')}</select>`;
+  if(U.per==='w') pick=`<select class="btn sm" data-mxs="wk">${R.list.map(x=>`<option value="${x.st}" ${x.st===U.wk?'selected':''}>${x.l}</option>`).join('')}</select>`;
+  if(U.per==='d') pick=`<select class="btn sm" data-mxs="day">${R.days.map(d=>`<option value="${d}" ${d===U.day?'selected':''}>${TH_WD[wdOf(d)]} ${mxShort(d)}</option>`).join('')}</select>`;
+  const tiles=MX_G.map((g,gi)=>{ const {t,L}=mxItems(cur,g.k,U.lv,U.u), P=mxItems(prv,g.k,U.lv,U.u), pm=Object.fromEntries(P.L.map(x=>[x.n,x.v]));
+    const tr=P.t?(t-P.t)/P.t*100:null, up=tr!=null&&tr>=0, big=U.big===gi, n=L.length;
+    const trend=tr==null?'':`<span class="mxtr ${up?'g':'b'}" ${big?'style="right:48px"':''} title="เทียบ${R.pl}">${up?'▲':'▼'} ${Math.abs(tr).toFixed(0)}%</span>`;
+    const hd=`<div class="mxhd"><span class="mxic" style="background:${mxSoft(g,16)};color:${g.c}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${g.ic}</svg></span><b>${g.n}</b></div>${trend}`;
+    if(!n) return `<div class="mxt mxempty" style="--cc:${g.c}">${hd}<div class="muted small" style="text-align:center;padding:34px 0">ยังไม่มีการขายในช่วงนี้</div></div>`;
+    const crown=`<div class="mxcr">🏆 ขายดีสุด <b>${esc(L[0].n)}</b></div>`;
+    if(!big) return `<div class="mxt" data-gi="${gi}" style="--cc:${g.c}">${hd}<div class="mxrw">${mxRing(ctx,gi,g,L,t,U.u,128)}</div>${crown}
+      ${L.slice(0,3).map((x,i)=>`<div class="mxlg" data-g="${gi}" data-i="${i}"><span><i style="background:${mxPal(g,i,n)}"></i>${esc(x.n)}</span><b class="num">${x.pc.toFixed(0)}%</b></div>`).join('')}
+      <div class="mxmore">${n>3?`+ อีก ${n-3} รุ่น · `:''}กดเพื่อดูทั้งหมด</div></div>`;
+    return `<div class="mxt big" style="--cc:${g.c}">${hd}<button class="mxx" aria-label="ปิด">✕</button>
+      <div class="mxbw"><div style="text-align:center">${mxRing(ctx,gi,g,L,t,U.u,190)}${crown}</div>
+      <div><div class="mxrk h"><span>#</span><span>รุ่น</span><span></span><span>${U.u==='u'?'ชิ้น':'บาท'}</span><span>%</span><span class="dl">ช่วงก่อน</span></div>
+      ${L.map((x,i)=>{ const d=x.v-(pm[x.n]||0); return `<div class="mxrk" data-g="${gi}" data-i="${i}"><span class="muted">${i===0?'🏆':i+1}</span><span>${esc(x.n)}</span><div class="b"><i data-w="${x.pc/L[0].pc*100}" style="background:${mxPal(g,i,n)}"></i></div><span class="num">${mxVf(x.v,U.u)}</span><span class="num"><b>${x.pc.toFixed(0)}%</b></span><span class="dl num" style="color:${d>=0?'var(--good)':'var(--bad)'}">${d>=0?'▲':'▼'} ${mxVf(Math.abs(d),U.u)}</span></div>`; }).join('')}</div></div></div>`; }).join('');
+  return `<section class="card sec" id="mx_${ctx}" style="margin-top:12px">${head}${seg('u',[['u','ชิ้น'],['b','บาท']])}</div>
+    <div class="mxctl">${seg('per',[['m','ทั้งเดือน'],['w','สัปดาห์ WK'],['d','รายวัน']])}${pick}${seg('lv',[['m','รุ่นหลัก'],['s','รุ่นย่อย']])}</div>
+    <div class="mxg">${tiles}</div>
+    <div class="muted small" style="margin-top:8px">นับเฉพาะเครื่อง (iPhone, Mac, iPad, Apple Watch) และ BTB Apple · ▲▼ มุมการ์ด = เทียบ${R.pl} · ชี้หรือแตะวงแหวนเพื่อดูรายละเอียด</div>
+  </section>`;
+}
+function bindMix(ctx,id){
+  const el=$('#mx_'+ctx); if(!el) return; const U=mxUI[ctx];
+  const re=()=>{ const e=$('#mx_'+ctx); if(!e) return; e.outerHTML=mixCard(ctx,id); bindMix(ctx,id); };
+  el.querySelectorAll('[data-mx]').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ U[sg.dataset.mx]=b.dataset.v; re(); }));
+  el.querySelectorAll('[data-mxs]').forEach(s=>s.onchange=()=>{ U[s.dataset.mxs]=s.value; re(); });
+  el.querySelectorAll('.mxt[data-gi]').forEach(t=>t.onclick=()=>{ U.big=+t.dataset.gi; re(); });
+  const x=el.querySelector('.mxx'); if(x) x.onclick=e=>{ e.stopPropagation(); U.big=-1; re(); };
+  const SRC=mxSources(ctx,id), R=mxRange(U,SRC); const cur=R?mxCollect(SRC,R.from,R.to):{};
+  const hi=(gi,i)=>{ const g=MX_G[gi], {t,L}=mxItems(cur,g.k,U.lv,U.u);
+    el.querySelectorAll(`.mxsg[data-g="${gi}"]`).forEach(e=>{ const me=+e.dataset.i===i; e.style.strokeWidth=i>=0&&me?'7.2':'5.2'; e.style.opacity=i<0||me?1:.35; });
+    el.querySelectorAll(`.mxlg[data-g="${gi}"],.mxrk[data-g="${gi}"]`).forEach(e=>{ e.style.background=+e.dataset.i===i?mxSoft(g,16):''; });
+    const c=$(`#mxc_${ctx}_${gi}`); if(!c) return; if(i<0||!L[i]){ c.innerHTML=mxCtr(g,t,U.u,false); return; }
+    const it=L[i], nm=it.n.length>17?it.n.slice(0,16)+'…':it.n;
+    c.innerHTML=`<text x="21" y="17.4" text-anchor="middle" style="font-size:3.3px;fill:var(--text-muted)">${esc(nm)}</text><text x="21" y="23.3" text-anchor="middle" style="font-family:Prompt;font-size:7.6px;font-weight:600;fill:${g.c}">${it.pc.toFixed(0)}%</text><text x="21" y="28" text-anchor="middle" style="font-size:3.4px;fill:var(--text-muted)">${mxVf(it.v,U.u)} ${U.u==='u'?g.u:'บาท'}</text>`; };
+  el.querySelectorAll('.mxsg,.mxlg,.mxrk[data-g]').forEach(e=>{ const gi=+e.dataset.g, i=+e.dataset.i;
+    e.onmouseenter=()=>hi(gi,i); e.onmouseleave=()=>hi(gi,-1); e.addEventListener('touchstart',ev=>{ ev.stopPropagation(); hi(gi,i); },{passive:true});
+    if(!e.classList.contains('mxlg')) e.addEventListener('click',ev=>{ ev.stopPropagation(); hi(gi,i); }); });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ el.querySelectorAll('.mxsg').forEach(e=>e.setAttribute('stroke-dasharray',e.dataset.d)); el.querySelectorAll('.mxrk .b i').forEach(e=>e.style.width=e.dataset.w+'%'); }));
+  el.querySelectorAll('.mxcnt').forEach(e=>{ const to=+e.dataset.to, u=e.dataset.u, t0=performance.now(); const step=n=>{ const k=Math.min(1,(n-t0)/800); e.textContent=mxVf(to*(1-Math.pow(1-k,3)),u); if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+}
+
 function bindProfile(id){
-  bindPeriod(); bindShifts(); bindCmp(id); bindHour(id);
+  bindPeriod(); bindShifts(); bindCmp(id); bindHour(id); bindMix('p',id);
   document.querySelectorAll('#commMonths button').forEach(b=>b.onclick=()=>{ commYm=b.dataset.ym; render(); });
   const ms=monthsFor(id); const g=goals();
   const metricDef={fcp:{l:'ยอดขาย (FC%)',v:m=>m.me.fcp,t:m=>m.team.med.fcp,goal:1,fmt:v=>pct(v,0)},smile:{l:'Cover+ ATT',v:m=>m.me.att.smile,t:m=>m.team.med.smile,goal:g.smile,fmt:v=>pct(v,0)},
@@ -2881,10 +3028,45 @@ const INC_SKIP_M=new Set(['mac','ipad','iphone','apple watch','smile','apple car
 async function incPushSku(sku,merge){ if(!sku||!adminKey) return; const months={};
   for(const [ym,days] of Object.entries(sku)){ months[ym]={}; for(const [d,g] of Object.entries(days)) months[ym][d]=Object.entries(g).filter(([k,q])=>q).map(([k,q])=>{ const i=k.indexOf('|'); return [+k.slice(0,i),k.slice(i+1),Math.round(q*100)/100]; }); }
   try{ await api('inc/sku',{method:'POST',body:{months,replace:!merge}},'admin'); incCache={}; }catch(e){ console.warn('inc sku',e); } }
+/* ---------- model mix (v20): which model / variant was sold, per officer per day ----------
+   key = group|main model|variant ; group = iphone mac ipad aw aba */
+const MX_TOK={iphone:'iPhone',ipad:'iPad',macbook:'MacBook',imac:'iMac',mac:'Mac',se:'SE',pro:'Pro',max:'Max',air:'Air',mini:'mini',plus:'Plus',ultra:'Ultra',series:'Series',studio:'Studio',neo:'Neo',gen:'Gen',demo:'Demo',sale:'Sale',apple:'Apple',watch:'Watch'};
+const mxCase=t=>String(t||'').toLowerCase().split(/\s+/).filter(Boolean).map(w=>MX_TOK[w]||(/^m\d$/.test(w)?w.toUpperCase():/^\d+(st|nd|rd|th)$/.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1))).join(' ');
+const mxClean=t=>String(t||'').replace(/\([^)]*\)/g,' ').replace(/\b[A-Z0-9]{4,}\d[A-Z0-9]*\/A\b/g,' ').replace(/\s+/g,' ').trim().slice(0,38);
+function mxMain(g,N,pn){
+  let t=String(N||'').toLowerCase().replace(/\(\d{4}\)/g,' ');
+  if(g==='aw'){ t=t.replace(/\b(watch|sport|gps|cellular|nike|hermes|edition)\b/g,' ').replace(/\s-\s/g,' ').replace(/\s+/g,' ').trim(); return t?mxCase(t):'Apple Watch'; }
+  if(g==='ipad'&&/\bm\d\b/.test(t)) t=t.replace(/\b\d+(st|nd|rd|th) gen\b/g,' ');
+  t=mxCase(t.replace(/\s+/g,' ').trim()); if(!t) t=mxClean(pn)||'ไม่ทราบรุ่น';
+  if(g==='mac'&&/^MacBook/.test(t)){ const m=String(pn||'').match(/\b(13|14|15|16)(?:\.\d)?\s*(?:-?\s?inch|"|”|นิ้ว|in\b)/i); if(m&&!t.includes(m[1])) t+=' '+m[1]+'"'; }
+  if(g==='ipad'||g==='iphone') t=t.replace(/\b(\d{2})\b(?= M\d| \d+(st|nd|rd|th))/,'$1"');
+  return t;
+}
+function mxVariant(g,pn,N){
+  const P=String(pn||''), caps=(P.match(/\b\d+\s?(GB|TB)\b/gi)||[]).map(x=>x.replace(/\s/,'').toUpperCase());
+  const chip=(P.match(/\bM\d(\s(Pro|Max|Ultra))?\b/i)||[''])[0].toUpperCase().replace('PRO','Pro').replace('MAX','Max').replace('ULTRA','Ultra');
+  const mm=(P.match(/\b(\d{2})\s?mm\b/i)||[])[1], cell=/cellular|5g|lte/i.test(P+' '+N);
+  let v='';
+  if(g==='iphone') v=caps.slice(-1).join('');
+  else if(g==='ipad') v=[caps.slice(-1).join(''),cell?'Cellular':'Wi-Fi'].filter(Boolean).join(' ');
+  else if(g==='mac') v=[chip,caps.join('/')].filter(Boolean).join(' ');
+  else if(g==='aw') v=[mm?mm+'mm':'',cell?'Cellular':'GPS'].filter(Boolean).join(' ');
+  return v||mxClean(P)||'อื่นๆ';
+}
+function mxAba(N,pn,D){
+  const n=String(N||'').toLowerCase(), p=String(pn||'').toLowerCase(), t=n+' '+p;
+  if((PENCIL.has(D)||/pencil/.test(t))&&!/case|casing|holder/.test(t)) return ['Apple Pencil',/pencil pro/.test(p)?'Pencil Pro':/usb-?c/.test(p)?'Pencil USB-C':/2nd|\(2/.test(p)?'Pencil รุ่น 2':/1st/.test(p)?'Pencil รุ่น 1':'Apple Pencil'];
+  if(/airpods/.test(t)&&!/case|casing|cover|strap/.test(t)){ let v='AirPods'; if(/max/.test(p)) v='AirPods Max'; else if(/pro\s*\(?\s*3|pro 3/.test(p)) v='AirPods Pro 3'; else if(/pro\s*\(?\s*2|pro 2/.test(p)) v='AirPods Pro 2'; else if(/pro/.test(p)) v='AirPods Pro'; else { const m=p.match(/airpods\s*(\d)/); if(m) v='AirPods '+m[1]; if(/noise|anc/.test(p)) v+=' ANC'; } return ['AirPods',v]; }
+  if(/magic keyboard/.test(t)) return ['Magic Keyboard',/ipad/.test(p)?'สำหรับ iPad':'สำหรับ Mac'];
+  if(/^casing|case|folio|cover|clear case|silicone|finewoven|techwoven/.test(n)||/\b(case|folio|cover)\b/.test(p)){ const m=n.match(/^casing\s+(.+)/); return ['เคส',m?'เคส '+mxCase(m[1]).replace(/ (Silicone|Leather|Leahter|Folio|Smart Cover|Silicone Case Back)$/,''):/iphone/.test(p)?'เคส iPhone':/ipad/.test(p)?'เคส iPad':'เคส อื่นๆ']; }
+  if(/cable|adapter|adaptor|charger|power|magsafe|สาย/.test(t)) return ['สายและอะแดปเตอร์',mxClean(pn)||'สาย / อะแดปเตอร์'];
+  return ['อื่นๆ',mxClean(pn)||mxCase(n)||'อื่นๆ'];
+}
+function mxKey(bk,N,Nraw,PN,D){ if(bk==='aba'){ const [m,v]=mxAba(N,PN,D); return 'aba|'+m+'|'+v; } return bk+'|'+mxMain(bk,Nraw,PN)+'|'+mxVariant(bk,PN,Nraw); }
 function aggregateRaw(raw,map){
   const CN=applyCN(raw); raw=raw.concat(CN.negs);
   const agg={}; const ck={tot:{},all:0,lines:raw.length,unk:{},skip:{},xd:{}}; CHK_B.forEach(b=>ck.tot[b[0]]=0);
-  const sku={};
+  const sku={}, mx={};
   for(const x of raw){ const [d,b,o,F,Hh,M,N,O,D,AP,L,Nraw,PN,Braw,Mraw,BID,isCN,origPos,cnKey]=x; const pos=isCN?origPos:Hh>0;
     if(F&&D&&/^\d{6,}$/.test(D)&&!INC_SKIP_M.has(M)){ const ym=d.slice(0,7), dd=+d.slice(8); const m=sku[ym]||(sku[ym]={}); const g=m[dd]||(m[dd]={}); const kk=o+'|'+D; g[kk]=(g[kk]||0)+F; }
     const cate=low(map[N]||'');
@@ -2911,9 +3093,11 @@ function aggregateRaw(raw,map){
     if(!bk&&Hh){ add('xS',Hh); const xo=ck.xd[d]||(ck.xd[d]={}); const xk=Nraw||'(ว่าง)'; xo[xk]=(xo[xk]||0)+Hh; }
     if(!bk){ const known=N in map; bk=known?'skip':'unk';
       if(Hh){ const g=(known?ck.skip:ck.unk); const e=g[N]||(g[N]={n:Nraw||'(ว่าง)',k:N,c:0,s:0,p:PN,b:Braw,m:Mraw,v:known?map[N]:''}); e.c++; e.s+=Hh; } }
+    if(bk==='mac'||bk==='ipad'||bk==='iphone'||bk==='aw'||bk==='aba'){ const k=mxKey(bk,N,Nraw,PN,D), e=((mx[d] ||= {})[String(o)] ||= {}); const v=e[k]||(e[k]=[0,0]); if(pos) v[0]+=F; v[1]+=Hh; }
     ck.tot[bk]+=Hh; ck.all+=Hh; }
+  for(const byO of Object.values(mx)) for(const e of Object.values(byO)) for(const [k,v] of Object.entries(e)){ v[0]=Math.round(v[0]*100)/100; v[1]=Math.round(v[1]); if(!v[0]&&!v[1]) delete e[k]; }
   const rows=Object.values(agg).map(a=>a.map((v,j)=>j>2?Math.round(v*100)/100:v));
-  ck.cn=CN.res; return {rows,check:ck,sku};
+  ck.cn=CN.res; return {rows,check:ck,sku,mx};
 }
 function compactCheck(ck,fname){ return {at:Date.now(),file:fname||'',all:Math.round(ck.all),tot:Object.fromEntries(Object.entries(ck.tot).map(([k,v])=>[k,Math.round(v)])),unk:Object.values(ck.unk).sort((a,b)=>b.s-a.s).slice(0,60).map(e=>({...e,s:Math.round(e.s)}))}; }
 function renderCheck(el,ck){
@@ -2938,7 +3122,7 @@ function renderCheck(el,ck){
 async function recomputeWithMap(){
   if(!lastParsed){ const ok=await save('บันทึกการจัด Category แล้ว · จะใช้กับการอัปโหลดครั้งถัดไป (อัปไฟล์ใหม่เพื่อคำนวณยอดเดิม)'); render(); return ok; }
   try{ const A=aggregateRaw(lastParsed.raw,effMap()); lastCheck=A.check; state.settings.lastCheck=compactCheck(A.check,lastParsed.fname); if(A.check.cn) state.cnMatch=A.check.cn;
-    const stored=await storeUploadedMonths(A.rows,lastParsed.tg,lastParsed.fname,true,A.check.xd,lastParsed.hx); await incPushSku(A.sku,true);
+    const stored=await storeUploadedMonths(A.rows,lastParsed.tg,lastParsed.fname,true,A.check.xd,lastParsed.hx,A.mx); await incPushSku(A.sku,true);
     const latest=stored[stored.length-1], curYm=monthInfo().ym; if(!curYm||latest.ym>=curYm){ state.rows=latest.rows; state.updatedAt=Date.now(); }
     const ok=await save('จัด Category และคำนวณยอดใหม่แล้ว'); renderCheck($('#upCheck'),lastCheck); render(); return ok;
   }catch(e){ toast('คำนวณใหม่ไม่สำเร็จ: '+e.message); return false; }
@@ -2966,7 +3150,7 @@ async function handleFile(f){
       if(!rows.length) throw new Error('ไม่พบรายการขายในไฟล์');
       state.names={...state.names,...names};
       status('busy','⏳ กำลังบันทึกประวัติรายเดือน…');
-      const stored=await storeUploadedMonths(rows,tg,f.name,$('#mergeChk').checked,lastCheck?lastCheck.xd:null,HX); await incPushSku(A.sku,$('#mergeChk').checked);
+      const stored=await storeUploadedMonths(rows,tg,f.name,$('#mergeChk').checked,lastCheck?lastCheck.xd:null,HX,A.mx); await incPushSku(A.sku,$('#mergeChk').checked);
       const curYm=monthInfo().ym; const latest=stored[stored.length-1]; bmM=bmMonths(stored,tg); for(const sm of stored){ const c=bmDayCats(sm.rows); for(const [d,v] of Object.entries(c)){ BX=BX||{}; BX[d]=Object.assign(BX[d]||{},{c:v}); } }
       if(!state.rows.length||!curYm||latest.ym>=curYm){ state.rows=latest.rows; state.source=f.name; state.updatedAt=Date.now(); upd=true;
         if(tg){ applyTG(tg); } }
@@ -3423,8 +3607,8 @@ function renderBM(D){
     ${kp('Conversion',A.tr?pct(cv,1):'–',A.tr?`เป้า ${pct(cvT,0)} · เทียบ ${cvL?pct(cvL,1):'–'}`:'ยังไม่มี Traffic ของช่วงนี้',A.tr?`ST unit ${fmt(A.stTr)} ÷ Traffic ${fmt(A.tr)} · ${A.trDays}/${A.n} วัน`:'ST unit ÷ Traffic')}
     ${kp('Traffic คนเข้าร้าน',A.tr?fmt(A.tr):'–',`เทียบ ${B.tr?fmt(B.tr):'–'} · ${bmDl(A.tr,B.tr)}`,A.trDays?`เฉลี่ยวันละ ${fmt(A.tr/A.trDays)} คน`:'')}
   </div>`;
-  h+=bmCatTable(R,A,B,TA)+bmYoY(R,D)+bmHeat(R,D)+bmWeekly(R,D)+bmTrafficCard()+bmNpsCard()+bmReportCard(D);
-  el.innerHTML=h; bindBM();
+  h+=bmCatTable(R,A,B,TA)+bmYoY(R,D)+bmHeat(R,D)+bmWeekly(R,D)+mixCard('bm')+bmTrafficCard()+bmNpsCard()+bmReportCard(D);
+  el.innerHTML=h; bindBM(); bindMix('bm');
 }
 function bmCatTable(R,A,B,TA){
   const row=(name,a,b,ua,ub,t,bold)=>{ const has=b!=null; return `<tr style="cursor:default"${bold?' class="tot"':''}><td class="l">${bold?'<b>'+name+'</b>':'<b>'+name+'</b>'}</td>
@@ -3998,7 +4182,7 @@ $('#logoutBtn').onclick=()=>{ adminKey=null; LS.set('mt_key',null); mgrKey=null;
 async function ensureMonthHistory(){ if(!adminKey||!state.rows.length) return; try{ const idx=await api('months',{},'admin'); const ym=monthInfo().ym; const e=idx.find(x=>x.ym===ym); if(ym&&(!e||(e.sv||1)<3)) await syncCurrentMonth();
     /* one-time: re-summarize older months from their stored rows so the month-comparison card has daily Category data */
     for(const x of idx){ if(x.ym===ym||(x.sv||1)>=3) continue; try{ const ex=await api('months?ym='+x.ym,{},'admin'); if(!ex||!ex.rows||!ex.rows.length) continue;
-      await postMonth(x.ym,ex.rows,ex.tg||{},ex.staff&&ex.staff.length?ex.staff:state.staff,ex.source||'',undefined,hrCarry(x.ym,await summaryFor(x.ym,ex),null)); profCache.all=null; }catch(err){ console.warn('backfill',x.ym,err); } }
+      await postMonth(x.ym,ex.rows,ex.tg||{},ex.staff&&ex.staff.length?ex.staff:state.staff,ex.source||'',undefined,hrCarry(x.ym,await summaryFor(x.ym,ex),null),mxCarry(x.ym,await summaryFor(x.ym,ex),null)); profCache.all=null; }catch(err){ console.warn('backfill',x.ym,err); } }
   }catch(e){} }
 
 setAdmin(!!adminKey);
