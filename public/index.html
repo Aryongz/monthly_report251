@@ -1976,7 +1976,8 @@ const MX_G=[
   {k:'mac',n:'Mac',u:'เครื่อง',c:'#4a5bb8',ic:'<rect x="4" y="5" width="16" height="10.5" rx="1.6"/><path d="M2 19h20"/>'},
   {k:'ipad',n:'iPad',u:'เครื่อง',c:'#1c9a85',ic:'<rect x="5" y="2.5" width="14" height="19" rx="2.2"/><path d="M11 18.5h2"/>'},
   {k:'aw',n:'Apple Watch',u:'เรือน',c:'var(--s2)',ic:'<rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6l.8-3.5h4.4L15 6M9 18l.8 3.5h4.4L15 18"/>'},
-  {k:'aba',n:'BTB Apple',u:'ชิ้น',c:'var(--gold)',ic:'<path d="M8 4.5a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3V19M16 4.5a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3V19"/>'}];
+  {k:'aba',n:'BTB Apple',u:'ชิ้น',c:'var(--gold)',ic:'<path d="M8 4.5a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3V19M16 4.5a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3V19"/>'},
+  {k:'rd',n:'3RD',u:'ชิ้น',c:'#b8457c',ic:'<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14" r="3.2"/><circle cx="12" cy="7.3" r="1.2"/>'}];
 const mxUI={p:{per:'m',ym:null,wk:null,day:null,lv:'m',u:'u',big:-1},bm:{per:'m',ym:null,wk:null,day:null,lv:'m',u:'u',big:-1}};
 let mxCtxId=null;
 function mxSources(ctx,id){
@@ -2011,7 +2012,7 @@ function mxRange(U,SRC){
 function mxItems(map,g,lv,u){
   const agg={};
   for(const [k,v] of Object.entries(map)){ const i=k.indexOf('|'), j=k.indexOf('|',i+1); if(k.slice(0,i)!==g) continue;
-    const main=k.slice(i+1,j), vr=k.slice(j+1), name=lv==='m'?main:(g==='aba'?vr:main+' '+vr);
+    const main=k.slice(i+1,j), vr=k.slice(j+1), name=lv==='m'?main:(g==='aba'?vr:g==='rd'?main+' · '+vr:main+' '+vr);
     const e=agg[name]||(agg[name]=[0,0]); e[0]+=v[0]; e[1]+=v[1]; }
   const L=Object.entries(agg).map(([n,v])=>({n,v:u==='u'?v[0]:v[1]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
   const t=L.reduce((a,x)=>a+x.v,0); L.forEach(x=>x.pc=t?x.v/t*100:0); return {t,L};
@@ -2028,7 +2029,7 @@ function mixCard(ctx,id){
   const U=mxUI[ctx];
   if(ctx==='bm'&&!profCache.all){ if(!profCache.loading) loadProfiles(); return `<section class="card sec" id="mx_bm" style="margin-top:12px"><h2>🧩 สัดส่วนรุ่นที่ขาย</h2><div class="empty" style="padding:12px 0">กำลังโหลดข้อมูล…</div></section>`; }
   const SRC=mxSources(ctx,id), R=mxRange(U,SRC);
-  const head=`<div class="sechead" style="margin-bottom:8px"><div><h2>🧩 สัดส่วนรุ่นที่ขาย</h2><div class="hint">${ctx==='bm'?'ทั้งร้าน':'ของ '+esc((SRC[0]&&SRC[0].objs[0]&&SRC[0].objs[0].name)||'พนักงาน')}${R?' · '+R.label:''} · ${U.lv==='m'?'รุ่นหลัก':'รุ่นย่อย (ความจุ / ขนาด)'}</div></div>`;
+  const head=`<div class="sechead" style="margin-bottom:8px"><div><h2>🧩 สัดส่วนรุ่นที่ขาย</h2><div class="hint">${ctx==='bm'?'ทั้งร้าน':'ของ '+esc((SRC[0]&&SRC[0].objs[0]&&SRC[0].objs[0].name)||'พนักงาน')}${R?' · '+R.label:''} · ${U.lv==='m'?'รุ่นหลัก':'รุ่นย่อย (ความจุ / ขนาด / ยี่ห้อ)'}</div></div>`;
   if(!R) return `<section class="card sec" id="mx_${ctx}" style="margin-top:12px">${head}</div><div class="empty" style="padding:12px 0">ยังไม่มีข้อมูลรุ่น — จะเริ่มมีหลังอัปโหลดไฟล์ยอดขายครั้งถัดไป (เดือนเก่าต้องอัปโหลดไฟล์เดือนนั้นซ้ำ)</div></section>`;
   const cur=mxCollect(SRC,R.from,R.to), prv=mxCollect(SRC,R.pf,R.pt);
   const seg=(k,opts)=>`<div class="seg" data-mx="${k}">${opts.map(([v,l])=>`<button data-v="${v}" class="${U[k]===v?'on':''}">${l}</button>`).join('')}</div>`;
@@ -2052,7 +2053,7 @@ function mixCard(ctx,id){
   return `<section class="card sec" id="mx_${ctx}" style="margin-top:12px">${head}${seg('u',[['u','ชิ้น'],['b','บาท']])}</div>
     <div class="mxctl">${seg('per',[['m','ทั้งเดือน'],['w','สัปดาห์ WK'],['d','รายวัน']])}${pick}${seg('lv',[['m','รุ่นหลัก'],['s','รุ่นย่อย']])}</div>
     <div class="mxg">${tiles}</div>
-    <div class="muted small" style="margin-top:8px">นับเฉพาะเครื่อง (iPhone, Mac, iPad, Apple Watch) และ BTB Apple · ▲▼ มุมการ์ด = เทียบ${R.pl} · ชี้หรือแตะวงแหวนเพื่อดูรายละเอียด</div>
+    <div class="muted small" style="margin-top:8px">นับเฉพาะเครื่อง (iPhone, Mac, iPad, Apple Watch), BTB Apple และ 3RD · รุ่นย่อยของ 3RD = ยี่ห้อ · ▲▼ มุมการ์ด = เทียบ${R.pl} · ชี้หรือแตะวงแหวนเพื่อดูรายละเอียด</div>
   </section>`;
 }
 function bindMix(ctx,id){
@@ -3062,7 +3063,23 @@ function mxAba(N,pn,D){
   if(/cable|adapter|adaptor|charger|power|magsafe|สาย/.test(t)) return ['สายและอะแดปเตอร์',mxClean(pn)||'สาย / อะแดปเตอร์'];
   return ['อื่นๆ',mxClean(pn)||mxCase(n)||'อื่นๆ'];
 }
-function mxKey(bk,N,Nraw,PN,D){ if(bk==='aba'){ const [m,v]=mxAba(N,PN,D); return 'aba|'+m+'|'+v; } return bk+'|'+mxMain(bk,Nraw,PN)+'|'+mxVariant(bk,PN,Nraw); }
+/* 3RD: type from Sub Category first, product name as a fallback; sub level = brand */
+function mxRdType(t){
+  if(/camera (base )?film/.test(t)) return null;
+  if(/^film|\bfilm\b|clearguard|protector|tempered|glass|ฟิล์ม/.test(t)) return 'ฟิล์ม';
+  if(/power ?bank|power case|batter|แบตสำรอง/.test(t)) return 'แบตสำรอง';
+  if(/speaker|soundbar|ลำโพง/.test(t)) return 'ลำโพง';
+  if(/headphone|headset|earbud|earphone|in ?ear|inear|true wireless|หูฟัง/.test(t)) return 'หูฟัง';
+  if(/\bcase\b|casing|softcase|pouch|sleeve|bumper|folio|เคส/.test(t)) return 'เคส';
+  if(/adapter|adaptor|cable|charger|charging|lightning|usb-?[ac] accessory|\bplug\b|power supply|connector|magsafe|thunderbolt|card reader|usb hub|สาย/.test(t)) return 'สายชาร์จและอะแดปเตอร์';
+  return null;
+}
+function mxRd(N,pn,brand){ const n=String(N||'').toLowerCase(), p=String(pn||'').toLowerCase();
+  const g=mxRdType(n)||mxRdType(p)||'อื่นๆ'; const b=String(brand||'').trim();
+  const bc=/[a-z]/.test(b)&&/[A-Z]/.test(b)?b:b.length<=4?b.toUpperCase():b.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+  return [g,b?bc:(mxClean(pn)||'ไม่ระบุยี่ห้อ')]; }
+function mxKey(bk,N,Nraw,PN,D,Braw){ if(bk==='rd'){ const [m,v]=mxRd(N,PN,Braw); return 'rd|'+m+'|'+v; }
+  if(bk==='aba'){ const [m,v]=mxAba(N,PN,D); return 'aba|'+m+'|'+v; } return bk+'|'+mxMain(bk,Nraw,PN)+'|'+mxVariant(bk,PN,Nraw); }
 function aggregateRaw(raw,map){
   const CN=applyCN(raw); raw=raw.concat(CN.negs);
   const agg={}; const ck={tot:{},all:0,lines:raw.length,unk:{},skip:{},xd:{}}; CHK_B.forEach(b=>ck.tot[b[0]]=0);
@@ -3093,7 +3110,7 @@ function aggregateRaw(raw,map){
     if(!bk&&Hh){ add('xS',Hh); const xo=ck.xd[d]||(ck.xd[d]={}); const xk=Nraw||'(ว่าง)'; xo[xk]=(xo[xk]||0)+Hh; }
     if(!bk){ const known=N in map; bk=known?'skip':'unk';
       if(Hh){ const g=(known?ck.skip:ck.unk); const e=g[N]||(g[N]={n:Nraw||'(ว่าง)',k:N,c:0,s:0,p:PN,b:Braw,m:Mraw,v:known?map[N]:''}); e.c++; e.s+=Hh; } }
-    if(bk==='mac'||bk==='ipad'||bk==='iphone'||bk==='aw'||bk==='aba'){ const k=mxKey(bk,N,Nraw,PN,D), e=((mx[d] ||= {})[String(o)] ||= {}); const v=e[k]||(e[k]=[0,0]); if(pos) v[0]+=F; v[1]+=Hh; }
+    if(bk==='mac'||bk==='ipad'||bk==='iphone'||bk==='aw'||bk==='aba'||bk==='rd'){ const k=mxKey(bk,N,Nraw,PN,D,Braw), e=((mx[d] ||= {})[String(o)] ||= {}); const v=e[k]||(e[k]=[0,0]); if(pos) v[0]+=F; v[1]+=Hh; }
     ck.tot[bk]+=Hh; ck.all+=Hh; }
   for(const byO of Object.values(mx)) for(const e of Object.values(byO)) for(const [k,v] of Object.entries(e)){ v[0]=Math.round(v[0]*100)/100; v[1]=Math.round(v[1]); if(!v[0]&&!v[1]) delete e[k]; }
   const rows=Object.values(agg).map(a=>a.map((v,j)=>j>2?Math.round(v*100)/100:v));
