@@ -457,6 +457,31 @@ th.grp{text-align:center;border-bottom:0;padding-bottom:0;font-weight:600;color:
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 /* v19 month comparison + best hours */
 /* v20 model mix */
+/* v21 trade-in ATT */
+.ufk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ufk>div{background:var(--surface-2);border-radius:14px;padding:11px 13px;display:flex;flex-direction:column;gap:2px}
+.ufk b{font-family:Prompt;font-size:24px;font-weight:600;line-height:1.2}.ufk b small{font-size:12px;font-weight:500;margin-left:4px;color:var(--text-muted)}
+.ufk em{font-style:normal;font-size:12px}.ufk em.g{color:var(--good)}.ufk em.b{color:var(--bad)}
+.uflist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px}
+.ufr{display:flex;align-items:center;gap:10px;padding:5px 4px;border-radius:10px;cursor:pointer}.ufr:hover{background:var(--surface-2)}
+.ufav{width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:12px}
+.ufn{display:flex;justify-content:space-between;gap:8px;font-size:13px}.ufn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ufb{height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-top:4px}.ufb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--s1),#5aa6ea)}
+.ufh{display:flex;align-items:flex-end;gap:10px;height:72px;margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.ufh div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;font-size:11px;color:var(--text-muted)}
+.ufh em{font-style:normal}.ufh i{display:block;width:100%;max-width:38px;border-radius:5px 5px 0 0;background:var(--line-2)}.ufh i.on{background:var(--s1)}
+@media(max-width:620px){.ufk{grid-template-columns:1fr}}
+.trbig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.trt{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface-1)}
+.trt::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--cc)}
+.trtv{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.trtv b{font-family:Prompt;font-size:30px;font-weight:600;line-height:1.15}
+.trpass{font-size:11.5px;border-radius:99px;padding:1px 9px;font-weight:600}.trpass.g{background:var(--good-soft);color:var(--good)}.trpass.b{background:var(--bad-soft);color:var(--bad)}
+.trg{height:12px;border-radius:6px;background:var(--surface-2);position:relative;margin:10px 0 5px}.trg i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .6s}.trg s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text-primary);opacity:.55;text-decoration:none}
+.trtb{width:100%;min-width:0;border-collapse:collapse;font-size:13px}.trtb th{font-weight:500;color:var(--text-muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.trtb td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.trtb td:not(:first-child),.trtb th:not(:first-child){text-align:right}.trtb td:first-child,.trtb th:first-child{text-align:left}.trtb a{color:inherit}
+.trtbl{overflow-x:auto}
+.trmini{display:inline-block;width:44px;height:6px;border-radius:3px;background:var(--surface-2);vertical-align:middle;margin-left:6px;position:relative;overflow:hidden}.trmini i{position:absolute;left:0;top:0;bottom:0}
+@media(max-width:620px){.trbig{grid-template-columns:1fr}.trmini{display:none}}
+
 .mxctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
 .mxt{background:var(--surface-1);border:1px solid var(--line);border-radius:16px;padding:14px 13px 11px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -1072,7 +1097,7 @@ function renderStore(D){
     const f=v=>c.unit?fmt(v,v%1?1:0)+' เครื่อง':money(v);
     return `<div class="card cat clk" data-dk="${c.k}"><div class="top"><span class="nm">${c.l}</span><span class="pct num st ${stCls(ac,M.pace)}">${pct(ac,0)}</span></div>
       <div class="sub num">${f(a)} / ${f(t)}</div>${track(ac,fcp,M.pace)}
-      <div class="row2"><span>FC <b class="num">${pct(fcp,0)}</b></span><span>${need<=0?'<b class="st g">✓ ถึงเป้าแล้ว</b>':M.remain?`ต้องการอีกวันละ <b class="num">${c.unit?fmt(pd,1):money(pd)}</b>`:`ขาดเป้า <b class="num">${c.unit?fmt(need,1):money(need)}</b>`}</span></div><div class="clkhint">ดูอันดับ ›</div></div>`; }).join('')+coverCard(S.a,M,{fcf:S.fcf});
+      <div class="row2"><span>FC <b class="num">${pct(fcp,0)}</b></span><span>${need<=0?'<b class="st g">✓ ถึงเป้าแล้ว</b>':M.remain?`ต้องการอีกวันละ <b class="num">${c.unit?fmt(pd,1):money(pd)}</b>`:`ขาดเป้า <b class="num">${c.unit?fmt(need,1):money(need)}</b>`}</span></div><div class="clkhint">ดูอันดับ ›</div></div>`; }).join('')+coverCard(S.a,M,{fcf:S.fcf})+ufundCard(S.a,M,{fcf:S.fcf});
   bindDrillCards($('#catGrid')); renderExcl(D);
   $('#focusBox').innerHTML=focusSection(D); $('#focusBox').querySelectorAll('.flrow[data-id]').forEach(r=>r.onclick=()=>{ location.hash='s'+r.dataset.id; });
   const lc=state.settings.lastCheck, ab=$('#adminBanner'); if(ab){ const u=adminKey&&!viewYm&&lc&&lc.unk&&lc.unk.length; ab.hidden=!u; if(u){ ab.innerHTML=`<span>⚠</span><div><b>ไฟล์ล่าสุดมี Sub Category ที่ยังไม่ได้จัด Category ${lc.unk.length} รายการ</b> (ยอด ${fmt(lc.unk.reduce((s,e)=>s+e.s,0))} บาท ยังไม่ถูกนับ)${lc.pending?' · จัดแล้วบางส่วน รออัปไฟล์ครั้งถัดไป':''} <a href="#" id="abFix">ตรวจและจัด Category ›</a></div>`; $('#abFix').onclick=e=>{ e.preventDefault(); openMapEditor(); }; } }
@@ -1200,7 +1225,7 @@ function renderDay(D,date,focus){
   $('#dayCats').innerHTML=CATS.map(c=>{ const t=S.dtg[c.k], a=S.a[c.a], r=t?a/t:0, nd=S.need[c.k]; const f=v=>c.unit?fmt(v,v%1?1:0)+' เครื่อง':money(v);
     return `<div class="card cat clk" data-dk="${c.k}" data-date="${date}"><div class="top"><span class="nm">${c.l}</span><span class="pct num st ${r>=1?'g':r>=.85?'w':'b'}">${pct(r,0)}</span></div>
       <div class="sub num">${f(a)} / เป้าเฉลี่ย ${f(t)}</div><div class="track"><i style="width:${Math.min(r,1)*100}%"></i></div>
-      <div class="row2" style="margin-top:12px"><span>ต้องทำวันนั้น</span><b class="num">${c.unit?fmt(nd,1):money(nd)}</b></div><div class="clkhint">ดูอันดับ ›</div></div>`; }).join('')+coverCard(S.a,M,{date});
+      <div class="row2" style="margin-top:12px"><span>ต้องทำวันนั้น</span><b class="num">${c.unit?fmt(nd,1):money(nd)}</b></div><div class="clkhint">ดูอันดับ ›</div></div>`; }).join('')+coverCard(S.a,M,{date})+ufundCard(S.a,M,{date});
   bindDrillCards($('#dayCats'));
   // podium + table
   $('#dayTblTitle').textContent='อันดับประจำวัน · '+label;
@@ -1334,7 +1359,7 @@ function median(arr){ const s=arr.filter(v=>isFinite(v)).sort((a,b)=>a-b); if(!s
 /* ---------- month summaries (computed by admin at upload/save) ---------- */
 /* per-staff extras (v19): dd = daily by Category (baht + units), hr = sales by hour 10–21 (from the raw file), crk = rank per Category */
 const DD_K=['macS','ipadS','iphoneS','awS','abaS','rdS','macU','ipadU','iphoneU','awU','smileU','acU','airpodsU'];
-function summarizeMonth(ym,rows,tgMap,staffList,source,hx,mx){
+function summarizeMonth(ym,rows,tgMap,staffList,source,hx,mx,ib,tr){
   const [y,m]=ym.split('-').map(Number); const dim=new Date(Date.UTC(y,m,0)).getUTCDate();
   let last=0; rows.forEach(r=>{ const d=+r[0].slice(8); if(d>last) last=d; });
   const M={ym,dim,day:last||1,remain:dim-last,pace:last/dim};
@@ -1355,18 +1380,21 @@ function summarizeMonth(ym,rows,tgMap,staffList,source,hx,mx){
     if(mx){ const keys=[], kix={}, om={}; for(const [iso,byO] of Object.entries(mx)){ if(!iso.startsWith(ym)) continue; const e=byO[String(p.id)]; if(!e) continue;
         const L=[]; for(const [k,v] of Object.entries(e)){ if(!(k in kix)){ kix[k]=keys.length; keys.push(k); } L.push([kix[k],v[0],v[1]]); } if(L.length) om[String(+iso.slice(8))]=L; }
       if(keys.length){ o.mxk=keys; o.mx=om; } }
+    if(ib){ const oi={}; for(const [iso,byO] of Object.entries(ib)){ if(!iso.startsWith(ym)) continue; const L=byO[String(p.id)]; if(L&&L.length) oi[String(+iso.slice(8))]=L; } if(Object.keys(oi).length) o.ib=oi; }
     staff[p.id]=o; list.push(o);
   }
   const L=list.filter(o=>o.tgSales>0); L.sort((a,b)=>b.fcp-a.fcp).forEach((o,i)=>o.rank=i+1);
   SALES_CATS.forEach(c=>{ [...L].filter(o=>o.cat[c.k].a>0).sort((x,y)=>y.cat[c.k].a-x.cat[c.k].a).forEach((o,i)=>o.crk[c.k]=i+1); });
   CMP_UK.forEach(k=>{ [...L].filter(o=>o.a[k]>0).sort((x,y)=>y.a[k]-x.a[k]).forEach((o,i)=>o.crk[k]=i+1); });
   const team={n:L.length,med:{fcp:median(L.map(o=>o.fcp)),smile:median(L.map(o=>o.att.smile)),mix:median(L.map(o=>o.att.mix)),aba:median(L.map(o=>o.cat.aba.fcp)),cons:median(L.map(o=>o.cons))}};
-  return {sv:3,ym,dim,last,updatedAt:Date.now(),source:source||'',staff,team};
+  const out={sv:3,ym,dim,last,updatedAt:Date.now(),source:source||'',staff,team};
+  if(tr&&tr.rows) trApply(out,list,tr);
+  return out;
 }
 const staffLite=list=>list.map(p=>({id:p.id,name:p.name,pos:p.pos||'',branch:p.branch||defBranch()}));
 const tgMapOf=list=>Object.fromEntries(list.map(p=>[p.id,p.tg||{}]));
-async function postMonth(ym,rows,tgMap,staffList,source,x,hx,mx){
-  const summary=summarizeMonth(ym,rows,tgMap,staffList,source,hx,mx);
+async function postMonth(ym,rows,tgMap,staffList,source,x,hx,mx,ib,tr){
+  const summary=summarizeMonth(ym,rows,tgMap,staffList,source,hx,mx,ib,tr);
   const mo={ym,rows,tg:tgMap,staff:staffLite(staffList),summary,source}; if(x!==undefined) mo.x=x;
   await api('months',{method:'POST',body:{months:[mo]}},'admin');
   return summary;
@@ -1375,7 +1403,7 @@ async function syncCurrentMonth(){
   if(!adminKey||!state.rows.length||viewYm) return false;
   const M=monthInfo(); if(!M.ym) return false;
   try{ let ex=null; try{ ex=await api('months?ym='+M.ym,{},'admin'); }catch(e){}
-    summaryFor.p=null; const exS=await summaryFor(M.ym,ex); await postMonth(M.ym,state.rows,tgMapOf(state.staff),state.staff,state.source,undefined,hrCarry(M.ym,exS,null),mxCarry(M.ym,exS,null)); profCache.all=null; return true; }
+    summaryFor.p=null; const exS=await summaryFor(M.ym,ex); await postMonth(M.ym,state.rows,tgMapOf(state.staff),state.staff,state.source,undefined,hrCarry(M.ym,exS,null),mxCarry(M.ym,exS,null),ibCarry(M.ym,exS,null),trOf(exS)); profCache.all=null; return true; }
   catch(e){ console.error(e); toast('บันทึกประวัติรายเดือนไม่สำเร็จ: '+e.message); return false; }
 }
 /* called by the upload handler: store every month found in the file */
@@ -1400,7 +1428,14 @@ function mxCarry(ym,existing,mx,newDays){
   if(mx) for(const [iso,byO] of Object.entries(mx)) if(iso.startsWith(ym)) out[iso]={...(out[iso]||{}),...byO};
   return out;
 }
-async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx,mx){
+function ibCarry(ym,existing,ib,newDays){
+  const out={}; const S=existing&&existing.summary&&existing.summary.staff;
+  if(S) for(const o of Object.values(S)) if(o&&o.ib) for(const [d,L] of Object.entries(o.ib)){ const iso=ym+'-'+String(d).padStart(2,'0'); if(ib&&newDays&&newDays.has(iso)) continue; (out[iso] ||= {})[String(o.id)]=L; }
+  if(ib) for(const [iso,byO] of Object.entries(ib)) if(iso.startsWith(ym)) out[iso]={...(out[iso]||{}),...byO};
+  return out;
+}
+const trOf=ex=>ex&&ex.summary&&ex.summary.tr||undefined;
+async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx,mx,ib){
   summaryFor.p=null;
   const byM={}; rowsAll.forEach(r=>{ (byM[r[0].slice(0,7)] ||= []).push(r); });
   const yms=Object.keys(byM).sort(); const out=[];
@@ -1414,8 +1449,8 @@ async function storeUploadedMonths(rowsAll,tgList,source,merge,xd,hx,mx){
     else if(existing&&existing.tg&&Object.keys(existing.tg).length){ tgMap=existing.tg; staffList=existing.staff&&existing.staff.length?existing.staff:state.staff; tgFrom='เป้าเดิมของเดือนนี้'; }
     else { tgMap=tgMapOf(state.staff); staffList=state.staff; tgFrom='เป้าปัจจุบัน'; }
     let x; if(xd){ const nd=new Set(byM[ym].map(r=>r[0])); x={}; if(merge&&existing&&existing.x) for(const [d,o] of Object.entries(existing.x)) if(!nd.has(d)) x[d]=o; for(const [d,o] of Object.entries(xd)) if(d.startsWith(ym)) x[d]=o; xCache[ym]=x; }
-    const nd2=new Set(byM[ym].map(r=>r[0])); const ex2=merge?await summaryFor(ym,existing):null; const hxm=hrCarry(ym,ex2,hx,nd2), mxm=mxCarry(ym,ex2,mx,nd2);
-    await postMonth(ym,rows,tgMap,staffList,source,x,(hx||merge)?hxm:undefined,(mx||merge)?mxm:undefined);
+    const nd2=new Set(byM[ym].map(r=>r[0])); const exAll=await summaryFor(ym,existing), ex2=merge?exAll:null; const hxm=hrCarry(ym,ex2,hx,nd2), mxm=mxCarry(ym,ex2,mx,nd2), ibm=ibCarry(ym,ex2,ib,nd2);
+    await postMonth(ym,rows,tgMap,staffList,source,x,(hx||merge)?hxm:undefined,(mx||merge)?mxm:undefined,(ib||merge)?ibm:undefined,trOf(exAll));
     out.push({ym,rows,tgMap,staffList,tgFrom});
   }
   profCache.all=null;
@@ -1741,7 +1776,7 @@ function profilePage(D,id){
     <section class="card sec" style="margin-top:12px"><div class="sechead"><div><h2>แนวโน้มรายเดือน</h2><div class="hint">เส้นทึบ = ของฉัน · เส้นประ = ค่ากลางทีม · เดือนที่ยังไม่จบใช้ค่าคาดการณ์ (FC)</div></div>
       <div class="chips" id="metChips">${Object.entries(metricDef).map(([k,d])=>`<button data-k="${k}" class="${profMetric===k?'on':''}">${d.l}</button>`).join('')}</div></div>
       <div class="chart" id="trendChart"></div></section>
-    ${cmpCard(id,ms)}${hourCard(id,ms)}${mixCard('p',id)}
+    ${cmpCard(id,ms)}${hourCard(id,ms)}${mixCard('p',id)}${tradeCard('p',id)}
     <section class="card sec" style="margin-top:12px"><div class="sechead"><div><h2>ผลงานรายเดือน</h2><div class="hint">FC% = คาดการณ์สิ้นเดือน (เดือนที่จบแล้ว = ผลจริง)</div></div></div>
       <div class="tablewrap"><table style="min-width:900px"><thead><tr><th class="l">เดือน</th><th>ยอด 6 Category</th><th>เป้า</th><th>FC%</th><th>ค่ากลางทีม</th><th>อันดับ</th><th>Cover+</th><th>MIX 3RD</th><th>ABA</th><th>สม่ำเสมอ</th><th>OVR</th></tr></thead><tbody>
       ${perMonth.slice().reverse().map(m=>{ const inProg=m.last<m.dim; return `<tr style="cursor:default"><td class="l"><b>${ymLong(m.ym)}</b>${inProg?`<div class="muted small">ข้อมูลถึงวันที่ ${m.last}</div>`:''}</td>
@@ -2077,8 +2112,190 @@ function bindMix(ctx,id){
   el.querySelectorAll('.mxcnt').forEach(e=>{ const to=+e.dataset.to, u=e.dataset.u, t0=performance.now(); const step=n=>{ const k=Math.min(1,(n-t0)/800); e.textContent=mxVf(to*(1-Math.pow(1-k,3)),u); if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
 }
 
+/* =====================================================================
+   v21 — iPhone trade-in (TechSwop) → ATT appraisal / ATT real trade
+   appraisal = every iPhone trade order, counted to the TechSwop staff code
+   real trade = finished + coupon + sales bill, counted to the seller on that bill
+   ===================================================================== */
+const TS_ORIGIN='https://eve.techswop.com';
+const trStCode=s=>/สิ้นสุดการประเมิน/.test(s)?'F':/ยกเลิก/.test(s)?'C':/รอผู้ขายยืนยัน|รอการประเมิน|ผู้รับซื้อให้ราคา/.test(s)?'W':'O';
+function trApply(out,list,tr){
+  const byId=new Map(list.map(o=>[String(o.id),o])), owner={};
+  for(const o of list){ o.tr={ap:0,f:0,c:0,w:0,rl:0,uf:0,ufa:0}; if(o.ib) for(const L of Object.values(o.ib)) for(const b of L) if(!owner[b]) owner[b]=o; }
+  const S={ap:0,f:0,c:0,w:0,rl:0,nb:0,unm:[],at:tr.at||0,from:tr.from||'',to:tr.to||'',g:tr.g||null,iu:list.reduce((a,o)=>a+((o.a&&o.a.iphoneU)||0),0),bills:Object.keys(owner).length,uf:0,ufa:0,ufu:0};
+  for(const [no,day,st,cp,inv,sc,,uf,amt] of tr.rows){
+    S.ap++; if(st==='F') S.f++; else if(st==='C') S.c++; else S.w++;
+    const a=byId.get(String(sc)); if(a){ a.tr.ap++; if(st==='F') a.tr.f++; else if(st==='C') a.tr.c++; else a.tr.w++; }
+    if(st==='F'&&cp&&inv){ S.rl++; const ow=owner[inv]; if(ow) ow.tr.rl++; else if(S.unm.length<120) S.unm.push([no,day,inv,sc]);
+      if(uf){ S.uf++; S.ufa+=amt||0; if(ow){ ow.tr.uf++; ow.tr.ufa+=amt||0; } else S.ufu++; } }
+    else if(st==='F'&&cp&&!inv) S.nb++;
+  }
+  out.tr=tr; out.trs=S;
+}
+const trGoal=s=>{ const r=(typeof bmData!=='undefined'&&bmData&&bmData.rep)||{}; const g=(s&&s.g)||{};
+  return {ap:(+r.tap||+g.ap||50)/100, rl:(+r.trl||+g.rl||20)/100}; };
+
+/* ---------- bookmarklet on TechSwop "คำสั่งเทรด" page ---------- */
+function trBookmarklet(){
+  const SITE=location.origin;
+  const code=`(async()=>{const SITE=${JSON.stringify(SITE)};if(!/techswop\\.com$/.test(location.hostname)){alert('เปิดหน้า "คำสั่งเทรด" ในเว็บ TechSwop ก่อน แล้วค่อยกดบุ๊กมาร์ก');return}
+const J=window.jQuery;if(!J||!J.fn||!J.fn.dataTable||!J('#tblList').length){alert('เปิดหน้า "คำสั่งเทรด" (ตารางรายการเทรด) ก่อน แล้วค่อยกดบุ๊กมาร์ก');return}
+const box=document.createElement('div');box.style.cssText='position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:320px;background:#14213d;color:#fff;padding:12px 16px;border-radius:12px;font:14px/1.5 sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)';document.body.appendChild(box);const say=t=>{box.textContent=t};
+const w=window.open(SITE+'/#tradein','mt_tradein');
+try{const dt=J('#tblList').DataTable();const gv=id=>(document.getElementById(id)||{}).value||'';const iso=s=>{const m=String(s).match(/(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
+const from=iso(gv('FromPlaceHolder_txtStartDate')),to=iso(gv('FromPlaceHolder_txtEndDate'));
+say('กำลังดึงรายการเทรด '+(from||'')+' ถึง '+(to||'')+'…');const old=dt.page.len();
+await new Promise(r=>{let done=false;J('#tblList').one('xhr.dt',()=>{done=true;setTimeout(r,400)});dt.page.len(5000).draw(false);setTimeout(()=>{if(!done)r()},30000)});
+const D=dt.rows().data().toArray();const ms=v=>{const m=String(v||'').match(/Date\\((-?\\d+)/);return m?+m[1]:0};const has=v=>v!=null&&String(v).trim()!==''&&String(v).trim()!=='-';
+const rows=D.map(x=>({no:String(x.document_no||''),d:ms(x.document_date),c:String(x.category_name||''),m:String(x.series||'').slice(0,60),s:String(x.BIDDING_STATUS_NAME||''),cp:has(x.COUPON_TRADE_IN_CODE)?1:0,inv:has(x.invoice_no)?String(x.invoice_no).trim():'',sc:String(x.SALE_CODE||'').trim(),sn:String(x.SALE_NAME||'').slice(0,40),br:String(x.branch_code||''),uf:has(x.DOCUMENT_UFUND_REF)?1:0,a:+x.amount||0}));
+try{dt.page.len(old).draw(false)}catch(e){}
+const data={t:'trade',from,to,at:Date.now(),rows};
+if(!w){box.textContent='';const b=document.createElement('button');b.textContent='คัดลอกข้อมูลเทรด';b.style.cssText='font:inherit;padding:6px 12px;border-radius:8px;border:0;margin-top:6px';box.append('เบราว์เซอร์บล็อกหน้าต่างใหม่ · กดคัดลอก แล้วไปวางในหน้า "อัปเดตเทรด" ของเว็บ Monthly Target ',b);b.onclick=async()=>{await navigator.clipboard.writeText('TRD1:'+JSON.stringify(data));b.textContent='✓ คัดลอกแล้ว'};return}
+say('ได้ '+rows.length+' รายการ · กำลังส่งไปที่เว็บ Monthly Target…');let ok=false;const ON=new URL(SITE).origin;
+addEventListener('message',e=>{if(e.origin===ON&&e.data&&e.data.t==='tradeack'){ok=true;say('✓ ส่งแล้ว · ไปกดบันทึกในหน้าเว็บ Monthly Target');setTimeout(()=>box.remove(),5000)}});
+for(let k=0;k<120&&!ok;k++){try{w.postMessage(data,ON)}catch(e){}await new Promise(r=>setTimeout(r,500))}
+if(!ok)say('ส่งไม่สำเร็จ ลองกดบุ๊กมาร์กอีกครั้ง')}catch(e){box.remove();alert('ดึงรายการเทรดไม่สำเร็จ: '+e.message)}})()`;
+  return 'javascript:'+encodeURIComponent(code.replace(/\n/g,';')); }
+
+/* ---------- receive → group by month → save into each month's summary ---------- */
+let trPending=null;
+const trDay=ms=>new Date(ms+7*3600e3).toISOString().slice(0,10);
+function trValid(d){ return d&&d.t==='trade'&&Array.isArray(d.rows); }
+function trGroup(d){
+  const by={};
+  for(const r of d.rows){ if(!r||!r.d||String(r.c).toLowerCase()!=='iphone') continue; const iso=trDay(r.d), ym=iso.slice(0,7);
+    (by[ym] ||= []).push([String(r.no),+iso.slice(8),trStCode(r.s),r.cp?1:0,billNorm(r.inv),String(r.sc||''),String(r.m||'').replace(/^Apple\s+/i,'').slice(0,40),r.uf?1:0,Math.round(+r.a||0)]); }
+  return by;
+}
+function trSetup(){
+  const bm=trBookmarklet(), g=trGoal();
+  const s=npsModal(`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0">🔄 อัปเดตเทรด iPhone</h2><button class="btn sm ghost" id="trX">ปิด</button></div>
+    <ol class="npssteps">
+      <li><b>เปิดเว็บ TechSwop</b> → เมนู <b>คำสั่งเทรด</b> → เลือกวันที่ (เช่น 1 ถึงวันนี้) แล้วกดค้นหา<br><a class="btn sm" href="${TS_ORIGIN}/ti/index.aspx" target="_blank" rel="noopener">เปิดเว็บ TechSwop ↗</a></li>
+      <li><b>กดบุ๊กมาร์ก “📥 ส่งเทรด”</b> ในหน้านั้น → ระบบดึงทุกรายการในช่วงวันที่ที่เลือก แล้วเปิดหน้านี้ให้กดบันทึก</li>
+    </ol>
+    <div class="hint">บุ๊กมาร์กไม่ดึงชื่อ เบอร์ หรืออีเมลลูกค้า · ดึงแค่เลขที่เทรด วันที่ รุ่น สถานะ คูปอง เลขบิล และรหัสพนักงาน</div>
+    <details class="npsbk"><summary>ยังไม่มีบุ๊กมาร์ก? ตั้งครั้งเดียว</summary>
+      <div class="hint" style="margin:8px 0">คอมพิวเตอร์: ลากปุ่มนี้ไปวางบนแถบบุ๊กมาร์ก</div>
+      <a class="btn" href="${esc(bm)}" onclick="return false">📥 ส่งเทรด</a>
+      <div class="hint" style="margin:12px 0 6px">หรือกดคัดลอกโค้ด → บุ๊กมาร์กหน้าใดก็ได้ ตั้งชื่อ “ส่งเทรด” → แก้ไขบุ๊กมาร์ก วางโค้ดแทนที่อยู่เว็บ</div>
+      <button class="btn sm" id="trCopy">คัดลอกโค้ดบุ๊กมาร์ก</button></details>
+    <details class="npsbk"><summary>วางข้อมูล (ถ้าเบราว์เซอร์บล็อกหน้าต่างใหม่)</summary><textarea id="trPaste" class="note" style="min-height:70px" placeholder="วางข้อมูลที่คัดลอกจากบุ๊กมาร์ก"></textarea><button class="btn sm" id="trPasteGo" style="margin-top:6px">ตรวจข้อมูล</button></details>
+    <details class="npsbk"><summary>ตั้งเกณฑ์ ATT (ประเมิน ${fmt(g.ap*100)}% · เทรดจริง ${fmt(g.rl*100)}%)</summary>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">ประเมิน <input type="number" id="trGa" value="${fmt(g.ap*100)}" min="1" max="200" style="width:70px">% · เทรดจริง <input type="number" id="trGr" value="${fmt(g.rl*100)}" min="1" max="200" style="width:70px">% <button class="btn sm" id="trGoalGo">บันทึกเกณฑ์</button></div></details>`);
+  s.querySelector('#trX').onclick=()=>s.classList.remove('on');
+  s.querySelector('#trCopy').onclick=async e=>{ try{ await navigator.clipboard.writeText(bm); e.target.textContent='✓ คัดลอกแล้ว'; }catch(err){ prompt('คัดลอกโค้ดนี้',bm); } };
+  s.querySelector('#trPasteGo').onclick=()=>{ const t=s.querySelector('#trPaste').value.trim().replace(/^TRD1:/,''); try{ const d=JSON.parse(t); if(!trValid(d)) throw 0; trReceive(d); }catch(e){ toast('ข้อมูลไม่ถูกต้อง'); } };
+  s.querySelector('#trGoalGo').onclick=async()=>{ const a=+s.querySelector('#trGa').value, r=+s.querySelector('#trGr').value; if(!(a>0&&r>0)) return toast('ใส่ตัวเลขเกณฑ์');
+    try{ bmData.rep={...(bmData.rep||{}),tap:a,trl:r}; await api('bm/rep',{method:'POST',body:bmData.rep}); toast('บันทึกเกณฑ์แล้ว'); s.classList.remove('on'); render(); }catch(e){ toast(e.message); } };
+}
+function trReceive(d){
+  trPending=d; const by=trGroup(d), yms=Object.keys(by).sort();
+  const rowsH=yms.map(ym=>{ const L=by[ym], f=L.filter(x=>x[2]==='F').length, c=L.filter(x=>x[2]==='C').length, rl=L.filter(x=>x[2]==='F'&&x[3]&&x[4]).length;
+    return `<tr><td>${ymLong(ym)}</td><td class="num">${fmt(L.length)}</td><td class="num">${fmt(f)}</td><td class="num">${fmt(c)}</td><td class="num"><b>${fmt(rl)}</b></td></tr>`; }).join('');
+  const other=d.rows.filter(r=>String(r.c).toLowerCase()!=='iphone').length;
+  const s=npsModal(`<h2 style="margin:0 0 4px">📥 รายการเทรดจาก TechSwop</h2><div class="hint">ช่วงวันที่ ${esc(d.from||'?')} ถึง ${esc(d.to||'?')} · ทั้งหมด ${fmt(d.rows.length)} รายการ (iPhone ${fmt(d.rows.length-other)} · อื่นๆ ${fmt(other)} ไม่นับ)</div>
+    ${yms.length?`<div class="trtbl" style="margin-top:12px"><table class="trtb"><tr><th>เดือน</th><th>ประเมิน</th><th>สำเร็จ</th><th>ยกเลิก</th><th>เทรดจริง</th></tr>${rowsH}</table></div>
+    <div class="hint" style="margin-top:8px">เทรดจริง = สำเร็จ + มีคูปอง + มีเลขบิลขาย · จะจับคู่เลขบิลกับคนขายตอนบันทึก · รายการในช่วงวันที่นี้จะแทนที่ข้อมูลเดิมช่วงเดียวกัน</div>`:'<div class="empty">ไม่มีรายการ iPhone ในช่วงนี้</div>'}
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="trCancel">ยกเลิก</button>${yms.length?`<button class="btn primary" id="trSave">${isMgrRole()?'บันทึก':'เข้าสู่ระบบแล้วบันทึก'}</button>`:''}</div>`);
+  s.querySelector('#trCancel').onclick=()=>{ trPending=null; s.classList.remove('on'); };
+  const sv=s.querySelector('#trSave'); if(sv) sv.onclick=async e=>{
+    if(!adminKey){ $('#loginStatus').className='status'; $('#keyInp').value=''; $('#loginScrim').classList.add('on'); toast('เข้าสู่ระบบแอดมินก่อน แล้วกดบันทึกอีกครั้ง'); return; }
+    const b=e.target; b.disabled=true; let done=0, msg=[]; const trPub={};
+    for(const ym of yms){ b.textContent=`กำลังบันทึก ${ymLong(ym)}…`;
+      try{ const r=await trSaveMonth(ym,by[ym],d); if(r.pub) trPub[ym]=r.pub; msg.push(`${TH_M[+ym.slice(5)-1]}: เทรดจริงจับคู่บิลได้ ${fmt(r.rl-r.unm)}/${fmt(r.rl)}`); done++; }
+      catch(err){ msg.push(`${TH_M[+ym.slice(5)-1]}: ${err.message}`); } }
+    if(Object.keys(trPub).length){ state.settings.uf={...(state.settings.uf||{}),...trPub}; const ks=Object.keys(state.settings.uf).sort(); while(ks.length>13) delete state.settings.uf[ks.shift()]; await save(); }
+    trPending=null; s.classList.remove('on'); profCache.all=null; toast(msg.join(' · ')); if(isMgrRole()) loadProfiles(true); render(); };
+}
+async function trSaveMonth(ym,list,d){
+  summaryFor.p=null;
+  const ex=await api('months?ym='+ym,{},'admin'); const exS=await summaryFor(ym,ex);
+  const cur=ym===monthInfo().ym&&state.rows.some(r=>r[0].startsWith(ym));
+  const rows=(cur?state.rows:(ex&&ex.rows)||[]).filter(r=>r[0].startsWith(ym));
+  if(!rows.length) throw new Error('ยังไม่มียอดขายเดือนนี้ในเว็บ');
+  const tg=cur?tgMapOf(state.staff):(ex.tg||{}), staff=cur?state.staff:(ex.staff&&ex.staff.length?ex.staff:state.staff);
+  const old=trOf(exS), from=d.from||'', to=d.to||'';
+  const inRange=day=>{ const iso=ym+'-'+String(day).padStart(2,'0'); return (!from||iso>=from)&&(!to||iso<=to); };
+  const keepOld=old&&old.rows?old.rows.filter(r=>!inRange(r[1])&&!list.some(n=>n[0]===r[0])):[];
+  const g=trGoal(); const tr={at:d.at||Date.now(),from:from<ym+'-01'?ym+'-01':from,to,rows:keepOld.concat(list),g:{ap:Math.round(g.ap*100),rl:Math.round(g.rl*100)}};
+  const sum=await postMonth(ym,rows,tg,staff,cur?state.source:(ex.source||''),undefined,hrCarry(ym,exS,null),mxCarry(ym,exS,null),ibCarry(ym,exS,null),tr);
+  const S=(sum&&sum.trs)||summarizeMonth(ym,rows,tg,staff,'',null,null,ibCarry(ym,exS,null),tr).trs;
+  const sm=sum&&sum.staff?Object.values(sum.staff):[];
+  const pub={at:Date.now(),to:tr.to||'',n:S.uf,amt:S.ufa,unm:S.ufu,rl:S.rl,by:sm.filter(o=>o.tr&&o.tr.uf).sort((a,b)=>b.tr.uf-a.tr.uf||b.tr.ufa-a.tr.ufa).map(o=>[String(o.id),o.name||'',o.tr.uf,o.tr.ufa])};
+  return {rl:S.rl,unm:S.unm.length,bills:S.bills,pub};
+}
+/* ---------- UFUND card on the store overview (public data kept in settings) ---------- */
+function ufCard(D){
+  const ym=D.M.ym, all=state.settings&&state.settings.uf||{}, u=all[ym];
+  if(!u) return isMgrRole()?`<section class="card sec ufcard"><div class="sechead"><div><h2>🏦 UFUND</h2><div class="hint">เทรดที่ใช้ UFund · จาก TechSwop</div></div></div><div class="muted small" style="padding:10px 0">ยังไม่มีข้อมูลเดือนนี้ — ไปที่แท็บ BM กด “อัปเดตเทรด” แล้วกดบุ๊กมาร์กในหน้าคำสั่งเทรดของ TechSwop</div></section>`:'';
+  const prev=all[ymShift(ym,-1)], share=u.rl?u.n/u.rl:0, mx=Math.max(1,...u.by.map(x=>x[2])), names=new Map(state.staff.map(p=>[String(p.id),p]));
+  const hist=Object.keys(all).filter(y=>y<=ym).sort().slice(-6);
+  const hm=Math.max(1,...hist.map(y=>all[y].n));
+  return `<section class="card sec ufcard"><div class="sechead"><div><h2>🏦 UFUND · ${TH_MF[+ym.slice(5)-1]}</h2><div class="hint">เทรด iPhone ที่ใช้ UFund · ข้อมูลถึงวันที่ ${u.to?+u.to.slice(8):'?'} · อัปเดต ${npsAt(u.at)}</div></div></div>
+    <div class="ufk"><div><span class="muted small">เครื่องที่ใช้ UFund</span><b class="num">${fmt(u.n)}</b>${prev?`<em class="${u.n>=prev.n?'g':'b'}">${u.n>=prev.n?'▲':'▼'} ${fmt(Math.abs(u.n-prev.n))} จากเดือนก่อน</em>`:''}</div>
+      <div><span class="muted small">มูลค่ารับซื้อรวม</span><b class="num">${money(u.amt)}<small>บาท</small></b><em class="muted">เฉลี่ย ${fmt(u.n?u.amt/u.n:0)} บาท/เครื่อง</em></div>
+      <div><span class="muted small">สัดส่วนของเทรดจริง</span><b class="num">${pct(share,0)}</b><em class="muted">${fmt(u.n)} จาก ${fmt(u.rl)} เครื่อง</em></div></div>
+    ${u.by.length?`<div class="h4" style="margin:12px 0 6px">คนขายที่ใช้ UFund (ตามบิลขาย)</div>
+    <div class="uflist">${u.by.slice(0,8).map((x,i)=>{ const p=names.get(x[0]); return `<div class="ufr" data-id="${esc(x[0])}">${p?avatar(p):`<span class="ufav">${i+1}</span>`}<div style="flex:1;min-width:0"><div class="ufn"><span>${esc(p?p.name:x[1]||x[0])}</span><b class="num">${fmt(x[2])} เครื่อง</b></div><div class="ufb"><i style="width:${x[2]/mx*100}%"></i></div></div></div>`; }).join('')}</div>`:''}
+    ${u.unm?`<div class="muted small" style="margin-top:6px">อีก ${fmt(u.unm)} เครื่อง ยังจับคู่บิลกับคนขายไม่ได้</div>`:''}
+    ${hist.length>1?`<div class="ufh">${hist.map(y=>`<div title="${ymLong(y)} · ${fmt(all[y].n)} เครื่อง"><em class="num">${fmt(all[y].n)}</em><i class="${y===ym?'on':''}" style="height:${Math.max(3,all[y].n/hm*40)}px"></i><span>${TH_M[+y.slice(5)-1]}</span></div>`).join('')}</div>`:''}
+  </section>`;
+}
+function bindUf(el){ if(!el) return; el.querySelectorAll('.ufr[data-id]').forEach(r=>r.onclick=()=>{ location.hash='s'+r.dataset.id; }); }
+addEventListener('message',e=>{ if(e.origin!==TS_ORIGIN||!trValid(e.data)) return;
+  try{ e.source&&e.source.postMessage({t:'tradeack'},TS_ORIGIN); }catch(err){}
+  if(trPending&&trPending.at===e.data.at&&$('#npsScrim.on')) return;
+  trPending=e.data; const d=e.data; let n=0; (function go(){ if(!synced&&n++<40) return setTimeout(go,400); trReceive(d); })(); });
+if(location.hash==='#tradein') history.replaceState(null,'',location.pathname+location.search);
+
+/* ---------- cards ---------- */
+let trSel={bm:null,p:null}, trOpen=false;
+const trPct=(a,b)=>b?a/b:null;
+function trTile(lbl,v,goal,col,sub){ const ok=v!=null&&v>=goal, mx=Math.max(goal*1.6,(v||0)*1.08,0.3);
+  return `<div class="trt" style="--cc:${col}"><div class="muted small">${lbl} · เกณฑ์ ${fmt(goal*100)}%</div>
+    <div class="trtv"><b class="num" style="color:${col}">${v==null?'–':pct(v,0)}</b>${v==null?'':`<span class="trpass ${ok?'g':'b'}">${ok?'✓ ผ่านเกณฑ์':'ยังไม่ถึง'}</span>`}</div>
+    <div class="trg"><i style="width:${v==null?0:Math.min(v/mx,1)*100}%;background:${col}"></i><s style="left:${goal/mx*100}%"></s></div>
+    <div class="muted small">${sub}</div></div>`; }
+function tradeCard(ctx,id){
+  const isBm=ctx==='bm';
+  if(isBm&&!profCache.all){ if(!profCache.loading) loadProfiles(); return `<section class="card sec" id="tr_bm" style="margin-top:12px"><h2>🔄 เทรด iPhone · ATT</h2><div class="empty" style="padding:12px 0">กำลังโหลดข้อมูล…</div></section>`; }
+  const M=isBm?(profCache.all.months||[]).filter(s=>s&&s.trs):monthsFor(id).filter(m=>m.me&&m.me.tr);
+  const upd=isBm&&isMgrRole()?`<button class="btn sm" id="trUpd">🔄 อัปเดตเทรด</button>`:'';
+  const head=(hint)=>`<div class="sechead" style="margin-bottom:8px"><div><h2>🔄 ${isBm?'เทรด iPhone · ATT':'เทรด iPhone ของฉัน'}</h2><div class="hint">${hint}</div></div>${upd}</div>`;
+  if(!M.length) return isBm?`<section class="card sec" id="tr_bm" style="margin-top:12px">${head('ข้อมูลจาก TechSwop')}<div class="empty" style="padding:12px 0">ยังไม่มีข้อมูลเทรด — กด “อัปเดตเทรด” แล้วกดบุ๊กมาร์กในหน้าคำสั่งเทรดของ TechSwop</div></section>`:'';
+  const yms=M.map(m=>m.ym); if(!yms.includes(trSel[ctx])) trSel[ctx]=yms[yms.length-1];
+  const m=M.find(x=>x.ym===trSel[ctx]);
+  const sel=yms.length>1?`<select class="btn sm" id="trYm_${ctx}">${yms.slice().reverse().map(y=>`<option value="${y}" ${y===m.ym?'selected':''}>${ymLong(y)}</option>`).join('')}</select>`:'';
+  if(!isBm){ const o=m.me, t=o.tr, iu=(o.a&&o.a.iphoneU)||0, g=trGoal(null);
+    return `<section class="card sec" id="tr_p" style="margin-top:12px">${head(`${ymLong(m.ym)} · ข้อมูลจาก TechSwop`)}${sel}
+      <div class="trbig">${trTile('ATT ประเมิน',trPct(t.ap,iu),g.ap,'var(--s1)',`ประเมิน ${fmt(t.ap)} เครื่อง ÷ iPhone ที่ฉันขาย ${fmt(iu)}`)}${trTile('ATT เทรดจริง',trPct(t.rl,iu),g.rl,'var(--s2)',`เทรดจริง ${fmt(t.rl)} เครื่อง (นับจากบิลที่ฉันขาย) ÷ ${fmt(iu)}`)}</div>
+      <div class="muted small">ประเมิน = รายการเทรดที่ฉันเปิดใน TechSwop (สำเร็จ ${fmt(t.f)} · ยกเลิก ${fmt(t.c)} · รอ ${fmt(t.w)}) · เทรดจริง = สำเร็จ + คูปอง + บิลขายที่ฉันเป็นคนขาย${t.uf?` · ใช้ UFund ${fmt(t.uf)} เครื่อง`:''}</div></section>`; }
+  const S=m.trs, g=trGoal(S), staffL=Object.values(m.staff||{}).filter(o=>o&&o.tr&&(((o.a&&o.a.iphoneU)||0)>0||o.tr.ap||o.tr.rl));
+  staffL.sort((a,b)=>(trPct(b.tr.rl,b.a.iphoneU)||0)-(trPct(a.tr.rl,a.a.iphoneU)||0)||b.tr.ap-a.tr.ap);
+  const unm=S.unm||[], other=S.ap-staffL.reduce((x,o)=>x+o.tr.ap,0);
+  const cell=(v,goal)=>v==null?'<span class="muted">–</span>':`<b class="num" style="color:${v>=goal?'var(--good)':'var(--bad)'}">${pct(v,0)}</b><span class="trmini"><i style="width:${Math.min(v/(goal*2),1)*100}%;background:${v>=goal?'var(--good)':'var(--bad)'}"></i></span>`;
+  return `<section class="card sec" id="tr_bm" style="margin-top:12px">${head(`${ymLong(m.ym)} · ข้อมูล ${S.from?+S.from.slice(8):1}–${S.to?+S.to.slice(8):'?'} ${TH_M[+m.ym.slice(5)-1]} จาก TechSwop · อัปเดต ${npsAt(S.at)}`)}${sel}
+    <div class="trbig">${trTile('ATT ประเมิน',trPct(S.ap,S.iu),g.ap,'var(--s1)',`ประเมิน ${fmt(S.ap)} เครื่อง ÷ iPhone ขาย ${fmt(S.iu)} เครื่อง`)}${trTile('ATT เทรดจริง',trPct(S.rl,S.iu),g.rl,'var(--s2)',`เทรดจริง ${fmt(S.rl)} เครื่อง (สำเร็จ + คูปอง + บิลขาย) ÷ ${fmt(S.iu)}`)}</div>
+    <div class="muted small" style="margin-bottom:8px">ประเมิน ${fmt(S.ap)} = สำเร็จ ${fmt(S.f)} · ยกเลิก ${fmt(S.c)} · รอ ${fmt(S.w)}${S.nb?` · มีคูปองแต่ยังไม่มีบิล ${fmt(S.nb)}`:''} · ขีดดำบนแถบ = เกณฑ์</div>
+    <div class="trtbl"><table class="trtb"><tr><th>พนักงาน</th><th>iPhone ขาย</th><th>ประเมิน</th><th>ATT ประเมิน</th><th>เทรดจริง</th><th>ATT เทรดจริง</th></tr>
+    ${staffL.map(o=>{ const iu=(o.a&&o.a.iphoneU)||0; return `<tr><td><a href="#p${o.id}">${esc(String(o.id))} · ${esc(o.name||'')}</a></td><td class="num">${fmt(iu)}</td><td class="num">${fmt(o.tr.ap)}</td><td>${cell(trPct(o.tr.ap,iu),g.ap)}</td><td class="num">${fmt(o.tr.rl)}</td><td>${cell(trPct(o.tr.rl,iu),g.rl)}</td></tr>`; }).join('')}
+    ${other>0?`<tr class="muted"><td>รหัสอื่นที่ไม่อยู่ในรายชื่อ</td><td></td><td class="num">${fmt(other)}</td><td></td><td></td><td></td></tr>`:''}</table></div>
+    <div class="muted small" style="margin-top:8px">สีเขียว = ผ่านเกณฑ์ · ประเมินนับตามรหัสพนักงานใน TechSwop · เทรดจริงนับให้คนขาย iPhone ในบิลนั้น</div>
+    ${unm.length?`<details class="npsbk" style="margin-top:10px" ${trOpen?'open':''} id="trUnm"><summary>⚠ เทรดจริง ${fmt(unm.length)} เครื่อง จับคู่บิลกับคนขายไม่ได้ (ยังไม่นับให้ใคร)</summary>
+      <div class="hint" style="margin:6px 0">มักเป็นบิลที่ยังไม่ได้อัปโหลดไฟล์ยอดขาย หรือบิลที่ไม่มี iPhone · อัปโหลดไฟล์ยอดขายล่าสุดแล้วกด “อัปเดตเทรด” อีกครั้ง</div>
+      <table class="trtb"><tr><th>เลขที่เทรด</th><th>วันที่</th><th>เลขบิล</th><th>รหัสคนเทรด</th></tr>${unm.slice(0,60).map(u=>`<tr><td>${esc(u[0])}</td><td>${u[1]}</td><td>${esc(u[2])}</td><td>${esc(u[3])}</td></tr>`).join('')}</table></details>`:''}
+  </section>`;
+}
+function bindTrade(ctx,id){
+  const el=$('#tr_'+ctx); if(!el) return;
+  const s=el.querySelector('#trYm_'+ctx); if(s) s.onchange=()=>{ trSel[ctx]=s.value; el.outerHTML=tradeCard(ctx,id); bindTrade(ctx,id); };
+  const u=el.querySelector('#trUpd'); if(u) u.onclick=trSetup;
+  const d=el.querySelector('#trUnm'); if(d) d.ontoggle=()=>{ trOpen=d.open; };
+}
+
 function bindProfile(id){
-  bindPeriod(); bindShifts(); bindCmp(id); bindHour(id); bindMix('p',id);
+  bindPeriod(); bindShifts(); bindCmp(id); bindHour(id); bindMix('p',id); bindTrade('p',id);
   document.querySelectorAll('#commMonths button').forEach(b=>b.onclick=()=>{ commYm=b.dataset.ym; render(); });
   const ms=monthsFor(id); const g=goals();
   const metricDef={fcp:{l:'ยอดขาย (FC%)',v:m=>m.me.fcp,t:m=>m.team.med.fcp,goal:1,fmt:v=>pct(v,0)},smile:{l:'Cover+ ATT',v:m=>m.me.att.smile,t:m=>m.team.med.smile,goal:g.smile,fmt:v=>pct(v,0)},
@@ -2138,6 +2355,18 @@ async function savePin(clear){
    ===================================================================== */
 
 /* ---------- Cover Plus card (target = ATT % from settings) ---------- */
+/* UFUND ATT card (v21b): UFUND ÷ iPhone, target = UFUND ATT in settings */
+function ufundCard(a,M,opt){
+  opt=opt||{}; const g=+(state.settings.att||{}).ufund||0, att=a.iphoneU?a.ufundU/a.iphoneU:0, r=g?att/g:0;
+  const need=Math.max(Math.ceil(g*a.iphoneU-a.ufundU-1e-9),0);
+  const needFC=opt.fcf?Math.max(Math.ceil(g*a.iphoneU*opt.fcf-a.ufundU-1e-9),0):null;
+  return `<div class="card cat clk" data-dk="uf"${opt.date?` data-date="${opt.date}"`:''}><div class="top"><span class="nm">UFUND <span class="muted small">ATT</span></span><span class="pct num st ${g?(att>=g?'g':att>=g*.85?'w':'b'):''}">${pct(att,0)}</span></div>
+    <div class="sub num">${fmt(a.ufundU)} เครื่อง / iPhone ${fmt(a.iphoneU)} เครื่อง · เป้า ATT ${g?pct(g,0):'ยังไม่ตั้ง'}</div>
+    <div class="track"><i style="width:${Math.min(r,1)*100}%"></i></div>
+    <div class="row2" style="margin-top:12px"><span>${g?`ทำได้ <b class="num">${pct(r,0)}</b> ของเป้า ATT`:'ตั้งเป้าในหน้าตั้งค่า'}</span><span>${!g?'':need<=0?'<b class="st g">✓ ถึงเป้าแล้ว</b>':`ขาดอีก <b class="num">${fmt(need)}</b> เครื่อง`}</span></div>
+    ${needFC!=null&&g&&M.remain?`<div class="muted small" style="margin-top:4px">ถ้าขาย iPhone ตามอัตราเดิมถึงสิ้นเดือน ต้องมี UFUND อีก ${fmt(needFC)} เครื่อง</div>`:''}
+    <div class="clkhint">ดูอันดับ ›</div></div>`;
+}
 function coverCard(a,M,opt){
   opt=opt||{}; const g=+(state.settings.att||{}).smile||0, att=a.iphoneU?a.smileU/a.iphoneU:0, r=g?att/g:0;
   const need=Math.max(Math.ceil(g*a.iphoneU-a.smileU-1e-9),0);
@@ -2153,9 +2382,9 @@ function coverCard(a,M,opt){
 /* ---------- Category drill-down (who sells most in each Category) ---------- */
 const DRILL={mac:{l:'Mac',s:'macS',u:'macU',tg:'mac'},ipad:{l:'iPad',s:'ipadS',u:'ipadU',tg:'ipad'},iphone:{l:'iPhone',s:'iphoneS',u:'iphoneU',tg:'iphone'},
   aw:{l:'Apple Watch',s:'awS',u:'awU',tg:'aw'},aba:{l:'ABA (BTB Apple)',s:'abaS',tg:'aba'},rd:{l:'3RD',s:'rdS',tg:'rd'},
-  sim:{l:'Sim',u:'simU',tg:'sim',att:'sim',base:'iPhone+iPad'},cp:{l:'Cover Plus',u:'smileU',att:'smile',base:'iPhone'}};
+  sim:{l:'Sim',u:'simU',tg:'sim',att:'sim',base:'iPhone+iPad'},cp:{l:'Cover Plus',u:'smileU',att:'smile',base:'iPhone'},uf:{l:'UFUND',u:'ufundU',att:'ufund',base:'iPhone'}};
 let drill={k:null,per:'m',date:null,sort:'v'};
-function openDrill(k,date){ if(!DRILL[k]) return; drill={k,per:date?'pick':'m',date:date||null,sort:DRILL[k].att==='smile'?'att':'v'}; $('#drillScrim').classList.add('on'); renderDrill(); }
+function openDrill(k,date){ if(!DRILL[k]) return; drill={k,per:date?'pick':'m',date:date||null,sort:(DRILL[k].att==='smile'||DRILL[k].att==='ufund')?'att':'v'}; $('#drillScrim').classList.add('on'); renderDrill(); }
 function bindDrillCards(root){ root.querySelectorAll('[data-dk]').forEach(el=>el.onclick=()=>openDrill(el.dataset.dk,el.dataset.date||null)); }
 function renderDrill(){
   const def=DRILL[drill.k]; if(!def) return; const D=computeAll(), M=D.M;
@@ -2167,7 +2396,7 @@ function renderDrill(){
   else if(drill.per==='7'){ const d0=new Date(last+'T00:00:00Z'); d0.setUTCDate(d0.getUTCDate()-6); from=d0.toISOString().slice(0,10); if(from<M.ym+'-01') from=M.ym+'-01'; to=last; label=`7 วันล่าสุด (${thDate(from)} – ${thDate(to)})`; }
   else { from=to=(drill.per==='d'?last:drill.date); label=thDate(from); }
   const P=D.list.map(p=>{ const a=blank(); for(const r of state.rows){ if(r[2]!=p.id||r[1]!=p.branch||r[0]<from||r[0]>to) continue; for(const k of KEYS) a[k]+=r[KI[k]]||0; }
-    const v=def.s?a[def.s]:a[def.u], u=def.u?a[def.u]:0, base=def.att==='sim'?a.iphoneU+a.ipadU:def.att==='smile'?a.iphoneU:0, att=base?(def.att==='sim'?a.simU:a.smileU)/base:0;
+    const v=def.s?a[def.s]:a[def.u], u=def.u?a[def.u]:0, base=def.att==='sim'?a.iphoneU+a.ipadU:(def.att==='smile'||def.att==='ufund')?a.iphoneU:0, att=base?a[def.u]/base:0;
     const t=def.tg?+p.tg[def.tg]||0:0; return {p,v,u,base,att,tp:drill.per==='m'&&t?v/t:null}; });
   const tot=P.reduce((s,x)=>s+x.v,0), totBase=P.reduce((s,x)=>s+x.base,0);
   P.sort((x,y)=> drill.sort==='att'? (y.att-x.att||y.v-x.v) : (y.v-x.v||y.att-x.att));
@@ -3139,7 +3368,7 @@ function renderCheck(el,ck){
 async function recomputeWithMap(){
   if(!lastParsed){ const ok=await save('บันทึกการจัด Category แล้ว · จะใช้กับการอัปโหลดครั้งถัดไป (อัปไฟล์ใหม่เพื่อคำนวณยอดเดิม)'); render(); return ok; }
   try{ const A=aggregateRaw(lastParsed.raw,effMap()); lastCheck=A.check; state.settings.lastCheck=compactCheck(A.check,lastParsed.fname); if(A.check.cn) state.cnMatch=A.check.cn;
-    const stored=await storeUploadedMonths(A.rows,lastParsed.tg,lastParsed.fname,true,A.check.xd,lastParsed.hx,A.mx); await incPushSku(A.sku,true);
+    const stored=await storeUploadedMonths(A.rows,lastParsed.tg,lastParsed.fname,true,A.check.xd,lastParsed.hx,A.mx,lastParsed.ib); await incPushSku(A.sku,true);
     const latest=stored[stored.length-1], curYm=monthInfo().ym; if(!curYm||latest.ym>=curYm){ state.rows=latest.rows; state.updatedAt=Date.now(); }
     const ok=await save('จัด Category และคำนวณยอดใหม่แล้ว'); renderCheck($('#upCheck'),lastCheck); render(); return ok;
   }catch(e){ toast('คำนวณใหม่ไม่สำเร็จ: '+e.message); return false; }
@@ -3161,13 +3390,14 @@ async function handleFile(f){
     if(aoa){
       const P=parseData(aoa); if(P.fileMap) state.settings.catMapFile=P.fileMap; if(FEAT_BM) try{ BX=bmExtract(aoa); }catch(e){ console.warn('bm extract',e); }
       let HX=null; try{ HX=staffHourExtract(aoa); }catch(e){ console.warn('hour extract',e); }
-      lastParsed={raw:P.raw,tg,fname:f.name,merge:$('#mergeChk').checked,hx:HX};
+      let IB=null; try{ IB=billExtract(aoa); }catch(e){ console.warn('bill extract',e); }
+      lastParsed={raw:P.raw,tg,fname:f.name,merge:$('#mergeChk').checked,hx:HX,ib:IB};
       const A=aggregateRaw(P.raw,effMap()); let rows=A.rows; const names=P.names, n=P.raw.length, bad=P.bad;
       lastCheck=A.check; state.settings.lastCheck=compactCheck(A.check,f.name); if(A.check.cn) state.cnMatch=A.check.cn;
       if(!rows.length) throw new Error('ไม่พบรายการขายในไฟล์');
       state.names={...state.names,...names};
       status('busy','⏳ กำลังบันทึกประวัติรายเดือน…');
-      const stored=await storeUploadedMonths(rows,tg,f.name,$('#mergeChk').checked,lastCheck?lastCheck.xd:null,HX,A.mx); await incPushSku(A.sku,$('#mergeChk').checked);
+      const stored=await storeUploadedMonths(rows,tg,f.name,$('#mergeChk').checked,lastCheck?lastCheck.xd:null,HX,A.mx,IB); await incPushSku(A.sku,$('#mergeChk').checked);
       const curYm=monthInfo().ym; const latest=stored[stored.length-1]; bmM=bmMonths(stored,tg); for(const sm of stored){ const c=bmDayCats(sm.rows); for(const [d,v] of Object.entries(c)){ BX=BX||{}; BX[d]=Object.assign(BX[d]||{},{c:v}); } }
       if(!state.rows.length||!curYm||latest.ym>=curYm){ state.rows=latest.rows; state.source=f.name; state.updatedAt=Date.now(); upd=true;
         if(tg){ applyTG(tg); } }
@@ -3440,6 +3670,24 @@ function staffHourExtract(aoa){
   for(const byO of Object.values(out)) for(const e of Object.values(byO)) e.forEach((v,i)=>e[i]=Math.round(v));
   return out;
 }
+/* iPhone bill numbers per seller per day (v21, for trade-in matching): {date:{officerId:[billNo,...]}}
+   the bill-number column is found by its look (e.g. 6912-CH195-04889), whatever its header */
+const billNorm=v=>String(v==null?'':v).toUpperCase().replace(/\s+/g,'').trim();
+function billExtract(aoa){
+  const H=aoa[0].map(x=>String(x==null?'':x).trim()), ix=k=>H.indexOf(k);
+  const c={o:ix('Officer (ID)'),n:ix('Number'),p:ix('ราคาขายตามบิล'),cat:ix('Category (ID)'),cn:ix('Category (Name)'),dt:ix('Doc Date')};
+  if(c.o<0||c.dt<0) return null;
+  const RX=/^\d{4}-[A-Z0-9]+-\d{3,}$/i; let doc=-1, best=0;
+  for(let j=0;j<H.length;j++){ let hit=0, seen=0; for(let i=1;i<aoa.length&&seen<200;i++){ const v=aoa[i][j]; if(v==null||v==='') continue; seen++; if(RX.test(String(v).trim())) hit++; } if(seen&&hit/seen>0.6&&hit>best){ best=hit; doc=j; } }
+  if(doc<0) return null;
+  const out={};
+  for(let i=1;i<aoa.length;i++){ const r=aoa[i]; const o=Math.round(num(r[c.o])); if(!o||o===1) continue;
+    const isI=(c.cn>=0&&String(r[c.cn]||'').trim().toLowerCase()==='iphone')||(c.cat>=0&&Math.round(num(r[c.cat]))===48);
+    if(!isI||!(num(r[c.p])>0)||!(num(r[c.n])>0)) continue;
+    const d=parseDate(r[c.dt]); if(!d) continue; const b=billNorm(r[doc]); if(!b) continue;
+    const L=((out[d] ||= {})[String(o)] ||= []); if(!L.includes(b)) L.push(b); }
+  return out;
+}
 /* monthly Category totals for year-on-year: every seller except online bills (ID 1), so staff who have left still count */
 function bmMonthOf(rows,tgL,last){
   const a=blank(); for(const r of rows){ if(+r[2]===1) continue; for(const k of KEYS) a[k]+=r[KI[k]]||0; }
@@ -3624,8 +3872,8 @@ function renderBM(D){
     ${kp('Conversion',A.tr?pct(cv,1):'–',A.tr?`เป้า ${pct(cvT,0)} · เทียบ ${cvL?pct(cvL,1):'–'}`:'ยังไม่มี Traffic ของช่วงนี้',A.tr?`ST unit ${fmt(A.stTr)} ÷ Traffic ${fmt(A.tr)} · ${A.trDays}/${A.n} วัน`:'ST unit ÷ Traffic')}
     ${kp('Traffic คนเข้าร้าน',A.tr?fmt(A.tr):'–',`เทียบ ${B.tr?fmt(B.tr):'–'} · ${bmDl(A.tr,B.tr)}`,A.trDays?`เฉลี่ยวันละ ${fmt(A.tr/A.trDays)} คน`:'')}
   </div>`;
-  h+=bmCatTable(R,A,B,TA)+bmYoY(R,D)+bmHeat(R,D)+bmWeekly(R,D)+mixCard('bm')+bmTrafficCard()+bmNpsCard()+bmReportCard(D);
-  el.innerHTML=h; bindBM(); bindMix('bm');
+  h+=bmCatTable(R,A,B,TA)+bmYoY(R,D)+bmHeat(R,D)+bmWeekly(R,D)+tradeCard('bm')+mixCard('bm')+bmTrafficCard()+bmNpsCard()+bmReportCard(D);
+  el.innerHTML=h; bindBM(); bindMix('bm'); bindTrade('bm');
 }
 function bmCatTable(R,A,B,TA){
   const row=(name,a,b,ua,ub,t,bold)=>{ const has=b!=null; return `<tr style="cursor:default"${bold?' class="tot"':''}><td class="l">${bold?'<b>'+name+'</b>':'<b>'+name+'</b>'}</td>
@@ -4199,7 +4447,7 @@ $('#logoutBtn').onclick=()=>{ adminKey=null; LS.set('mt_key',null); mgrKey=null;
 async function ensureMonthHistory(){ if(!adminKey||!state.rows.length) return; try{ const idx=await api('months',{},'admin'); const ym=monthInfo().ym; const e=idx.find(x=>x.ym===ym); if(ym&&(!e||(e.sv||1)<3)) await syncCurrentMonth();
     /* one-time: re-summarize older months from their stored rows so the month-comparison card has daily Category data */
     for(const x of idx){ if(x.ym===ym||(x.sv||1)>=3) continue; try{ const ex=await api('months?ym='+x.ym,{},'admin'); if(!ex||!ex.rows||!ex.rows.length) continue;
-      await postMonth(x.ym,ex.rows,ex.tg||{},ex.staff&&ex.staff.length?ex.staff:state.staff,ex.source||'',undefined,hrCarry(x.ym,await summaryFor(x.ym,ex),null),mxCarry(x.ym,await summaryFor(x.ym,ex),null)); profCache.all=null; }catch(err){ console.warn('backfill',x.ym,err); } }
+      await postMonth(x.ym,ex.rows,ex.tg||{},ex.staff&&ex.staff.length?ex.staff:state.staff,ex.source||'',undefined,hrCarry(x.ym,await summaryFor(x.ym,ex),null),mxCarry(x.ym,await summaryFor(x.ym,ex),null),ibCarry(x.ym,await summaryFor(x.ym,ex),null),trOf(await summaryFor(x.ym,ex))); profCache.all=null; }catch(err){ console.warn('backfill',x.ym,err); } }
   }catch(e){} }
 
 setAdmin(!!adminKey);
