@@ -479,6 +479,7 @@ th.grp{text-align:center;border-bottom:0;padding-bottom:0;font-weight:600;color:
 .trg{height:12px;border-radius:6px;background:var(--surface-2);position:relative;margin:10px 0 5px}.trg i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .6s}.trg s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text-primary);opacity:.55;text-decoration:none}
 .trtb{width:100%;min-width:0;border-collapse:collapse;font-size:13px}.trtb th{font-weight:500;color:var(--text-muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.trtb td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.trtb td:not(:first-child),.trtb th:not(:first-child){text-align:right}.trtb td:first-child,.trtb th:first-child{text-align:left}.trtb a{color:inherit}
 .trtbl{overflow-x:auto}
+.trwarn{background:var(--warn-soft,#fbecd3);color:var(--warn,#b86e00);border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:8px}
 .trsep td{background:var(--surface-2);font-size:12.5px;font-weight:600;color:var(--text-secondary);padding:7px 8px}.trnon td{color:var(--text-secondary)}.trnon td:first-child{color:var(--text-primary)}
 .trmini{display:inline-block;width:44px;height:6px;border-radius:3px;background:var(--surface-2);vertical-align:middle;margin-left:6px;position:relative;overflow:hidden}.trmini i{position:absolute;left:0;top:0;bottom:0}
 @media(max-width:620px){.trbig{grid-template-columns:1fr}.trmini{display:none}}
@@ -2126,9 +2127,11 @@ function trApply(out,list,tr){
   const S={ap:0,f:0,c:0,w:0,rl:0,nb:0,unm:[],at:tr.at||0,from:tr.from||'',to:tr.to||'',g:tr.g||null,iu:list.reduce((a,o)=>a+((o.a&&o.a.iphoneU)||0),0),bills:Object.keys(owner).length,uf:0,ufa:0,ufu:0,oth:{}};
   for(const [no,day,st,cp,inv,sc,,uf,amt,sn] of tr.rows){
     S.ap++; if(st==='F') S.f++; else if(st==='C') S.c++; else S.w++;
-    const a=byId.get(String(sc)); if(a){ a.tr.ap++; if(st==='F') a.tr.f++; else if(st==='C') a.tr.c++; else a.tr.w++; }
-    else { const k=String(sc||'?'), e=S.oth[k]||(S.oth[k]={sc:k,sn:'',ap:0,f:0,c:0,w:0}); e.ap++; if(st==='F') e.f++; else if(st==='C') e.c++; else e.w++; if(sn) e.sn=sn; }
-    if(st==='F'&&cp&&inv){ S.rl++; const ow=owner[inv]; if(ow) ow.tr.rl++; else if(S.unm.length<120) S.unm.push([no,day,inv,sc]);
+    const real=st==='F'&&cp&&inv, ow=real?owner[inv]:null, a=byId.get(String(sc));
+    /* appraisal = every trade order, counted to the TechSwop staff code (sales or not); real trade = counted to the seller on the bill */
+    if(a){ a.tr.ap++; if(st==='F') a.tr.f++; else if(st==='C') a.tr.c++; else a.tr.w++; }
+    else { const k=String(sc||'?'), e=S.oth[k]||(S.oth[k]={sc:k,sn:'',ap:0,f:0,c:0,w:0,rl:0}); e.ap++; if(st==='F') e.f++; else if(st==='C') e.c++; else e.w++; if(real) e.rl++; if(sn) e.sn=sn; }
+    if(real){ S.rl++; if(ow) ow.tr.rl++; else if(S.unm.length<120) S.unm.push([no,day,inv,sc]);
       if(uf){ S.uf++; S.ufa+=amt||0; if(ow){ ow.tr.uf++; ow.tr.ufa+=amt||0; } else S.ufu++; } }
     else if(st==='F'&&cp&&!inv) S.nb++;
   }
@@ -2148,7 +2151,8 @@ try{const dt=J('#tblList').DataTable();const gv=id=>(document.getElementById(id)
 const from=iso(gv('FromPlaceHolder_txtStartDate')),to=iso(gv('FromPlaceHolder_txtEndDate'));
 const old=dt.page.len();const ms=v=>{const m=String(v||'').match(/Date\\((-?\\d+)/);return m?+m[1]:0};const has=v=>v!=null&&String(v).trim()!==''&&String(v).trim()!=='-';
 const drawW=fn=>new Promise(r=>{let done=false;J('#tblList').one('draw.dt',()=>{done=true;setTimeout(()=>r(true),150)});fn();setTimeout(()=>{if(!done)r(false)},90000)});
-const PL=300;say('กำลังเตรียมดึงรายการเทรด '+(from||'')+' ถึง '+(to||'')+'…');if(!(await drawW(()=>dt.page.len(PL).page(0).draw('page')))&&!(await drawW(()=>dt.page.len(PL).page(0).draw('page'))))throw new Error('TechSwop ตอบช้าเกินไป ลองใหม่อีกครั้ง');
+const PL=300;say('กำลังเตรียมดึงรายการเทรด '+(from||'')+' ถึง '+(to||'')+'…');
+const flt=['#ddlStatus','#ddlUFund','#ddlCustomerSign','#ddlDocRef1'].filter(q=>J(q).length&&J(q).val());if(flt.length){flt.forEach(q=>J(q).val('').trigger('change'));const sb=document.getElementById('btnSearch');if(sb){say('ล้างตัวกรองสถานะ แล้วค้นหาใหม่…');await drawW(()=>sb.click())}}if(!(await drawW(()=>dt.page.len(PL).page(0).draw('page')))&&!(await drawW(()=>dt.page.len(PL).page(0).draw('page'))))throw new Error('TechSwop ตอบช้าเกินไป ลองใหม่อีกครั้ง');
 const total=dt.page.info().recordsDisplay,pages=Math.max(1,Math.ceil(total/PL));const seen={},rows=[];
 const grab=()=>{for(const x of dt.rows().data().toArray()){const no=String(x.document_no||'');if(!no||seen[no])continue;seen[no]=1;rows.push({no,d:ms(x.document_date),c:String(x.category_name||''),m:String(x.series||'').slice(0,60),s:String(x.BIDDING_STATUS_NAME||''),cp:has(x.COUPON_TRADE_IN_CODE)?1:0,inv:has(x.invoice_no)?String(x.invoice_no).trim():'',sc:String(x.SALE_CODE||'').trim(),sn:String(x.SALE_NAME||'').slice(0,40),br:String(x.branch_code||''),uf:has(x.DOCUMENT_UFUND_REF)?1:0,a:+x.amount||0})}};
 grab();for(let pg=1;pg<pages;pg++){say('กำลังดึงหน้า '+(pg+1)+'/'+pages+' · ได้แล้ว '+rows.length+'/'+total+' รายการ (อย่าเพิ่งปิดหน้านี้)');let ok=await drawW(()=>dt.page(pg).draw('page'));if(!ok)ok=await drawW(()=>dt.page(pg).draw('page'));if(!ok)throw new Error('TechSwop ตอบช้าเกินไปที่หน้า '+(pg+1)+' ลองใหม่อีกครั้ง');grab()}
@@ -2275,18 +2279,18 @@ function tradeCard(ctx,id){
   if(!isBm){ const o=m.me, t=o.tr, iu=(o.a&&o.a.iphoneU)||0, g=trGoal(null);
     return `<section class="card sec" id="tr_p" style="margin-top:12px">${head(`${ymLong(m.ym)} · ข้อมูลจาก TechSwop`)}${sel}
       <div class="trbig">${trTile('ATT ประเมิน',trPct(t.ap,iu),g.ap,'var(--s1)',`ประเมิน ${fmt(t.ap)} เครื่อง ÷ iPhone ที่ฉันขาย ${fmt(iu)}`)}${trTile('ATT เทรดจริง',trPct(t.rl,iu),g.rl,'var(--s2)',`เทรดจริง ${fmt(t.rl)} เครื่อง (นับจากบิลที่ฉันขาย) ÷ ${fmt(iu)}`)}</div>
-      <div class="muted small">ประเมิน = รายการเทรดที่ฉันเปิดใน TechSwop (สำเร็จ ${fmt(t.f)} · ยกเลิก ${fmt(t.c)} · รอ ${fmt(t.w)}) · เทรดจริง = สำเร็จ + คูปอง + บิลขายที่ฉันเป็นคนขาย${t.uf?` · ใช้ UFund ${fmt(t.uf)} เครื่อง`:''}</div></section>`; }
+      <div class="muted small">ประเมิน = รายการที่ฉันเปิดประเมินใน TechSwop (สำเร็จ ${fmt(t.f)} · ยกเลิก ${fmt(t.c)} · รอ ${fmt(t.w)}) · เทรดจริง = สำเร็จ + คูปอง + บิลขายที่ฉันเป็นคนขาย${t.uf?` · ใช้ UFund ${fmt(t.uf)} เครื่อง`:''}</div></section>`; }
   const S=m.trs, g=trGoal(S), staffL=Object.values(m.staff||{}).filter(o=>o&&o.tr&&(((o.a&&o.a.iphoneU)||0)>0||o.tr.ap||o.tr.rl));
   staffL.sort((a,b)=>(trPct(b.tr.rl,b.a.iphoneU)||0)-(trPct(a.tr.rl,a.a.iphoneU)||0)||b.tr.ap-a.tr.ap);
-  const unm=S.unm||[], other=S.ap-staffL.reduce((x,o)=>x+o.tr.ap,0), othL=Object.values(S.oth||{}).filter(e=>e.sn||Object.keys(S.oth).length).sort((a,b)=>b.ap-a.ap);
+  const unm=S.unm||[], other=S.ap-staffL.reduce((x,o)=>x+o.tr.ap,0), othL=Object.values(S.oth||{}).map(e=>({...e,ap:e.all!=null?e.all:e.ap})).sort((a,b)=>b.ap-a.ap);
   const cell=(v,goal)=>v==null?'<span class="muted">–</span>':`<b class="num" style="color:${v>=goal?'var(--good)':'var(--bad)'}">${pct(v,0)}</b><span class="trmini"><i style="width:${Math.min(v/(goal*2),1)*100}%;background:${v>=goal?'var(--good)':'var(--bad)'}"></i></span>`;
   return `<section class="card sec" id="tr_bm" style="margin-top:12px">${head(`${ymLong(m.ym)} · ข้อมูล ${S.from?+S.from.slice(8):1}–${S.to?+S.to.slice(8):'?'} ${TH_M[+m.ym.slice(5)-1]} จาก TechSwop · อัปเดต ${npsAt(S.at)}`)}${sel}
     <div class="trbig">${trTile('ATT ประเมิน',trPct(S.ap,S.iu),g.ap,'var(--s1)',`ประเมิน ${fmt(S.ap)} เครื่อง ÷ iPhone ขาย ${fmt(S.iu)} เครื่อง`)}${trTile('ATT เทรดจริง',trPct(S.rl,S.iu),g.rl,'var(--s2)',`เทรดจริง ${fmt(S.rl)} เครื่อง (สำเร็จ + คูปอง + บิลขาย) ÷ ${fmt(S.iu)}`)}</div>
-    <div class="muted small" style="margin-bottom:8px">ประเมิน ${fmt(S.ap)} = สำเร็จ ${fmt(S.f)} · ยกเลิก ${fmt(S.c)} · รอ ${fmt(S.w)}${S.nb?` · มีคูปองแต่ยังไม่มีบิล ${fmt(S.nb)}`:''} · ขีดดำบนแถบ = เกณฑ์</div>
+    ${S.ap>20&&!S.c&&!S.w?`<div class="trwarn">⚠ ไม่มีรายการยกเลิกหรือรอยืนยันเลย อาจเป็นเพราะตอนกดบุ๊กมาร์ก ช่อง “สถานะคำสั่งเทรด” ใน TechSwop ถูกเลือกไว้ · ตั้งบุ๊กมาร์กใหม่จากปุ่ม “อัปเดตเทรด” (อันใหม่ล้างตัวกรองให้เอง) แล้วกดอีกครั้ง</div>`:''}<div class="muted small" style="margin-bottom:8px">ประเมิน ${fmt(S.ap)} = สำเร็จ ${fmt(S.f)} · ยกเลิก ${fmt(S.c)} · รอ ${fmt(S.w)}${S.nb?` · มีคูปองแต่ยังไม่มีบิล ${fmt(S.nb)}`:''} · ขีดดำบนแถบ = เกณฑ์</div>
     <div class="trtbl"><table class="trtb"><tr><th>พนักงาน</th><th>iPhone ขาย</th><th>ประเมิน</th><th>ATT ประเมิน</th><th>เทรดจริง</th><th>ATT เทรดจริง</th></tr>
     ${staffL.map(o=>{ const iu=(o.a&&o.a.iphoneU)||0; return `<tr><td><a href="#p${o.id}">${esc(String(o.id))} · ${esc(o.name||'')}</a></td><td class="num">${fmt(iu)}</td><td class="num">${fmt(o.tr.ap)}</td><td>${cell(trPct(o.tr.ap,iu),g.ap)}</td><td class="num">${fmt(o.tr.rl)}</td><td>${cell(trPct(o.tr.rl,iu),g.rl)}</td></tr>`; }).join('')}
-    ${othL.length?`<tr class="trsep"><td colspan="6">👥 คนที่ประเมินแต่ไม่ใช่เซล (ไม่มียอดขาย จึงไม่มี ATT) · รวม ${fmt(othL.reduce((x,e)=>x+e.ap,0))} เครื่อง</td></tr>`+othL.map(e=>`<tr class="trnon"><td>${esc(e.sc)} · ${esc(e.sn||'ไม่ทราบชื่อ')}</td><td class="muted">–</td><td class="num"><b>${fmt(e.ap)}</b></td><td class="muted small">สำเร็จ ${fmt(e.f)} · ยกเลิก ${fmt(e.c)}${e.w?` · รอ ${fmt(e.w)}`:''}</td><td class="muted">–</td><td class="muted">–</td></tr>`).join(''):other>0?`<tr class="muted"><td>รหัสอื่นที่ไม่อยู่ในรายชื่อ (กดอัปเดตเทรดอีกครั้งเพื่อดูชื่อ)</td><td></td><td class="num">${fmt(other)}</td><td></td><td></td><td></td></tr>`:''}</table></div>
-    <div class="muted small" style="margin-top:8px">สีเขียว = ผ่านเกณฑ์ · ประเมินนับตามรหัสพนักงานใน TechSwop · เทรดจริงนับให้คนขาย iPhone ในบิลนั้น</div>
+    ${othL.length?`<tr class="trsep"><td colspan="6">👥 คนที่ประเมินแต่ไม่มียอดขาย · ประเมินรวม ${fmt(othL.reduce((x,e)=>x+e.ap,0))} เครื่อง</td></tr>`+othL.map(e=>`<tr class="trnon"><td>${esc(e.sc)} · ${esc(e.sn||'ไม่ทราบชื่อ (กดบุ๊กมาร์กอันใหม่อีกครั้ง)')}</td><td class="muted">–</td><td class="num"><b>${fmt(e.ap)}</b></td><td class="muted small">สำเร็จ ${fmt(e.f)} · ยกเลิก ${fmt(e.c)}${e.w?` · รอ ${fmt(e.w)}`:''}</td><td class="muted">–</td><td class="muted">–</td></tr>`).join(''):other>0?`<tr class="muted"><td>รหัสอื่นที่ไม่อยู่ในรายชื่อ (กดอัปเดตเทรดอีกครั้งเพื่อดูชื่อ)</td><td></td><td class="num">${fmt(other)}</td><td></td><td></td><td></td></tr>`:''}</table></div>
+    <div class="muted small" style="margin-top:8px">สีเขียว = ผ่านเกณฑ์ · ประเมินนับทุกรายการตามรหัสพนักงานใน TechSwop · เทรดจริง (สำเร็จ + คูปอง + บิลขาย) นับให้คนขายในบิล จึงมีเซลที่ประเมินน้อยกว่าเทรดจริงได้ เพราะให้คนอื่นช่วยประเมิน</div>
     ${unm.length?`<details class="npsbk" style="margin-top:10px" ${trOpen?'open':''} id="trUnm"><summary>⚠ เทรดจริง ${fmt(unm.length)} เครื่อง จับคู่บิลกับคนขายไม่ได้ (ยังไม่นับให้ใคร)</summary>
       <div class="hint" style="margin:6px 0">มักเป็นบิลที่ยังไม่ได้อัปโหลดไฟล์ยอดขาย หรือบิลที่ไม่มี iPhone · อัปโหลดไฟล์ยอดขายล่าสุดแล้วกด “อัปเดตเทรด” อีกครั้ง</div>
       <table class="trtb"><tr><th>เลขที่เทรด</th><th>วันที่</th><th>เลขบิล</th><th>รหัสคนเทรด</th></tr>${unm.slice(0,60).map(u=>`<tr><td>${esc(u[0])}</td><td>${u[1]}</td><td>${esc(u[2])}</td><td>${esc(u[3])}</td></tr>`).join('')}</table></details>`:''}
