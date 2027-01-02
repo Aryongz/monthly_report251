@@ -697,6 +697,17 @@ body.mgr #logoutBtn{display:inline-flex!important}
 @media (max-width:1050px){.kpis4{grid-template-columns:repeat(2,1fr)}.sumcards{grid-template-columns:1fr}}
 @media (max-width:640px){.profile{grid-template-columns:auto 1fr}.profile .ring{grid-column:1/-1;justify-self:center}.kpis4{grid-template-columns:1fr 1fr}.bigval{font-size:24px}.sumcard .v{font-size:26px}}
 /* ---- v22 zone care ---- */
+.zmates{background:var(--surface-2);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:3px}
+.zmr{display:flex;gap:10px;font-size:14px}.zmr>span:first-child{width:118px;flex:none;color:var(--text-secondary)}.zmp{font-size:12.5px;color:var(--text-muted)}
+.zhand{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:8px 10px;font-size:13px}
+.zhand.ok{background:var(--good-soft);color:var(--good)}.zhand.bad{background:var(--bad-soft);color:var(--bad)}
+.zhb{display:flex;gap:6px}.zhb button{border:1px solid var(--line-2);background:var(--surface-1);border-radius:10px;padding:6px 10px;font-size:13px}
+.zclose{border-top:1px dashed var(--line-2);padding-top:10px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.zbtn.dk{background:#1f3a68}.zdone.dk{background:var(--s1-soft);color:var(--s1)}
+.zround{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 2px}
+.zround button{border:1.5px solid var(--line);background:var(--surface-1);border-radius:14px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.zround button small{color:var(--text-muted);font-size:11.5px}.zround button.on{border-color:var(--s1);background:var(--s1-soft)}
+.zh3{font-size:14.5px;margin:12px 0 6px}.zmore{font-weight:600;color:var(--text-secondary)}
 .zstep.zgrp{flex-direction:column;align-items:stretch;gap:4px}.zgh{display:flex;align-items:center;gap:10px}.zgh .zsl{text-align:left}
 .zsub{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-left:34px;font-size:13.5px}
 .zchk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.zchk span{font-size:12px;background:var(--surface-2);border-radius:99px;padding:3px 9px}
@@ -734,9 +745,15 @@ body.mgr #logoutBtn{display:inline-flex!important}
 .zview{position:fixed;inset:0;z-index:60;background:#0c0c0c;display:flex;flex-direction:column}
 .zvbar{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px;font-size:14px}
 .zvx{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;width:38px;height:38px;font-size:18px}
-.zvimg{flex:1;overflow:auto;display:flex;align-items:center;-webkit-overflow-scrolling:touch}
-.zvimg img{width:100%;height:auto;display:block;margin:auto;background:#fff}.zvimg img.zz{width:230%;max-width:none}
-.zvnav{display:flex;gap:8px;padding:10px}.zvnav button{flex:1;padding:12px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px}
+.zvh{font-size:12px;opacity:.65;flex:1;text-align:center;padding:0 8px}
+.zvtrack{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.zvtrack::-webkit-scrollbar{display:none}
+.zvs{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;overflow:auto}
+.zvs img{width:100%;height:auto;max-height:100%;object-fit:contain;display:block;margin:auto;background:#fff}
+.zvs img.zz{width:230%;max-width:none;max-height:none}.zvs.zzp{align-items:flex-start}
+.zvnav{display:flex;gap:8px;padding:8px 10px 12px;align-items:center}
+.zvnav>button{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px}
+.zvth{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.zvth::-webkit-scrollbar{display:none}
+.zvth button{flex:none;width:58px;height:38px;border-radius:7px;border:2px solid transparent;background:center/cover #fff;opacity:.55}.zvth button.on{border-color:#fff;opacity:1}
 .zsheetwrap{align-items:flex-end}.zsheet{max-width:460px;padding:18px;display:flex;flex-direction:column;gap:10px;border-radius:20px 20px 14px 14px}
 .zreasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .zreasons button{border:1.5px solid var(--line);background:var(--surface-1);border-radius:14px;padding:12px 8px;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:76px}
@@ -1074,27 +1091,34 @@ const ZONES=[
   {id:'ipad',n:'โต๊ะ iPad',s:'iPad',t:'pia',k:'tb',img:['ipad-1','ipad-2','ipad-3'],d:'iPad+AirPods Max · Secondary · Spotlight'},
   {id:'mac',n:'โต๊ะ Mac',s:'Mac',t:'pia',k:'tb',img:['mac-1','mac-2'],d:'Desktops · Laptops · Flex Table ขวา'},
   {id:'watch',n:'โต๊ะ Watch',s:'Watch',t:'pia',k:'tb',img:['watch-1','watch-2'],d:'Watch PE · แผ่นสายนาฬิกา · Flex Table ซ้าย'},
-  {id:'acctl',n:'ผนัง Acc ซ้ายบน',s:'Acc ซ้ายบน',t:'pia',k:'acc',img:['acctl-1'],d:'Flex Wall HomePod · ผนังซ้ายด้านบน'},
-  {id:'acctr',n:'ผนัง Acc ขวาบน',s:'Acc ขวาบน',t:'pia',k:'acc',img:['acctr-1'],d:'Flex Wall Apple TV · ผนังขวาด้านบน'},
-  {id:'accbl',n:'ผนัง Acc ซ้ายล่าง',s:'Acc ซ้ายล่าง',t:'pia',k:'acc',img:['accbl-1'],d:'Channel Feature Bay · Mac'},
-  {id:'accbr',n:'ผนัง Acc ขวาล่าง',s:'Acc ขวาล่าง',t:'pia',k:'acc',img:['accbr-1'],d:'Channel Feature Bay · SB'},
+  {id:'acctl',n:'ผนัง Acc ซ้ายบน',s:'Acc ซ้ายบน',t:'pia',k:'acc',img:['acctl-1', 'g33', 'g10', 'g11', 'g12', 'g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19', 'g20', 'g21', 'g34'],d:'Flex Wall HomePod · ผนังซ้ายด้านบน'},
+  {id:'acctr',n:'ผนัง Acc ขวาบน',s:'Acc ขวาบน',t:'pia',k:'acc',img:['acctr-1', 'g27', 'g28', 'g29', 'g30', 'g22', 'g23', 'g24', 'g25'],d:'Flex Wall Apple TV · ผนังขวาด้านบน'},
+  {id:'accbl',n:'ผนัง Acc ซ้ายล่าง',s:'Acc ซ้ายล่าง',t:'pia',k:'acc',img:['accbl-1', 'g31', 'g02', 'g03', 'g04', 'g05'],d:'Channel Feature Bay · Mac'},
+  {id:'accbr',n:'ผนัง Acc ขวาล่าง',s:'Acc ขวาล่าง',t:'pia',k:'acc',img:['accbr-1', 'g32', 'g06', 'g07', 'g08', 'g09'],d:'Channel Feature Bay · SB'},
   {id:'cashier',n:'แคชเชียร์',s:'แคชเชียร์',t:'bo',k:'bo',img:[],d:'โต๊ะยาวกลางด้านบน'},
   {id:'tech',n:'โต๊ะช่าง',s:'โต๊ะช่าง',t:'bo',k:'bo',img:[],d:'โต๊ะกลางใต้แคชเชียร์'},
   {id:'presenter',n:'โต๊ะ Presenter',s:'Presenter',t:'bo',k:'bo',img:[],d:'โต๊ะซ้ายบน'},
   {id:'pis',n:'โต๊ะ PIS',s:'PIS',t:'bo',k:'bo',img:[],d:'โต๊ะขวาบน'}];
 const ZBY=Object.fromEntries(ZONES.map(z=>[z.id,z]));
-/* scoring sheet (option A): points off per fault, capped per item; tables without hooks move the hook points to cleaning + planogram */
-const ZDEV={k:'d',l:'ความพร้อมเครื่องโชว์',i:'📱',st:5,u:'เครื่อง',sub:[{k:'db',l:'แบตต่ำกว่า 80%',i:'🔋'},{k:'dn',l:'Pencil ไม่ได้เชื่อม iPad',i:'✏️'},{k:'ds',l:'จอมีคราบ / รอยนิ้วมือ',i:'👆'},{k:'dw',l:'สายไม่เรียบร้อย',i:'🔌'},{k:'df',l:'ไม่ได้เชื่อม Wi-Fi',i:'📶'}]};
-const ZRULE={
-  acc:[{k:'c',l:'ความสะอาด',i:'🧽',max:20,st:10,u:'จุด'},{k:'h',l:'ฮุกมีสินค้าไม่ถึง 2 ชิ้น',i:'🪝',max:20,st:5,u:'ฮุก'},{...ZDEV,max:20},{k:'p',l:'จัดไม่ตรง Planogram',i:'📐',max:25,st:5,u:'จุด'},{k:'x',l:'ของนอกไกด์ไลน์',i:'🚫',max:15,st:15,u:'ชิ้น'}],
-  tb:[{k:'c',l:'ความสะอาด',i:'🧽',max:25,st:10,u:'จุด'},{...ZDEV,max:30},{k:'p',l:'จัดไม่ตรง Planogram',i:'📐',max:30,st:5,u:'จุด'},{k:'x',l:'ของนอกไกด์ไลน์',i:'🚫',max:15,st:15,u:'ชิ้น'}],
+/* two checks a day (design A):
+   round 1 · noon  — morning crew (shift 2/🔑/53) checks readiness: battery, Wi-Fi, Pencil, Apple items 2 per hook
+   round 2 · 20:00 — closing crew (shift 8/MT) keeps the zone fully cared for all afternoon: cleaning, refill, planogram, cables
+   after closing    — the same closer shuts the zone (charge, tidy); next morning's crew confirms the hand-over in one tap
+   shift 4 (11:00) receives stock and has no zone. Each item belongs to one shift and is checked once. */
+const ZR1={
+  acc:[{k:'db',l:'แบตต่ำกว่า 80%',i:'🔋',max:30,st:10,u:'เครื่อง'},{k:'df',l:'ไม่ได้เชื่อม Wi-Fi',i:'📶',max:25,st:10,u:'เครื่อง'},{k:'dn',l:'Pencil ไม่ได้เชื่อม iPad',i:'✏️',max:15,st:10,u:'เครื่อง'},{k:'ha',l:'สินค้า Apple บนฮุกไม่ถึง 2 ชิ้น',i:'🪝',max:30,st:5,u:'ฮุก'}],
+  tb:[{k:'db',l:'แบตต่ำกว่า 80%',i:'🔋',max:40,st:10,u:'เครื่อง'},{k:'df',l:'ไม่ได้เชื่อม Wi-Fi',i:'📶',max:35,st:10,u:'เครื่อง'},{k:'dn',l:'Pencil ไม่ได้เชื่อม iPad',i:'✏️',max:25,st:10,u:'เครื่อง'}]};
+const ZR2={
+  acc:[{k:'c',l:'ความสะอาด',i:'🧽',max:20,st:10,u:'จุด'},{k:'ds',l:'จอมีคราบ / รอยนิ้วมือ',i:'👆',max:10,st:5,u:'เครื่อง'},{k:'h',l:'ฮุกมีสินค้าไม่ถึง 2 ชิ้น (ทุกแบรนด์)',i:'🪝',max:20,st:5,u:'ฮุก'},{k:'p',l:'จัดไม่ตรง Planogram',i:'📐',max:25,st:5,u:'จุด'},{k:'dw',l:'สายไม่เรียบร้อย',i:'🔌',max:10,st:5,u:'เครื่อง'},{k:'x',l:'ของนอกไกด์ไลน์',i:'🚫',max:15,st:15,u:'ชิ้น'}],
+  tb:[{k:'c',l:'ความสะอาด',i:'🧽',max:25,st:10,u:'จุด'},{k:'ds',l:'จอมีคราบ / รอยนิ้วมือ',i:'👆',max:15,st:5,u:'เครื่อง'},{k:'p',l:'จัดไม่ตรง Planogram',i:'📐',max:35,st:5,u:'จุด'},{k:'dw',l:'สายไม่เรียบร้อย',i:'🔌',max:10,st:5,u:'เครื่อง'},{k:'x',l:'ของนอกไกด์ไลน์',i:'🚫',max:15,st:15,u:'ชิ้น'}],
   bo:[{k:'c',l:'ความสะอาด',i:'🧽',max:50,st:10,u:'จุด'},{k:'t',l:'จัดเก็บไม่เป็นระเบียบ',i:'🗂️',max:30,st:10,u:'จุด'},{k:'x',l:'ของนอกไกด์ไลน์',i:'🚫',max:20,st:20,u:'ชิ้น'}]};
+const zRule=(z,rd)=>rd===1?ZR1[z.k]:ZR2[z.k];
+const zHas1=z=>!!ZR1[z.k];                       // back-office tables have only the 20:00 check
 const ZMISS=5;
 const ZREASON={oos:['📦','สินค้าหมด / รอของเข้า'],broken:['🔧','เครื่องโชว์เสีย / ส่งซ่อม'],inuse:['🙋','ลูกค้ากำลังใช้งาน'],other:['✏️','อื่นๆ']};
-const zCnt=(r,f)=>r.sub?r.sub.reduce((a,x)=>a+(+((f||{})[x.k])||0),0):(+((f||{})[r.k])||0);
-const zScore=(k,f)=>Math.max(0,100-ZRULE[k].reduce((s,r)=>s+Math.min(r.max,zCnt(r,f)*r.st),0));
-/* monthly point bank (100 each month): missed press −5, zone graded C −5, D −10, A +2 */
-const ZBANK={miss:-5,A:2,B:0,C:-5,D:-10};
+const zScore=(rule,f)=>Math.max(0,100-rule.reduce((s,r)=>s+Math.min(r.max,(+((f||{})[r.k])||0)*r.st),0));
+/* monthly point bank (100 each month): missed press −5, graded C −5, D −10, A +2, hand-over problem confirmed −5 */
+const ZBANK={miss:-5,A:2,B:0,C:-5,D:-10,hand:-5};
 const zGrade=v=>v>=90?'A':v>=80?'B':v>=70?'C':'D';
 const zGc=g=>g==='A'?'var(--good)':g==='B'?'var(--s1)':g==='C'?'var(--warn)':'var(--bad)';
 const zImg=n=>n.includes('/')?n:'zone-'+n+'.jpg';
@@ -1111,37 +1135,38 @@ async function zLoad(ym,force){
     const [y,m]=ym.split('-').map(Number), pym=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,7);
     if(!ZS.sc[pym]){ try{ const r=await fetch('/api/shifts/public?ym='+pym); ZS.sc[pym]=r.ok?((await r.json()).codes||{}):{}; }catch(e){ ZS.sc[pym]={}; } }
   }catch(e){ ZS.err=e; if(e.status===401&&!isMgrRole()) staffLogout(true); }
-  ZS.loading[ym]=false; if(route().v==='zone') renderZone();
+  ZS.loading[ym]=false; if(route().v==='zone') renderZone(); else if(route().v==='bm') render();
 }
 const zCfg=ym=>((ZS.data[ym]||{}).cfg)||{};
 function zRec(date){ const d=ZS.data[date.slice(0,7)]; let r=d&&d.days&&d.days[date];
   if(!r){ const n=ZS.data[zDay(date,1).slice(0,7)]; r=n&&n.days&&n.days[date]; } return r||{}; }
 /* shift group from the roster code: 2/🔑/4/53/W = morning crew, 8/MT = closing crew */
 function zShift(id,date){ const c=String(((ZS.sc[date.slice(0,7)]||{})[String(id)]||{})[String(+date.slice(8))]||'').trim().toUpperCase();
-  if(!c) return null; if(c==='8'||c==='MT') return 'e'; if(c==='2'||c==='🔑'||c==='4'||c==='53'||c==='W'||/^\d+$/.test(c)) return 'm'; return null; }
+  if(!c) return null; if(c==='8'||c==='MT') return 'e'; if(c==='4') return null; if(c==='2'||c==='🔑'||c==='53'||c==='W'||/^\d+$/.test(c)) return 'm'; return null; }   // shift 4 (11:00) receives stock: no zone
 function zPeople(ym){ const cfg=zCfg(ym), ex=Array.isArray(cfg.ex)?new Set(cfg.ex.map(String)):null, team=cfg.team||{}, out=new Map();
-  for(const p of boList()) out.set(String(p.id),{id:String(p.id),name:p.name,pos:p.pos,t:'bo',ex:/^(BM|ABM)$/.test(p.pos)});
+  for(const p of boList()) out.set(String(p.id),{id:String(p.id),name:p.name,pos:p.pos,t:'bo',ex:!/^(Cashier|PIS|Presenter)$/.test(p.pos)});
   for(const p of state.staff) if(!out.has(String(p.id))) out.set(String(p.id),{id:String(p.id),name:p.name,pos:p.pos||'',t:'pia',ex:false});
-  for(const p of out.values()){ if(team[p.id]) p.t=team[p.id]; if(ex) p.ex=ex.has(p.id); }   // until the manager sets teams, BM / ABM stay out (they inspect)
+  for(const p of out.values()){ if(team[p.id]) p.t=team[p.id]; if(ex) p.ex=ex.has(p.id); }   // until the manager sets teams, only Cashier / PIS / Presenter own back-office tables
   return [...out.values()]; }
-const zName=id=>{ const p=state.staff.find(x=>String(x.id)===String(id))||boList().find(x=>String(x.id)===String(id)); return p?p.name:String(id); };
+/* short display name: back-office names come with a title and surname ("นางสาว ทิพวรรณ เครือคำอ้าย"), sales names are nicknames — show the first name only so both look alike */
+const zShort=n=>{ const t=String(n||'').trim().replace(/^(นางสาว|นาง|นาย|น\.ส\.|ว่าที่ร้อยตรี|Mr\.?|Ms\.?|Mrs\.?)\s*/,''); return t.split(/\s+/)[0]||t; };
+const zName=id=>{ const p=state.staff.find(x=>String(x.id)===String(id))||boList().find(x=>String(x.id)===String(id)); return p?zShort(p.name):'รหัส '+String(id); };
 /* owners per zone for a date: working people of each team rotate across that team's zones every day; a manager pick for the day wins */
 function zAssign(date){
   const ym=date.slice(0,7), cfg=zCfg(ym), P=zPeople(ym).filter(p=>!p.ex), out={};
   const di=Math.round((Date.parse(date)-Date.parse('2027-01-01'))/864e5);
   for(const t of ['pia','bo']){ const Z=ZONES.filter(z=>z.t===t);
-    for(const sh of ['m','e']){ const ppl=P.filter(p=>p.t===t&&zShift(p.id,date)===sh).sort((a,b)=>a.id<b.id?-1:1), n=ppl.length;
+    for(const sh of ['m','e']){ if(t==='bo'&&sh==='m'){ Z.forEach(z=>{ (out[z.id]||(out[z.id]={m:[],e:[]})).m=[]; }); continue; }
+      const ppl=P.filter(p=>p.t===t&&zShift(p.id,date)===sh).sort((a,b)=>a.id<b.id?-1:1), n=ppl.length;
       const rot=n?ppl.map((_,i)=>ppl[(i+((di%n)+n))%n]):[];
       Z.forEach((z,j)=>{ const o=out[z.id]||(out[z.id]={m:[],e:[]});
         o[sh]=!n?[]:n>=Z.length?rot.filter((_,k)=>k%Z.length===j).map(p=>p.id):[rot[j%n].id]; }); } }
   const ov=(cfg.ov||{})[date]||{};
-  for(const [z,v] of Object.entries(ov)) if(out[z]) out[z]={m:v.m||[],e:v.e||[]};
+  for(const [z,v] of Object.entries(ov)) if(out[z]) out[z]={m:ZBY[z].t==='bo'?[]:(v.m||[]),e:v.e||[]};
   return out; }
-/* who is credited for the inspection on date D: morning crew of D + closing crew of D-1 */
-function zOwners(date,z){ const a=zAssign(date)[z]||{m:[]}, b=zAssign(zDay(date,-1))[z]||{e:[]};
-  const r=zRec(date)[z]||{}, rp=zRec(zDay(date,-1))[z]||{};
-  return {m:a.m,e:b.e,mk:r.m||null,ek:rp.e||null}; }
-
+/* owners of each round on date D: round 1 = morning crew of D, round 2 = closing crew of D; hand-over = closer of D-1 */
+function zOwners(date,z){ const a=zAssign(date)[z]||{m:[],e:[]}, r=zRec(date)[z]||{};
+  return {m:a.m,e:a.e,prev:(zAssign(zDay(date,-1))[z]||{e:[]}).e,r}; }
 function zMapSvg(o){ // o:{hl:zoneId} for the staff card, or {st:{zone:color}, lbl:true} for the manager map
   const rects=ZMAP.map(([z,x,y,w,h,tag])=>{ const on=o.hl===z, c=o.st?o.st[z]:null;
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="zr${on?' zon':''}${o.st?' zclk':''}" data-z="${z}" style="${c?`fill:${c}`:''}"></rect>${tag&&o.lbl?`<text x="${x+w/2}" y="${y+h/2+5}" class="zt sm">${tag}</text>`:''}`; }).join('');
@@ -1170,38 +1195,60 @@ function renderZone(){
 
 /* ---------- staff: one card per zone, one button ---------- */
 function zStaffPage(today){
-  const me=String(staffAuth.id), A=zAssign(today), now=new Date(Date.now()+7*3600e3), hh=now.getUTCHours();
-  const cards=[];
-  for(const z of ZONES){ const a=A[z.id]; if(!a) continue;
-    for(const sh of ['m','e']) if(a[sh].includes(me)) cards.push({z,sh}); }
+  const me=String(staffAuth.id), A=zAssign(today), cards=[];
+  for(const z of ZONES){ const a=A[z.id]; if(!a) continue; for(const sh of ['m','e']) if(a[sh].includes(me)) cards.push({z,sh}); }
   const nm=zName(me), bk=zBank(today.slice(0,7))[me];
   let h=`<div class="zhello">สวัสดี <b>${esc(nm)}</b> · ${zDlong(today)}${bk?` <span class="zpts" style="--gc:${zBankC(bk.pts)}">${bk.pts>=100?'⭐ ':''}แต้มโซนเดือนนี้ <b>${bk.pts}</b></span>`:''}</div>`;
-  if(!cards.length){ const s=zShift(me,today);
-    h+=`<section class="card zcard zempty"><div class="zbig">🌿</div><div class="zn">${s?'วันนี้ไม่มีโซนที่ต้องดูแล':'วันนี้คุณไม่ได้เข้ากะ'}</div><div class="muted">${s?'หัวหน้าอาจยังไม่ได้จัดโซนให้ ถ้าคิดว่าผิด แจ้งหัวหน้าได้เลย':'พักผ่อนให้เต็มที่นะครับ'}</div></section>`;
+  if(!cards.length){ const raw=String(((ZS.sc[today.slice(0,7)]||{})[me]||{})[String(+today.slice(8))]||'').trim();
+    h+=`<section class="card zcard zempty"><div class="zbig">${raw==='4'?'📦':'🌿'}</div><div class="zn">${raw==='4'?'กะ 11 โมง · ไม่มีโซน':zShift(me,today)?'วันนี้ไม่มีโซนที่ต้องดูแล':'วันนี้คุณไม่ได้เข้ากะ'}</div><div class="muted">${raw==='4'?'ดูแลการรับของเป็นหลัก ถ้ามี Acc เข้ามา ช่วยเติมฮุกได้เลย':zShift(me,today)?'ถ้าคิดว่าผิด แจ้งหัวหน้าได้เลย':'พักผ่อนให้เต็มที่นะครับ'}</div></section>`;
     return h; }
-  for(const {z,sh} of cards){ const r=zRec(today)[z.id]||{}, mk=r[sh], mine=(r.notes||[]).filter(n=>n.id===me);
-    const chk=sh==='m'?r.chk:(zRec(zDay(today,1))[z.id]||{}).chk;
-    const when=sh==='m'?'จัดให้เสร็จก่อน 10:30 · หัวหน้าตรวจช่วงสาย':'จัดให้เสร็จก่อนปิดร้าน · ให้กะเช้าพร้อมตรวจ';
-    h+=`<section class="card zcard" data-z="${z.id}" data-sh="${sh}">
-      <div class="muted small">${sh==='m'?'☀️ กะเช้า':'🌙 กะปิดร้าน'} · โซนของคุณ</div>
+  const chip=a=>`<div class="zchk">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  for(const {z,sh} of cards){ const r=zRec(today)[z.id]||{}, mine=(r.notes||[]).filter(n=>n.id===me), pen=['ipad','iphone','accbl','accbr'].includes(z.id);
+    let body='';
+    if(sh==='m'){
+      const prev=(zAssign(zDay(today,-1))[z.id]||{e:[]}).e, hd=r.h;
+      body+=prev.length?(hd?`<div class="zhand ${hd.ok?'ok':'bad'}">${hd.ok?'✓ รับโซนต่อแล้ว · เรียบร้อย':'✗ แจ้งปัญหาจากเมื่อวานแล้ว'}</div>`
+        :`<div class="zhand"><span>รับโซนจากกะปิดร้านเมื่อวาน</span><span class="zhb"><button class="zh-ok">✓ เรียบร้อย</button><button class="zh-bad">✗ มีปัญหา</button></span></div>`):'';
+      body+=chip(['🔋 แบต 80%+','📶 Wi-Fi ทุกเครื่อง',...(pen?['✏️ Pencil ต่อ iPad']:[]),...(z.k==='acc'?['🪝 สินค้า Apple ฮุกละ 2 ชิ้น']:[])]);
+      body+=`<div class="muted small zwhen">เช็กให้เสร็จก่อน 11:45 · หัวหน้าตรวจรอบแรกช่วงเที่ยง</div>`;
+      body+=r.m?`<div class="zdone">✓ พร้อมตรวจแล้ว ${zHm(r.m.at)}</div><button class="zlink zundo" data-sh="m">กดผิด? ยกเลิก</button>`:`<button class="zbtn" data-sh="m">เช็กแล้ว พร้อมตรวจ</button>`;
+      if(r.c1) body+=`<div class="zres" style="--gc:${zGc(zGrade(r.c1.score))}">ผลตรวจรอบเที่ยง <b>${zGrade(r.c1.score)} · ${r.c1.score}</b>${r.c1.memo?`<br><span class="muted small">${esc(r.c1.memo)}</span>`:''}</div>`;
+    } else {
+      body+=chip(z.k==='bo'?['🧽 สะอาด','🗂️ เก็บเป็นระเบียบ','🚫 ไม่มีของเกิน']:['🧽 สะอาด ไม่มีรอยนิ้ว','📦 เติมของ ฮุกละ 2 ชิ้น','📐 ตรง Planogram','🔌 สายเรียบร้อย','🚫 ไม่มีของเกิน']);
+      body+=`<div class="muted small zwhen">ดูแลตลอดบ่าย · พร้อมตรวจ 20:00</div>`;
+      body+=r.e?`<div class="zdone">✓ พร้อมตรวจแล้ว ${zHm(r.e.at)}</div>${r.x?'':`<button class="zlink zundo" data-sh="e">กดผิด? ยกเลิก</button>`}`:`<button class="zbtn" data-sh="e">พร้อมตรวจ 20:00</button>`;
+      if(r.c2) body+=`<div class="zres" style="--gc:${zGc(zGrade(r.c2.score))}">ผลตรวจรอบ 20:00 <b>${zGrade(r.c2.score)} · ${r.c2.score}</b>${r.c2.memo?`<br><span class="muted small">${esc(r.c2.memo)}</span>`:''}</div>`;
+      if(r.e) body+=`<div class="zclose"><div class="muted small">ก่อนกลับบ้าน · ปิดโซน</div>${chip(z.k==='bo'?['✨ จัดเข้าที่','🔒 เก็บของมีค่า']:['🔌 เสียบชาร์จทุกเครื่อง','🧺 เก็บของที่ลูกค้าวางทิ้ง','✨ จัดเข้าที่'])}
+        ${r.x?`<div class="zdone dk">✓ ปิดโซนแล้ว ${zHm(r.x.at)}</div><button class="zlink zundo" data-sh="x">กดผิด? ยกเลิก</button>`:`<button class="zbtn dk" data-sh="x">ปิดโซนแล้ว</button>`}</div>`;
+    }
+    h+=`<section class="card zcard" data-z="${z.id}">
+      <div class="muted small">${sh==='m'?'☀️ กะเช้า · เช็กความพร้อม':'🌙 กะบ่าย · ดูแลเต็มรูปแบบ'}</div>
       <div class="zn"><span class="zdot"></span>${esc(z.n)}</div>
+      ${zMates(today,z,me)}
       ${zMapSvg({hl:z.id})}
-      ${zPics(z).length?`<button class="zpg" data-img="${zPics(z).join(',')}"><span class="zth" style="background-image:url('${zImg(zPics(z)[0])}')"></span><span><b>ดูรูปการจัดวาง</b><br><span class="muted small">Planogram ${zPics(z).length} รูป · แตะเพื่อดูเต็มจอ</span></span></button>`:`<div class="muted small zdesc">${esc(z.d)} · ทำความสะอาด เก็บของให้เป็นระเบียบ ไม่มีของนอกไกด์ไลน์</div>`}
-      ${z.k!=='bo'?`<div class="zchk"><span>🔋 แบต 80%+</span>${['ipad','iphone','accbl','accbr'].includes(z.id)?'<span>✏️ Pencil ต่อ iPad</span>':''}<span>👆 จอไม่มีรอยนิ้ว</span><span>🔌 สายเรียบร้อย</span><span>📶 Wi-Fi ต่อทุกเครื่อง</span></div>`:''}
-      <div class="muted small zwhen">${when}</div>
-      ${mk?`<div class="zdone">✓ เรียบร้อยแล้ว ${zHm(mk.at)}</div><button class="zlink zundo">กดผิด? ยกเลิก</button>`:`<button class="zbtn">จัดโซนเรียบร้อยแล้ว</button>`}
+      ${zPics(z).length?`<button class="zpg" data-img="${zPics(z).join(',')}"><span class="zth" style="background-image:url('${zImg(zPics(z)[0])}')"></span><span><b>ดูรูปการจัดวาง</b><br><span class="muted small">Planogram ${zPics(z).length} รูป · ปัดดูได้</span></span></button>`:`<div class="muted small zdesc">${esc(z.d)}</div>`}
+      ${body}
       ${mine.map(n=>`<div class="znote">${ZREASON[n.reason][0]} ${esc(ZREASON[n.reason][1])}${n.text?' · '+esc(n.text):''}${n.ack?' <b class="g">· หัวหน้ารับทราบแล้ว</b>':''} <button class="zlink zdel" data-nid="${n.nid}">ลบ</button></div>`).join('')}
       <button class="zlink zrep">มีปัญหา? แจ้งหัวหน้า</button>
-      ${chk?`<div class="zres" style="--gc:${zGc(zGrade(chk.score))}">ผลตรวจล่าสุด <b>${zGrade(chk.score)} · ${chk.score}</b>${chk.memo?`<br><span class="muted small">${esc(chk.memo)}</span>`:''}</div>`:''}
     </section>`; }
   return h; }
+/* who shares this table today: both shifts' owners (me marked) + last night's closer for the morning hand-over */
+function zMates(today,z,me){ const a=zAssign(today)[z.id]||{m:[],e:[]}, prev=(zAssign(zDay(today,-1))[z.id]||{e:[]}).e;
+  const nm=id=>id===me?'<b>คุณ</b>':esc(zName(id));
+  const rows=[];
+  if(z.t!=='bo') rows.push(['☀️ กะเช้า',a.m]);
+  rows.push(['🌙 กะบ่าย',a.e]);
+  return `<div class="zmates"><div class="muted small">👥 คนดูแลโต๊ะนี้วันนี้</div>${rows.map(([l,ids])=>`<div class="zmr"><span>${l}</span><span>${ids.length?ids.map(nm).join(' · '):'<span class="muted">ยังไม่มีคน</span>'}</span></div>`).join('')}
+    ${z.t!=='bo'&&prev.length?`<div class="zmr zmp"><span>🌅 ปิดร้านเมื่อวาน</span><span>${prev.map(nm).join(' · ')}</span></div>`:''}</div>`; }
 function zBindStaff(today){
-  document.querySelectorAll('.zcard[data-z]').forEach(c=>{ const z=c.dataset.z, sh=c.dataset.sh;
-    const b=c.querySelector('.zbtn'); if(b) b.onclick=()=>zPost('zone/mark',{date:today,zone:z,sh},'บันทึกแล้ว ขอบคุณครับ 🙌',b);
-    const u=c.querySelector('.zundo'); if(u) u.onclick=()=>zPost('zone/mark',{date:today,zone:z,sh,undo:true},'ยกเลิกแล้ว',u);
+  document.querySelectorAll('.zcard[data-z]').forEach(c=>{ const z=c.dataset.z;
+    c.querySelectorAll('.zbtn').forEach(b=>b.onclick=()=>zPost('zone/mark',{date:today,zone:z,sh:b.dataset.sh},b.dataset.sh==='x'?'ปิดโซนแล้ว ขอบคุณครับ 🌙':'บันทึกแล้ว ขอบคุณครับ 🙌',b));
+    c.querySelectorAll('.zundo').forEach(u=>u.onclick=()=>zPost('zone/mark',{date:today,zone:z,sh:u.dataset.sh,undo:true},'ยกเลิกแล้ว',u));
+    const ok=c.querySelector('.zh-ok'); if(ok) ok.onclick=()=>zPost('zone/hand',{date:today,zone:z,ok:true},'รับโซนต่อแล้ว',ok);
+    const bad=c.querySelector('.zh-bad'); if(bad) bad.onclick=()=>zReport(today,z,'hand');
     c.querySelector('.zrep').onclick=()=>zReport(today,z);
     c.querySelectorAll('.zdel').forEach(x=>x.onclick=()=>zPost('zone/note/del',{date:today,zone:z,nid:x.dataset.nid},'ลบแล้ว',x));
-    const pg=c.querySelector('.zpg'); if(pg) pg.onclick=()=>zViewer(pg.dataset.img.split(','));
+    const pg=c.querySelector('.zpg'); if(pg) pg.onclick=()=>zViewer(pg.dataset.img.split(','),0);
   }); }
 async function zPost(path,body,msg,btn){
   if(ZS.busy) return; ZS.busy=true; if(btn) btn.disabled=true;
@@ -1211,35 +1258,46 @@ async function zPost(path,body,msg,btn){
   catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); if(e.status===401&&!isMgrRole()) staffLogout(true); }
   ZS.busy=false; renderZone(); }
 
-function zViewer(imgs){
-  let i=0; const s=document.createElement('div'); s.className='zview';
-  const draw=()=>{ s.innerHTML=`<div class="zvbar"><span>${i+1} / ${imgs.length}</span><button class="zvx" aria-label="ปิด">✕</button></div>
-    <div class="zvimg"><img src="${zImg(imgs[i])}" alt="Planogram"></div>
-    ${imgs.length>1?`<div class="zvnav"><button data-d="-1">‹ ก่อนหน้า</button><button data-d="1">ถัดไป ›</button></div>`:''}`;
-    s.querySelector('.zvx').onclick=()=>s.remove();
-    s.querySelector('img').onclick=e=>e.currentTarget.classList.toggle('zz');
-    s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ i=(i+ +b.dataset.d+imgs.length)%imgs.length; draw(); }); };
-  draw(); document.body.appendChild(s); }
+function zViewer(imgs,start){
+  start=Math.max(0,Math.min(imgs.length-1,start||0)); let cur=start;
+  const s=document.createElement('div'); s.className='zview';
+  s.innerHTML=`<div class="zvbar"><span class="zvc"></span><span class="zvh">ปัดซ้าย–ขวาเพื่อดูรูปถัดไป · แตะรูปเพื่อขยาย</span><button class="zvx" aria-label="ปิด">✕</button></div>
+    <div class="zvtrack">${imgs.map(n=>`<div class="zvs"><img src="${zImg(n)}" alt="Planogram" loading="lazy" decoding="async"></div>`).join('')}</div>
+    ${imgs.length>1?`<div class="zvnav"><button data-d="-1" aria-label="ก่อนหน้า">‹</button><div class="zvth">${imgs.map((n,i)=>`<button data-i="${i}" style="background-image:url('${zImg(n)}')"></button>`).join('')}</div><button data-d="1" aria-label="ถัดไป">›</button></div>`:''}`;
+  document.body.appendChild(s);
+  const tr=s.querySelector('.zvtrack'), th=[...s.querySelectorAll('.zvth button')];
+  const mark=i=>{ cur=i; s.querySelector('.zvc').textContent=(i+1)+' / '+imgs.length; th.forEach((b,k)=>b.classList.toggle('on',k===i)); if(th[i]) th[i].scrollIntoView({block:'nearest',inline:'center'}); };
+  const go=(i,sm)=>{ i=(i+imgs.length)%imgs.length; tr.scrollTo({left:i*tr.clientWidth,behavior:sm===false?'auto':'smooth'}); mark(i); };
+  let t=null; tr.onscroll=()=>{ clearTimeout(t); t=setTimeout(()=>{ const i=Math.round(tr.scrollLeft/tr.clientWidth); if(i!==cur) mark(i); },60); };
+  s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go(cur+ +b.dataset.d));
+  th.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  s.querySelectorAll('.zvs img').forEach(im=>im.onclick=()=>{ const z=im.classList.toggle('zz'); im.parentElement.classList.toggle('zzp',z); });
+  const key=e=>{ if(e.key==='ArrowRight') go(cur+1); else if(e.key==='ArrowLeft') go(cur-1); else if(e.key==='Escape') close(); };
+  const close=()=>{ removeEventListener('keydown',key); s.remove(); };
+  addEventListener('keydown',key); s.querySelector('.zvx').onclick=close;
+  requestAnimationFrame(()=>go(start,false)); }
 
 /* note sheet: tap a reason, optional words and photo */
-function zReport(date,z){
-  let reason=null, file=null; const s=document.createElement('div'); s.className='scrim on zsheetwrap';
-  s.innerHTML=`<div class="modal zsheet"><div class="zn" style="font-size:19px">แจ้งหัวหน้า · ${esc(ZBY[z].n)}</div>
-    <div class="zreasons">${Object.entries(ZREASON).map(([k,[i,l]])=>`<button data-r="${k}"><span>${i}</span>${l}</button>`).join('')}</div>
-    <textarea id="zTxt" rows="2" maxlength="300" placeholder="พิมพ์เพิ่มได้ (ไม่บังคับ) เช่น เคส iPhone 17 สีดำหมด"></textarea>
-    <label class="zphoto"><input type="file" accept="image/*" capture="environment" id="zFile" hidden><span id="zFileL">📷 แนบรูป (ไม่บังคับ)</span></label>
-    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" id="zCancel" style="flex:1;justify-content:center">ยกเลิก</button><button class="btn primary" id="zSend" style="flex:2;justify-content:center" disabled>ส่ง</button></div></div>`;
+function zReport(date,z,mode){
+  const hand=mode==='hand'; let reason=hand?'hand':null, file=null; const s=document.createElement('div'); s.className='scrim on zsheetwrap';
+  s.innerHTML=`<div class="modal zsheet"><div class="zn" style="font-size:19px">${hand?'โซนจากเมื่อวานไม่เรียบร้อย':'แจ้งหัวหน้า'} · ${esc(ZBY[z].n)}</div>
+    ${hand?'<div class="muted small">บอกสั้นๆ ว่าเจออะไร แล้วถ่ายรูปไว้ หัวหน้าจะดูแล้วตัดสินเอง</div>':`<div class="zreasons">${Object.entries(ZREASON).map(([k,[i,l]])=>`<button data-r="${k}"><span>${i}</span>${l}</button>`).join('')}</div>`}
+    <textarea id="zTxt" rows="2" maxlength="300" placeholder="${hand?'เช่น เครื่องไม่ได้ชาร์จ แบตเหลือ 20% · มีกล่องวางทิ้งไว้':'พิมพ์เพิ่มได้ (ไม่บังคับ) เช่น เคส iPhone 17 สีดำหมด'}"></textarea>
+    <label class="zphoto"><input type="file" accept="image/*" capture="environment" id="zFile" hidden><span id="zFileL">📷 แนบรูป${hand?' (แนะนำ)':' (ไม่บังคับ)'}</span></label>
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" id="zCancel" style="flex:1;justify-content:center">ยกเลิก</button><button class="btn primary" id="zSend" style="flex:2;justify-content:center" ${hand?'':'disabled'}>ส่ง</button></div></div>`;
   document.body.appendChild(s);
   s.onclick=e=>{ if(e.target===s) s.remove(); };
   s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ reason=b.dataset.r; s.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b)); s.querySelector('#zSend').disabled=false; });
-  s.querySelector('#zFile').onchange=e=>{ file=e.target.files[0]||null; s.querySelector('#zFileL').textContent=file?'📷 แนบรูปแล้ว · แตะเพื่อเปลี่ยน':'📷 แนบรูป (ไม่บังคับ)'; };
+  s.querySelector('#zFile').onchange=e=>{ file=e.target.files[0]||null; s.querySelector('#zFileL').textContent=file?'📷 แนบรูปแล้ว · แตะเพื่อเปลี่ยน':'📷 แนบรูป'; };
   s.querySelector('#zCancel').onclick=()=>s.remove();
   s.querySelector('#zSend').onclick=async e=>{ const btn=e.currentTarget; btn.disabled=true; btn.textContent='กำลังส่ง…';
     try{ let pid=null;
       if(file){ const blob=await zShrink(file); const h={'content-type':'image/jpeg'};
         if(adminKey) h['x-admin-key']=adminKey; else if(mgrKey) h['x-manager-key']=mgrKey; else if(staffAuth){ h['x-staff-id']=staffAuth.id; h['x-staff-pin']=staffAuth.pin; }
         const r=await fetch('/api/zone/photo',{method:'POST',headers:h,body:blob}); const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||'อัปโหลดรูปไม่สำเร็จ'); pid=d.pid; }
-      s.remove(); await zPost('zone/note',{date,zone:z,reason,text:s.querySelector('#zTxt').value.trim(),pid},'ส่งถึงหัวหน้าแล้ว'); }
+      const text=s.querySelector('#zTxt').value.trim(); s.remove();
+      if(hand) await zPost('zone/hand',{date,zone:z,ok:false,text,pid},'ส่งถึงหัวหน้าแล้ว');
+      else await zPost('zone/note',{date,zone:z,reason,text,pid},'ส่งถึงหัวหน้าแล้ว'); }
     catch(err){ toast(err.message); btn.disabled=false; btn.textContent='ส่ง'; } };
 }
 function zShrink(f,mx){ mx=mx||1280; return new Promise((ok,no)=>{ const u=URL.createObjectURL(f), im=new Image();
@@ -1248,26 +1306,33 @@ function zShrink(f,mx){ mx=mx||1280; return new Promise((ok,no)=>{ const u=URL.c
   im.onerror=()=>no(new Error('อ่านรูปไม่ได้')); im.src=u; }); }
 
 /* ---------- manager ---------- */
-function zStatus(date,z){ const o=zOwners(date,z), r=zRec(date)[z]||{};
-  if(r.chk) return {k:'chk',g:zGrade(r.chk.score),c:zGc(zGrade(r.chk.score)),o,r};
-  if(o.mk) return {k:'rdy',c:'var(--s1-soft)',o,r};
-  if(!o.m.length&&!o.e.length) return {k:'none',c:'var(--bad-soft)',o,r};
-  return {k:'wait',c:null,o,r}; }
+function zStatus(date,z,rd){ const Z=ZBY[z], o=zOwners(date,z), r=o.r, own=rd===1?o.m:o.e, mk=rd===1?r.m:r.e, chk=rd===1?r.c1:r.c2;
+  if(rd===1&&!zHas1(Z)) return {k:'na',c:null,o,r,own,mk,chk};
+  if(chk) return {k:'chk',g:zGrade(chk.score),c:zGc(zGrade(chk.score)),o,r,own,mk,chk};
+  if(mk) return {k:'rdy',c:'var(--s1-soft)',o,r,own,mk,chk};
+  if(!own.length) return {k:'none',c:'var(--bad-soft)',o,r,own,mk,chk};
+  return {k:'wait',c:null,o,r,own,mk,chk}; }
 function zMgrPage(date){
-  const today=bkkToday(), S=Object.fromEntries(ZONES.map(z=>[z.id,zStatus(date,z.id)]));
-  const n={rdy:0,chk:0,none:0,notes:0}; for(const z of ZONES){ const s=S[z.id]; if(s.o.mk||s.k==='chk') n.rdy++; if(s.k==='chk') n.chk++; if(s.k==='none') n.none++; n.notes+=((s.r.notes||[]).filter(x=>!x.ack)).length; }
+  const today=bkkToday(); if(!ZS.rd) ZS.rd=new Date(Date.now()+7*3600e3).getUTCHours()<16?1:2; const rd=ZS.rd;
+  const S=Object.fromEntries(ZONES.map(z=>[z.id,zStatus(date,z.id,rd)])), L=ZONES.filter(z=>S[z.id].k!=='na');
+  const n={rdy:0,chk:0,none:0,notes:0,hand:0,closed:0};
+  for(const z of ZONES){ const s=S[z.id]; if(s.k==='na') continue; if(s.mk||s.k==='chk') n.rdy++; if(s.k==='chk') n.chk++; if(s.k==='none') n.none++; }
+  for(const z of ZONES){ const r=zRec(date)[z.id]||{}; n.notes+=(r.notes||[]).filter(x=>!x.ack).length; if(r.h&&!r.h.ok&&r.h.cf==null) n.hand++; if(r.x) n.closed++; }
   const hasRoster=Object.keys(ZS.sc[date.slice(0,7)]||{}).length>0;
   let h=`<section class="card sec zmgr">
-    <div class="sechead"><div><h2>🧽 ดูแลโซน · ${zDlong(date)}</h2><div class="hint">กะเช้ากดพร้อมตรวจ → หัวหน้าแตะโซนบนแผนผังเพื่อตรวจ · ผลตรวจนับให้ทั้งกะเช้าวันนี้และกะปิดร้านเมื่อวาน</div></div>
+    <div class="sechead"><div><h2>🧽 ดูแลโซน · ${zDlong(date)}</h2><div class="hint">วันละ 2 รอบ · รอบเที่ยงตรวจงานกะเช้า · รอบ 20:00 ตรวจงานกะบ่าย · หลังปิดร้านกะบ่ายคนเดิมปิดโซน เช้ากะเช้ากดรับโซนต่อ</div></div>
     <div class="zdaynav"><button class="btn sm" data-dd="-1">‹</button><button class="btn sm" data-dd="0" ${date===today?'disabled':''}>วันนี้</button><button class="btn sm" data-dd="1" ${date>=today?'disabled':''}>›</button></div></div>
     ${hasRoster?'':`<div class="watch" style="margin:8px 0">ยังไม่มีตารางกะของเดือนนี้ ระบบจึงยังจัดโซนให้ไม่ได้ · ซิงก์ตารางกะที่หลังบ้านก่อน หรือเลือกคนเองในแท็บ "จัดคน"</div>`}
-    <div class="zkpi"><div><b>${n.rdy}/${ZONES.length}</b><span>พร้อมตรวจ</span></div><div><b>${n.chk}/${ZONES.length}</b><span>ตรวจแล้ว</span></div><div class="${n.notes?'w':''}"><b>${n.notes}</b><span>หมายเหตุใหม่</span></div>${n.none?`<div class="b"><b>${n.none}</b><span>โซนไม่มีคน</span></div>`:''}</div>
-    <div class="chips zt2">${[['map','🗺️ แผนผัง'],['notes','📝 หมายเหตุ'],['score','🏅 คะแนนเดือนนี้'],['set','⚙️ จัดคน'],['pg','🖼️ Planogram']].map(([k,l])=>`<button data-zt="${k}" class="${ZS.tab===k?'on':''}">${l}</button>`).join('')}</div>`;
+    <div class="zround">${[[1,'☀️ ตรวจรอบเที่ยง','งานกะเช้า: แบต · Wi-Fi · Pencil · Apple ฮุกละ 2'],[2,'🌙 ตรวจรอบ 20:00','งานกะบ่าย: สะอาด · เติมของ · Planogram · สาย']].map(([k,l,s])=>`<button data-rd="${k}" class="${rd===k?'on':''}"><b>${l}</b><small>${s}</small></button>`).join('')}</div>
+    <div class="zkpi"><div><b>${n.rdy}/${L.length}</b><span>พร้อมตรวจ</span></div><div><b>${n.chk}/${L.length}</b><span>ตรวจแล้ว</span></div>${rd===2?`<div><b>${n.closed}/${ZONES.length}</b><span>ปิดโซนแล้ว</span></div>`:''}<div class="${n.notes+n.hand?'w':''}"><b>${n.notes+n.hand}</b><span>หมายเหตุใหม่${n.hand?` · รับโซนมีปัญหา ${n.hand}`:''}</span></div>${n.none?`<div class="b"><b>${n.none}</b><span>โซนไม่มีคน</span></div>`:''}</div>
+    <div class="chips zt2">${[['map','🗺️ แผนผัง'],['notes','📝 หมายเหตุ'],['score','🏅 แต้มเดือนนี้'],['set','⚙️ จัดคน'],['pg','🖼️ Planogram']].map(([k,l])=>`<button data-zt="${k}" class="${ZS.tab===k?'on':''}">${l}</button>`).join('')}</div>`;
   if(ZS.tab==='map'){
-    h+=`<div class="zmwrap">${zMapSvg({st:Object.fromEntries(ZONES.map(z=>[z.id,S[z.id].c])),lbl:true})}</div>
-      <div class="zleg"><span><i style="background:var(--surface-2)"></i>รอจัด</span><span><i style="background:var(--s1-soft);border-color:var(--s1)"></i>พร้อมตรวจ</span><span><i style="background:var(--good)"></i>A</span><span><i style="background:var(--s1)"></i>B</span><span><i style="background:var(--warn)"></i>C</span><span><i style="background:var(--bad)"></i>D</span></div>
-      <div class="zlist">${ZONES.map(z=>{ const s=S[z.id]; const who=[...new Set([...s.o.m,...s.o.e])].map(zName).join(', ')||'<span class="bad">ไม่มีคน</span>';
-        return `<button class="zrow" data-z="${z.id}"><span class="zsw" style="background:${s.c||'var(--surface-2)'}"></span><span class="zrn"><b>${esc(z.n)}</b><small>${who}</small></span><span class="zrs">${s.k==='chk'?`<b style="color:${s.c}">${s.g} · ${s.r.chk.score}</b>`:s.o.mk?'พร้อมตรวจ':'รอจัด'}${(s.r.notes||[]).length?` <span class="chip w">📝${s.r.notes.length}</span>`:''}</span></button>`; }).join('')}</div>`;
+    h+=`<div class="zmwrap">${zMapSvg({st:Object.fromEntries(ZONES.map(z=>[z.id,S[z.id].k==='na'?'var(--line)':S[z.id].c])),lbl:true})}</div>
+      <div class="zleg"><span><i style="background:var(--surface-2)"></i>รอจัด</span><span><i style="background:var(--s1-soft);border-color:var(--s1)"></i>พร้อมตรวจ</span><span><i style="background:var(--good)"></i>A</span><span><i style="background:var(--s1)"></i>B</span><span><i style="background:var(--warn)"></i>C</span><span><i style="background:var(--bad)"></i>D</span>${rd===1?'<span><i style="background:var(--line)"></i>ไม่มีรอบนี้</span>':''}</div>
+      <div class="zlist">${ZONES.map(z=>{ const s=S[z.id], r=s.r; if(s.k==='na') return '';
+        const who=s.own.map(zName).join(', ')||'<span class="bad">ไม่มีคน</span>';
+        const extra=[rd===1&&r.h?(r.h.ok?'<span class="chip g">รับโซน ✓</span>':'<span class="chip b">รับโซน ✗</span>'):'',rd===2&&r.x?'<span class="chip g">ปิดแล้ว</span>':'',(r.notes||[]).length?`<span class="chip w">📝${r.notes.length}</span>`:''].join(' ');
+        return `<button class="zrow" data-z="${z.id}"><span class="zsw" style="background:${s.c||'var(--surface-2)'}"></span><span class="zrn"><b>${esc(z.n)}</b><small>${who}</small></span><span class="zrs">${s.k==='chk'?`<b style="color:${s.c}">${s.g} · ${s.chk.score}</b>`:s.mk?'พร้อมตรวจ':'รอจัด'} ${extra}</span></button>`; }).join('')}</div>`;
   } else if(ZS.tab==='notes') h+=zNotesTab(date);
   else if(ZS.tab==='score') h+=zScoreTab(date);
   else if(ZS.tab==='pg') h+=zPgTab();
@@ -1277,9 +1342,11 @@ function zMgrPage(date){
 function zBindMgr(date){
   document.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{ const d=+b.dataset.dd; ZS.date=d?zDay(ZS.date,d):bkkToday(); renderZone(); });
   document.querySelectorAll('[data-zt]').forEach(b=>b.onclick=()=>{ ZS.tab=b.dataset.zt; renderZone(); });
-  document.querySelectorAll('.zmap .zclk, .zrow').forEach(e=>e.onclick=()=>zInspect(date,e.dataset.z));
+  document.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{ ZS.rd=+b.dataset.rd; renderZone(); });
+  document.querySelectorAll('.zmap .zclk, .zrow').forEach(e=>e.onclick=()=>{ const Z=ZBY[e.dataset.z]; if(ZS.rd===1&&!zHas1(Z)){ toast(Z.n+' ตรวจเฉพาะรอบ 20:00'); return; } zInspect(date,e.dataset.z,ZS.rd); });
   document.querySelectorAll('[data-ack]').forEach(b=>b.onclick=()=>{ const [d,z,nid,v]=b.dataset.ack.split('|'); zPost('zone/note/ack',{date:d,zone:z,nid,ack:v==='1'},v==='1'?'รับทราบแล้ว':'ยกเลิกรับทราบ'); });
-  document.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>{ const s=document.createElement('div'); s.className='zview'; s.innerHTML=`<div class="zvbar"><span>รูปจากพนักงาน</span><button class="zvx">✕</button></div><div class="zvimg"><img src="/api/zone/photo?pid=${b.dataset.photo}"></div>`; s.querySelector('.zvx').onclick=()=>s.remove(); document.body.appendChild(s); });
+  document.querySelectorAll('[data-hcf]').forEach(b=>b.onclick=()=>{ const [d,z,v]=b.dataset.hcf.split('|'); zPost('zone/hand/cf',{date:d,zone:z,cf:v==='1'},v==='1'?'ยืนยันแล้ว · หักแต้มคนปิดโซน 5':'บันทึกแล้ว · ไม่หักแต้ม'); });
+  document.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>zViewer(['/api/zone/photo?pid='+b.dataset.photo],0));
   if(ZS.tab==='set') zBindSet(date);
   if(ZS.tab==='pg') zBindPg();
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{ const [id,type,pts]=b.dataset.act.split('|'), ym=date.slice(0,7);
@@ -1289,86 +1356,89 @@ function zBindMgr(date){
       await zCfgPost(ym,{act:{ym,id,type}},'บันทึกลงแฟ้มประวัติแล้ว'); loadProfiles&&loadProfiles(true); }
     catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); } });
 }
-
-function zInspect(date,z){
-  const Z=ZBY[z], s=zStatus(date,z), o=s.o, rule=ZRULE[Z.k], old=s.r.chk;
-  const f={...((old&&old.f)||{})}; const own=[...new Set([...o.m,...o.e])];
-  const missed=()=>[...o.m.filter(()=>!o.mk),...o.e.filter(()=>!o.ek)];
+function zInspect(date,z,rd){
+  const Z=ZBY[z], s=zStatus(date,z,rd), r=s.r, rule=zRule(Z,rd), old=s.chk;
+  const f={...((old&&old.f)||{})}; const own=s.own, mk=s.mk;
   const w=document.createElement('div'); w.className='scrim on'; document.body.appendChild(w);
-  const draw=()=>{ const sc=zScore(Z.k,f), g=zGrade(sc), ms=missed();
+  const draw=()=>{ const sc=zScore(rule,f), g=zGrade(sc), ms=mk?[]:own;
     w.innerHTML=`<div class="modal zins">
-      <div class="zinsh"><div><div class="muted small">ตรวจโซน · ${zDlong(date)}</div><div class="zn" style="font-size:21px">${esc(Z.n)}</div><div class="muted small">${esc(Z.d)}</div></div><button class="btn sm" id="ziX">✕</button></div>
+      <div class="zinsh"><div><div class="muted small">${rd===1?'☀️ ตรวจรอบเที่ยง · งานกะเช้า':'🌙 ตรวจรอบ 20:00 · งานกะบ่าย'} · ${zDlong(date)}</div><div class="zn" style="font-size:21px">${esc(Z.n)}</div><div class="muted small">${esc(Z.d)}</div></div><button class="btn sm" id="ziX">✕</button></div>
       <div class="zown">
-        <div><span class="muted small">☀️ กะเช้าวันนี้</span><b>${o.m.map(zName).join(', ')||'–'}</b>${o.mk?`<span class="chip g">✓ กดพร้อม ${zHm(o.mk.at)}</span>`:o.m.length?'<span class="chip b">ยังไม่กด</span>':''}</div>
-        <div><span class="muted small">🌙 กะปิดร้านเมื่อวาน</span><b>${o.e.map(zName).join(', ')||'–'}</b>${o.ek?`<span class="chip g">✓ กดเตรียม ${zHm(o.ek.at)}</span>`:o.e.length?'<span class="chip b">ยังไม่กด</span>':''}</div></div>
-      ${(s.r.notes||[]).length?`<div class="zinotes">${s.r.notes.map(n=>`<div>${ZREASON[n.reason][0]} <b>${esc(ZREASON[n.reason][1])}</b>${n.text?' · '+esc(n.text):''} <span class="muted small">— ${esc(n.name)} ${zHm(n.at)}</span>${n.ack?' <span class="chip g">รับทราบแล้ว · ไม่หักข้อนี้</span>':''}</div>`).join('')}</div>`:''}
-      ${zPics(Z).length?`<div class="zithumbs">${zPics(Z).map(n=>`<button data-vi="${n}" style="background-image:url('${zImg(n)}')"></button>`).join('')}</div>`:''}
-      <div class="zsteps">${rule.map(r=>{ const v=zCnt(r,f), off=Math.min(r.max,v*r.st);
-        const ctr=k=>`<span class="zsc"><button data-k="${k}" data-v="-1">−</button><b>${+f[k]||0}</b><button data-k="${k}" data-v="1">+</button></span>`;
-        if(r.sub) return `<div class="zstep zgrp"><div class="zgh"><span class="zsi">${r.i}</span><span class="zsl">${r.l}<small>หัก ${r.st} ต่อ${r.u} · สูงสุด ${r.max}</small></span><span class="zso ${off?'bad':''}">${off?'−'+off:'✓'}</span></div>
-          ${r.sub.map(x=>`<div class="zsub"><span>${x.i} ${x.l}</span>${ctr(x.k)}</div>`).join('')}</div>`;
-        return `<div class="zstep"><span class="zsi">${r.i}</span><span class="zsl">${r.l}<small>หัก ${r.st} ต่อ${r.u} · สูงสุด ${r.max}</small></span>
-          ${ctr(r.k)}<span class="zso ${off?'bad':''}">${off?'−'+off:'✓'}</span></div>`; }).join('')}</div>
-      ${ms.length?`<div class="muted small zmiss">ไม่ได้กดปุ่มตามเวลา: ${ms.map(zName).join(', ')} · หักแต้มโซนเฉพาะคนนั้นคนละ ${ZMISS}</div>`:''}
+        <div><span class="muted small">เจ้าของรอบนี้</span><b>${own.map(zName).join(', ')||'–'}</b>${mk?`<span class="chip g">✓ กดพร้อมตรวจ ${zHm(mk.at)}</span>`:own.length?'<span class="chip b">ยังไม่กด</span>':''}</div>
+        ${rd===1?`<div><span class="muted small">รับโซนจากกะปิดร้านเมื่อวาน (${s.o.prev.map(zName).join(', ')||'–'})</span>${r.h?(r.h.ok?'<span class="chip g">✓ เรียบร้อย</span>':`<span class="chip b">✗ มีปัญหา</span><span class="small">${esc(r.h.text||'')}</span>`):'<span class="chip">ยังไม่กด</span>'}</div>`
+          :`<div><span class="muted small">ปิดโซนหลังร้านปิด</span>${r.x?`<span class="chip g">✓ ปิดแล้ว ${zHm(r.x.at)}</span>`:'<span class="chip">ยังไม่ปิด</span>'}</div>`}</div>
+      ${(r.notes||[]).length?`<div class="zinotes">${r.notes.map(n=>`<div>${ZREASON[n.reason][0]} <b>${esc(ZREASON[n.reason][1])}</b>${n.text?' · '+esc(n.text):''} <span class="muted small">— ${esc(n.name)} ${zHm(n.at)}</span>${n.ack?' <span class="chip g">รับทราบแล้ว · ไม่หักข้อนี้</span>':''}</div>`).join('')}</div>`:''}
+      ${zPics(Z).length?`<div class="zithumbs">${zPics(Z).slice(0,4).map(n=>`<button data-vi="${n}" style="background-image:url('${zImg(n)}')"></button>`).join('')}${zPics(Z).length>4?`<button data-vi="${zPics(Z)[4]}" class="zmore">+${zPics(Z).length-4}</button>`:''}</div>`:''}
+      <div class="zsteps">${rule.map(x=>{ const v=+f[x.k]||0, off=Math.min(x.max,v*x.st);
+        return `<div class="zstep"><span class="zsi">${x.i}</span><span class="zsl">${x.l}<small>หัก ${x.st} ต่อ${x.u} · สูงสุด ${x.max}</small></span>
+          <span class="zsc"><button data-k="${x.k}" data-v="-1">−</button><b>${v}</b><button data-k="${x.k}" data-v="1">+</button></span><span class="zso ${off?'bad':''}">${off?'−'+off:'✓'}</span></div>`; }).join('')}</div>
+      ${ms.length?`<div class="muted small zmiss">ไม่ได้กดพร้อมตรวจ: ${ms.map(zName).join(', ')} · หักแต้มโซนคนละ ${ZMISS}</div>`:''}
       <div class="zsum" style="--gc:${zGc(g)}"><div><span class="zgr">${g}</span></div><div><b>${sc}</b><span class="muted small"> / 100</span></div></div>
       <input id="ziMemo" class="zmemo" maxlength="300" placeholder="ข้อความถึงเจ้าของโซน (ไม่บังคับ)" value="${esc((old&&old.memo)||'')}">
       <div style="display:flex;gap:8px;margin-top:10px">${old?'<button class="btn" id="ziDel">ลบผลตรวจ</button>':''}<button class="btn primary" id="ziSave" style="flex:1;justify-content:center">บันทึกผลตรวจ</button></div>
-      ${g==='D'?'<div class="muted small" style="margin-top:6px">เกรด D: ให้เจ้าของโซนแก้ทันที แล้วตรวจซ้ำวันนี้ (บันทึกทับได้)</div>':''}
+      ${g==='D'?'<div class="muted small" style="margin-top:6px">เกรด D: ให้เจ้าของโซนแก้ทันที แล้วตรวจซ้ำ (บันทึกทับได้)</div>':''}
     </div>`;
     w.querySelector('#ziX').onclick=()=>w.remove();
     w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ f[b.dataset.k]=Math.max(0,Math.min(20,(+f[b.dataset.k]||0)+ +b.dataset.v)); draw(); });
-    w.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{ const P=zPics(Z), i=P.indexOf(b.dataset.vi); zViewer(P.slice(i).concat(P.slice(0,i))); });
-    const del=w.querySelector('#ziDel'); if(del) del.onclick=async()=>{ w.remove(); await zPost('zone/check',{date,zone:z,del:true},'ลบผลตรวจแล้ว'); };
+    w.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{ const P=zPics(Z); zViewer(P,P.indexOf(b.dataset.vi)); });
+    const del=w.querySelector('#ziDel'); if(del) del.onclick=async()=>{ w.remove(); await zPost('zone/check',{date,zone:z,round:rd,del:true},'ลบผลตรวจแล้ว'); };
     w.querySelector('#ziSave').onclick=async()=>{ const memo=w.querySelector('#ziMemo').value.trim(); w.remove();
-      await zPost('zone/check',{date,zone:z,f,score:sc,own:{m:o.m,e:o.e},miss:ms,memo},'บันทึกผลตรวจแล้ว · '+g+' '+sc); };
+      await zPost('zone/check',{date,zone:z,round:rd,f,score:sc,own,miss:ms,memo},'บันทึกผลตรวจแล้ว · '+g+' '+sc); };
   };
   w.onclick=e=>{ if(e.target===w) w.remove(); };
   draw(); }
 
 function zNotesTab(date){
-  const ym=date.slice(0,7), days=((ZS.data[ym]||{}).days)||{}, L=[];
-  for(const [d,zs] of Object.entries(days)) for(const [z,r] of Object.entries(zs||{})) for(const n of (r.notes||[])) L.push({d,z,n});
-  L.sort((a,b)=>(!!a.n.ack-!!b.n.ack)||b.n.at-a.n.at);
-  if(!L.length) return '<div class="empty" style="padding:18px 0">ยังไม่มีหมายเหตุจากพนักงานในเดือนนี้</div>';
+  const ym=date.slice(0,7), days=((ZS.data[ym]||{}).days)||{}, L=[], H=[];
+  for(const [d,zs] of Object.entries(days)) for(const [z,r] of Object.entries(zs||{})){ for(const n of (r.notes||[])) L.push({d,z,n}); if(r.h&&!r.h.ok) H.push({d,z,h:r.h}); }
+  L.sort((a,b)=>(!!a.n.ack-!!b.n.ack)||b.n.at-a.n.at); H.sort((a,b)=>((a.h.cf!=null)-(b.h.cf!=null))||b.h.at-a.h.at);
+  if(!L.length&&!H.length) return '<div class="empty" style="padding:18px 0">ยังไม่มีหมายเหตุจากพนักงานในเดือนนี้</div>';
   const oos=L.filter(x=>x.n.reason==='oos'&&!x.n.ack);
-  return `${oos.length?`<div class="zoos"><b>📦 สินค้าหมดที่ยังไม่ได้รับทราบ (${oos.length})</b>${oos.map(x=>`<div>${esc(ZBY[x.z]?ZBY[x.z].s:x.z)} · ${esc(x.n.text||'ไม่ได้ระบุรุ่น')}</div>`).join('')}</div>`:''}
-    <div class="znlist">${L.map(({d,z,n})=>`<div class="znl ${n.ack?'ack':''}"><div>${ZREASON[n.reason][0]} <b>${esc(ZREASON[n.reason][1])}</b> · ${esc(ZBY[z]?ZBY[z].n:z)}${n.text?`<div>${esc(n.text)}</div>`:''}
+  return `${H.length?`<h3 class="zh3">🌅 รับโซนตอนเช้าแล้วเจอปัญหา</h3><div class="znlist">${H.map(({d,z,h})=>{ const cl=(zAssign(zDay(d,-1))[z]||{e:[]}).e.map(zName).join(', ')||'–';
+      return `<div class="znl ${h.cf!=null?'ack':''}"><div><b>${esc(ZBY[z]?ZBY[z].n:z)}</b> · ${esc(h.text||'ไม่ได้พิมพ์รายละเอียด')}<div class="muted small">แจ้งโดย ${esc(h.name)} · ${zDlong(d)} ${zHm(h.at)} · คนปิดโซนเมื่อวาน: ${esc(cl)}${h.cf===true?' · หักแต้มแล้ว':h.cf===false?' · ไม่หัก':''}</div></div>
+      <div class="znb">${h.pid?`<button class="btn sm" data-photo="${h.pid}">📷 รูป</button>`:''}${h.cf==null?`<button class="btn sm" data-hcf="${d}|${z}|0">ไม่หัก</button><button class="btn sm primary" data-hcf="${d}|${z}|1">ยืนยัน หัก 5</button>`:`<button class="btn sm" data-hcf="${d}|${z}|${h.cf?0:1}">เปลี่ยน</button>`}</div></div>`; }).join('')}</div>`:''}
+    ${oos.length?`<div class="zoos"><b>📦 สินค้าหมดที่ยังไม่ได้รับทราบ (${oos.length})</b>${oos.map(x=>`<div>${esc(ZBY[x.z]?ZBY[x.z].s:x.z)} · ${esc(x.n.text||'ไม่ได้ระบุรุ่น')}</div>`).join('')}</div>`:''}
+    ${L.length?`<h3 class="zh3">📝 หมายเหตุจากพนักงาน</h3>`:''}<div class="znlist">${L.map(({d,z,n})=>`<div class="znl ${n.ack?'ack':''}"><div>${ZREASON[n.reason][0]} <b>${esc(ZREASON[n.reason][1])}</b> · ${esc(ZBY[z]?ZBY[z].n:z)}${n.text?`<div>${esc(n.text)}</div>`:''}
       <div class="muted small">${esc(n.name)} · ${zDlong(d)} ${zHm(n.at)}${n.ack?' · รับทราบโดย '+esc(n.ack.by):''}</div></div>
       <div class="znb">${n.pid?`<button class="btn sm" data-photo="${n.pid}">📷 รูป</button>`:''}<button class="btn sm ${n.ack?'':'primary'}" data-ack="${d}|${z}|${n.nid}|${n.ack?0:1}">${n.ack?'ยกเลิก':'รับทราบ'}</button></div></div>`).join('')}</div>`; }
-
 const zBankC=v=>v>=100?'var(--good)':v>=80?'var(--s1)':v>=60?'var(--warn)':'var(--bad)';
 function zBank(ym){
-  const P={}, today=bkkToday(), get=id=>P[id]||(P[id]={pts:100,miss:0,A:0,B:0,C:0,D:0,n:0,log:[]});
+  const P={}, today=bkkToday(), get=id=>P[id]||(P[id]={pts:100,miss:0,hand:0,A:0,B:0,C:0,D:0,n:0});
+  const days=((ZS.data[ym]||{}).days)||{}, started=Object.keys(days).filter(d=>d.startsWith(ym)&&Object.keys(days[d]||{}).length).sort()[0];
+  if(!started) return P;                                          // nothing counts before the first day anyone used the page
   const [y,m]=ym.split('-').map(Number), dim=new Date(Date.UTC(y,m,0)).getUTCDate();
-  for(let d=1;d<=dim;d++){ const date=ym+'-'+String(d).padStart(2,'0'); if(date>today) break;
+  const pen=(ids,k)=>ids.forEach(id=>{ const p=get(id); p.pts+=ZBANK[k==='miss'?'miss':k]; p[k]++; });
+  for(let d=1;d<=dim;d++){ const date=ym+'-'+String(d).padStart(2,'0'); if(date>today) break; if(date<started) continue;
     const A=zAssign(date), R=zRec(date), past=date<today;
-    for(const z of ZONES){ const a=A[z.id], r=R[z.id]||{};
-      if(past||r.chk) for(const id of a.m) if(!r.m){ const p=get(id); p.pts+=ZBANK.miss; p.miss++; p.log.push([date,z.id,'miss']); }
-      if(past) for(const id of a.e) if(!r.e){ const p=get(id); p.pts+=ZBANK.miss; p.miss++; p.log.push([date,z.id,'miss']); }
-      if(r.chk){ const g=zGrade(r.chk.score); for(const id of new Set([...(r.chk.own.m||[]),...(r.chk.own.e||[])])){ const p=get(id); p.pts+=ZBANK[g]; p[g]++; p.n++; if(ZBANK[g]) p.log.push([date,z.id,g]); } } }
-    for(const sh of ['m','e']) for(const z of ZONES) for(const id of (A[z.id]||{})[sh]||[]) get(id); }
+    for(const z of ZONES){ const a=A[z.id]||{m:[],e:[]}, r=R[z.id]||{};
+      a.m.forEach(id=>get(id)); a.e.forEach(id=>get(id));
+      if(zHas1(z)&&!r.m&&(past||r.c1)) pen(a.m,'miss');
+      if(!r.e&&(past||r.c2)) pen(a.e,'miss');
+      if(!r.x&&past) pen(a.e,'miss');
+      for(const c of [r.c1,r.c2]) if(c){ const g=zGrade(c.score); for(const id of new Set(c.own||[])){ const p=get(id); p.pts+=ZBANK[g]; p[g]++; p.n++; } }
+      if(r.h&&!r.h.ok&&r.h.cf===true&&date>started) pen((zAssign(zDay(date,-1))[z.id]||{e:[]}).e,'hand'); } }
   return P; }
 function zScoreTab(date){
   const ym=date.slice(0,7), B=zBank(ym), done=((zCfg(ym).act||{})[ym])||{};
   const rows=Object.entries(B).map(([id,p])=>({id,...p})).sort((a,b)=>a.pts-b.pts);
-  if(!rows.length) return '<div class="empty" style="padding:18px 0">ยังไม่มีข้อมูลในเดือนนี้</div>';
-  const monthEnd=date.slice(0,7)<bkkToday().slice(0,7)||+bkkToday().slice(8)>=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5),0)).getUTCDate();
-  return `<div class="hint" style="margin:6px 0 10px">ทุกคนเริ่มเดือนที่ 100 แต้ม · ไม่กดปุ่มตามเวลา −5 · โซนได้ C −5 · D −10 · A +2 · ต่ำกว่า 80 = ตักเตือนด้วยวาจา · ต่ำกว่า 60 = เตือนเป็นลายลักษณ์อักษร · จบเดือน 100+ = ⭐ ดาวโซน</div>
+  if(!rows.length) return '<div class="empty" style="padding:18px 0">ยังไม่มีข้อมูลในเดือนนี้ · เริ่มนับตั้งแต่วันแรกที่มีคนกดในหน้านี้</div>';
+  const monthEnd=ym<bkkToday().slice(0,7)||+bkkToday().slice(8)>=new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5),0)).getUTCDate();
+  return `<div class="hint" style="margin:6px 0 10px">ทุกคนเริ่มเดือนที่ 100 แต้ม · ไม่กดพร้อมตรวจ / ไม่ปิดโซน −5 · รับโซนเจอปัญหา (หัวหน้ายืนยัน) −5 · ได้ C −5 · D −10 · A +2 · ต่ำกว่า 80 = ตักเตือนด้วยวาจา · ต่ำกว่า 60 = เตือนเป็นลายลักษณ์อักษร · จบเดือน 100+ = ⭐ ดาวโซน</div>
     <div class="zsc2">${rows.map(r=>{ const c=zBankC(r.pts), did=done[r.id]||[];
       const act=r.pts<60?['written','เตือนเป็นลายลักษณ์อักษร']:r.pts<80?['verbal','ตักเตือนด้วยวาจา']:r.pts>=100&&monthEnd?['praise','⭐ ให้ดาว + คำชม']:null;
       return `<div class="zscr"><span>${r.pts>=100?'⭐':''}</span><b>${esc(zName(r.id))}</b><span class="zbar"><i style="width:${Math.max(0,Math.min(100,r.pts))}%;background:${c}"></i></span><b style="color:${c}">${r.pts}</b>
-        <span class="muted small">${[r.miss?`ลืมกด ${r.miss}`:'',r.D?`D ${r.D}`:'',r.C?`C ${r.C}`:'',r.A?`A ${r.A}`:''].filter(Boolean).join(' · ')||'ยังไม่มีรายการ'}</span>
+        <span class="muted small">${[r.miss?`ลืมกด ${r.miss}`:'',r.hand?`ส่งต่อไม่เรียบร้อย ${r.hand}`:'',r.D?`D ${r.D}`:'',r.C?`C ${r.C}`:'',r.A?`A ${r.A}`:''].filter(Boolean).join(' · ')||'ยังไม่มีรายการ'}</span>
         ${act?(did.includes(act[0])?`<span class="chip g">✓ บันทึกแล้ว</span>`:`<button class="btn sm ${act[0]==='praise'?'primary':''}" data-act="${r.id}|${act[0]}|${r.pts}">${act[1]}</button>`):'<span></span>'}</div>`; }).join('')}</div>`; }
 function zSetTab(date){
   const ym=date.slice(0,7), P=zPeople(ym), A=zAssign(date), ov=(zCfg(ym).ov||{})[date]||{};
   const work=sh=>P.filter(p=>!p.ex&&zShift(p.id,date)===sh);
   const opt=(t,sh,sel)=>{ const L=P.filter(p=>!p.ex&&p.t===t); const w=new Set(work(sh).map(p=>p.id));
-    return `<option value="">– ไม่มี –</option>`+L.sort((a,b)=>(w.has(b.id)-w.has(a.id))).map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)}${w.has(p.id)?'':' (ไม่ได้เข้ากะนี้)'}</option>`).join(''); };
-  return `<div class="hint" style="margin:6px 0">ระบบหมุนโซนให้ทุกวันจากตารางกะ · เปลี่ยนคนเฉพาะวันนี้ได้ที่นี่ (ช่องที่ขึ้นสีคือที่หัวหน้าเลือกเอง)</div>
-    <div class="zset">${ZONES.map(z=>`<div class="zsr"><b>${esc(z.n)}</b>${['m','e'].map(sh=>`<label><span class="muted small">${sh==='m'?'☀️ เช้า':'🌙 ปิดร้าน'}</span><select data-ov="${z.id}|${sh}" class="${ov[z.id]?'zov':''}">${opt(z.t,sh,(A[z.id][sh]||[])[0]||'')}</select></label>`).join('')}</div>`).join('')}</div>
+    return `<option value="">– ไม่มี –</option>`+L.sort((a,b)=>(w.has(b.id)-w.has(a.id))).map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(zShort(p.name))}${w.has(p.id)?'':' (ไม่ได้เข้ากะนี้)'}</option>`).join(''); };
+  return `<div class="hint" style="margin:6px 0">ระบบหมุนโซนให้ทุกวันจากตารางกะ (กะเช้า = รหัส 2 / 🔑 / 53 · กะบ่าย = 8 / MT · กะ 4 ไม่มีโซน) · เปลี่ยนคนเฉพาะวันนี้ได้ที่นี่ (ช่องที่ขึ้นสีคือที่หัวหน้าเลือกเอง)</div>
+    <div class="zset">${ZONES.map(z=>`<div class="zsr"><b>${esc(z.n)}</b>${(z.t==='bo'?['e']:['m','e']).map(sh=>`<label><span class="muted small">${sh==='m'?'☀️ เช้า':'🌙 บ่าย'}</span><select data-ov="${z.id}|${sh}" class="${ov[z.id]?'zov':''}">${opt(z.t,sh,(A[z.id][sh]||[])[0]||'')}</select></label>`).join('')}</div>`).join('')}</div>
     <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="zOvReset">ใช้การหมุนอัตโนมัติของวันนี้</button></div>
-    <h3 style="margin:18px 0 6px;font-size:15px">ทีมของแต่ละคน</h3><div class="hint">หลังบ้านดูแลแคชเชียร์ / โต๊ะช่าง / Presenter / PIS · PIA ดูแลโต๊ะโชว์และผนัง Acc · "ไม่ร่วม" เช่น BM, ABM ที่เป็นคนตรวจ</div>
-    <div class="zteam">${P.map(p=>`<div class="zpr"><span><b>${esc(p.name)}</b><small>${esc(p.id)}${p.pos?' · '+esc(p.pos):''}</small></span><span class="seg">${[['pia','PIA'],['bo','หลังบ้าน'],['ex','ไม่ร่วม']].map(([k,l])=>`<button data-team="${p.id}|${k}" class="${(p.ex?'ex':p.t)===k?'on':''}">${l}</button>`).join('')}</span></div>`).join('')}</div>`; }
+    <h3 style="margin:18px 0 6px;font-size:15px">ทีมของแต่ละคน</h3><div class="hint">หลังบ้านดูแลแคชเชียร์ / โต๊ะช่าง / Presenter / PIS · PIA ดูแลโต๊ะโชว์และผนัง Acc · "ไม่ร่วม" เช่น BM, ABM ที่เป็นคนตรวจ · ตอนเริ่ม ระบบให้หลังบ้านเฉพาะ Cashier / PIS / Presenter ถ้าอยากให้ Trainer, Stock หรือนักศึกษาฝึกงานร่วม กดเปลี่ยนได้</div>
+    <div class="zteam">${P.map(p=>`<div class="zpr"><span><b>${esc(zShort(p.name))}</b><small>${esc(p.id)}${p.pos?' · '+esc(p.pos):''}</small></span><span class="seg">${[['pia','PIA'],['bo','หลังบ้าน'],['ex','ไม่ร่วม']].map(([k,l])=>`<button data-team="${p.id}|${k}" class="${(p.ex?'ex':p.t)===k?'on':''}">${l}</button>`).join('')}</span></div>`).join('')}</div>`; }
 function zBindSet(date){
   const ym=date.slice(0,7);
   document.querySelectorAll('[data-ov]').forEach(s=>s.onchange=async()=>{ const [z,sh]=s.dataset.ov.split('|'); const cur=zAssign(date)[z]; const v={m:(cur.m||[]).slice(0,1),e:(cur.e||[]).slice(0,1)}; v[sh]=s.value?[s.value]:[];
@@ -1381,27 +1451,27 @@ function zBindSet(date){
 }
 /* planogram pictures: managers replace them any time a new guideline comes out (photo or screenshot of each table) */
 function zPgTab(){ const cfg=zCfg(bkkToday().slice(0,7)), at=cfg.pgAt||{};
-  return `<div class="hint" style="margin:6px 0 10px">มี Planogram ใหม่เมื่อไร เปลี่ยนรูปของแต่ละโซนได้ที่นี่ทันที · ใช้รูปถ่ายหรือแคปหน้าจอจากไฟล์ของบริษัท · พนักงานเห็นรูปใหม่ทันที</div>
+  return `<div class="hint" style="margin:6px 0 10px">รูปที่พนักงานเห็นในหน้า "ดูแลโซน" · กด "เปลี่ยนรูป" = แทนรูปเดิมทั้งหมด (เลือกหลายรูปพร้อมกันได้ สูงสุด 12) · หลังจากนั้นกด "เพิ่มรูป" เพื่อต่อท้าย · พนักงานเห็นรูปใหม่ทันที</div>
     <div class="zpgl">${ZONES.filter(z=>z.t==='pia').map(z=>{ const P=zPics(z), up=!!(cfg.pg||{})[z.id];
       return `<div class="zpgc"><div class="zpgh"><b>${esc(z.n)}</b><span class="muted small">${up?'อัปเดต '+new Date(at[z.id].at).toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' · '+esc(at[z.id].by):'รูปจากไฟล์ 11/11/26'}</span></div>
-        <div class="zpgi">${P.map((n,i)=>`<div class="zpgt" style="background-image:url('${zImg(n)}')" data-v="${z.id}|${i}">${up?`<button class="zpgx" data-pdel="${z.id}|${n.split('k=')[1]}" aria-label="ลบ">✕</button>`:''}</div>`).join('')}
+        <div class="zpgi">${P.map((n,i)=>`<div class="zpgt" style="background-image:url('${zImg(n)}')" data-pgv="${z.id}|${i}">${up?`<button class="zpgx" data-pdel="${z.id}|${n.split('k=')[1]}" aria-label="ลบ">✕</button>`:''}</div>`).join('')}
           <label class="zpga"><input type="file" accept="image/*" multiple hidden data-pup="${z.id}"><span>＋</span>${up?'เพิ่มรูป':'เปลี่ยนรูป'}</label></div>
         ${up?`<button class="zlink" data-preset="${z.id}">กลับไปใช้รูปเดิม</button>`:''}</div>`; }).join('')}</div>`; }
 function zBindPg(){
-  document.querySelectorAll('[data-v]').forEach(t=>t.onclick=e=>{ if(e.target.closest('[data-pdel]')) return; const [z,i]=t.dataset.v.split('|'); const P=zPics(ZBY[z]); zViewer(P.slice(+i).concat(P.slice(0,+i))); });
-  document.querySelectorAll('[data-pup]').forEach(inp=>inp.onchange=async()=>{ const z=inp.dataset.pup, files=[...inp.files].slice(0,6); if(!files.length) return;
+  document.querySelectorAll('[data-pgv]').forEach(t=>t.onclick=e=>{ if(e.target.closest('[data-pdel]')) return; const [z,i]=t.dataset.pgv.split('|'); zViewer(zPics(ZBY[z]),+i); });
+  document.querySelectorAll('[data-pup]').forEach(inp=>inp.onchange=async()=>{ const z=inp.dataset.pup, files=[...inp.files].slice(0,12); if(!files.length) return;
     const up=!!(zCfg(bkkToday().slice(0,7)).pg||{})[z]; let start=up?zPics(ZBY[z]).length:0; toast('กำลังอัปโหลด…');
     try{ let cfg=null; const h={'content-type':'image/jpeg'}; if(adminKey) h['x-admin-key']=adminKey; else if(mgrKey) h['x-manager-key']=mgrKey;
-      for(const f of files){ if(start>5) break; const blob=await zShrink(f,1800);
+      for(const f of files){ if(start>11) break; const blob=await zShrink(f,1800);
         const r=await fetch('/api/zone/pg?zone='+z+'&i='+(start++),{method:'POST',headers:h,body:blob}); const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||'HTTP '+r.status); cfg=d.cfg; }
       if(cfg) for(const d of Object.values(ZS.data)) d.cfg=cfg; toast('อัปเดต Planogram แล้ว'); }
     catch(e){ toast('อัปโหลดไม่สำเร็จ: '+e.message); }
-    renderZone(); });
+    render(); });
   document.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{ const [z,key]=b.dataset.pdel.split('|'); zPgDel({zone:z,key},'ลบรูปแล้ว'); });
   document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{ if(confirmZ('กลับไปใช้รูป Planogram เดิมของโซนนี้?')) zPgDel({zone:b.dataset.preset,all:true},'กลับไปใช้รูปเดิมแล้ว'); });
 }
 const confirmZ=m=>window.confirm(m);
-async function zPgDel(body,msg){ try{ const r=await api('zone/pgdel',{method:'POST',body}); for(const d of Object.values(ZS.data)) d.cfg=r.cfg; toast(msg); }catch(e){ toast('ไม่สำเร็จ: '+e.message); } renderZone(); }
+async function zPgDel(body,msg){ try{ const r=await api('zone/pgdel',{method:'POST',body}); for(const d of Object.values(ZS.data)) d.cfg=r.cfg; toast(msg); }catch(e){ toast('ไม่สำเร็จ: '+e.message); } render(); }
 async function zCfgPost(ym,body,msg){
   try{ const r=await api('zone/cfg',{method:'POST',body}); for(const d of Object.values(ZS.data)) d.cfg=r.cfg; toast(msg); }
   catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); }
@@ -4330,7 +4400,9 @@ function renderBM(D){
     ${kp('Traffic คนเข้าร้าน',A.tr?fmt(A.tr):'–',`เทียบ ${B.tr?fmt(B.tr):'–'} · ${bmDl(A.tr,B.tr)}`,A.trDays?`เฉลี่ยวันละ ${fmt(A.tr/A.trDays)} คน`:'')}
   </div>`;
   h+=bmCatTable(R,A,B,TA)+bmYoY(R,D)+bmHeat(R,D)+bmWeekly(R,D)+tradeCard('bm')+mixCard('bm')+bmTrafficCard()+bmNpsCard()+bmReportCard(D);
-  el.innerHTML=h; bindBM(); bindMix('bm'); bindTrade('bm');
+  { const zym=bkkToday().slice(0,7); if(!ZS.err) zLoad(zym);
+    h+=`<section class="card sec" id="bmPgBox" style="margin-top:12px"><div class="sechead"><div><h2>🖼️ Planogram ของโซน Acc และโต๊ะโชว์</h2></div></div>${ZS.data[zym]?zPgTab():'<div class="muted small">กำลังโหลด…</div>'}</section>`; }
+  el.innerHTML=h; bindBM(); bindMix('bm'); bindTrade('bm'); if(ZS.data[bkkToday().slice(0,7)]) zBindPg();
 }
 function bmCatTable(R,A,B,TA){
   const row=(name,a,b,ua,ub,t,bold)=>{ const has=b!=null; return `<tr style="cursor:default"${bold?' class="tot"':''}><td class="l">${bold?'<b>'+name+'</b>':'<b>'+name+'</b>'}</td>
