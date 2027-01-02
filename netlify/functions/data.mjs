@@ -37,6 +37,17 @@ import crypto from "node:crypto";
     POST /api/roster               {months:{ym:{id:{day:[status,code]}}}, meta}  (replaces given months)
     GET/POST /api/pin              status / set or clear a staff PIN {id, pin|null}
     GET/POST/DELETE /api/managers  manager keys {name, key} / ?mid=
+  Zone care (any signed-in unless noted)
+    GET  /api/zone?ym=             {cfg, days:{date:{zone:{m,e,notes,chk}}}} (+ last day of the previous month)
+    POST /api/zone/mark            {date, zone, sh:"m"|"e", undo?}   staff presses "done" for a zone
+    POST /api/zone/note            {date, zone, reason:oos|broken|inuse|other, text, pid?}
+    POST /api/zone/note/del        {date, zone, nid}   (own note, or manager)
+    POST /api/zone/photo           raw image body -> {pid};  GET /api/zone/photo?pid= (public)
+    POST /api/zone/note/ack        manager {date, zone, nid, ack}
+    POST /api/zone/check           manager {date, zone, f:{c,h,p,x,t}, score, own:{m,e}, miss, memo} | {del}
+    POST /api/zone/cfg             manager {ex, team, ov:{date:{zone:{m,e}|null}|null}, times}
+    POST /api/zone/pg?zone=&i=     manager: raw image, replaces planogram picture i of a zone;  GET /api/zone/pg?k= (public)
+    POST /api/zone/pgdel           manager {zone, key} | {zone, all:true}  (all = back to the built-in pictures)
     POST /api/log/void             void an entry                 {id, eid, reason}
 */
 
@@ -154,6 +165,23 @@ export default async (req) => {
     return json({ error: "method not allowed" }, 405);
   }
 
+  /* ---------------- zone care: photo attached to a staff note (public read by random id, like staff photos) ---------------- */
+  if (route === "zone/photo" && method === "GET") {
+    const pid = String(url.searchParams.get("pid") || "").replace(/[^0-9a-f]/g, "");
+    if (!pid) return json({ error: "missing pid" }, 400);
+    const res = await store.getWithMetadata("zphoto-" + pid, { type: "arrayBuffer" });
+    if (!res || !res.data) return new Response("not found", { status: 404 });
+    return new Response(res.data, { headers: { "content-type": (res.metadata && res.metadata.type) || "image/jpeg", "cache-control": "public, max-age=31536000, immutable" } });
+  }
+
+  if (route === "zone/pg" && method === "GET") {
+    const key = String(url.searchParams.get("k") || "").replace(/[^a-z0-9-]/gi, "");
+    if (!key) return json({ error: "missing k" }, 400);
+    const res = await store.getWithMetadata("zpg-" + key, { type: "arrayBuffer" });
+    if (!res || !res.data) return new Response("not found", { status: 404 });
+    return new Response(res.data, { headers: { "content-type": (res.metadata && res.metadata.type) || "image/jpeg", "cache-control": "public, max-age=31536000, immutable" } });
+  }
+
   /* ---------------- current dashboard data ---------------- */
   if (route === "data") {
     if (method === "GET") {
@@ -262,6 +290,119 @@ export default async (req) => {
     const txt = JSON.stringify(b); if (txt.length > 50000) return json({ error: "too large" }, 413);
     await store.setJSON("bm_rep", b);
     return json({ ok: true });
+  }
+
+  // ----- Zone care: daily zone upkeep (staff press "done", write notes with a photo; managers inspect and score) -----
+  if (route.startsWith("zone")) {
+    const DAY = /^\d{4}-\d{2}-\d{2}$/;
+    const ZID = (v) => String(v || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 24);
+    const txt = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").slice(0, n);
+    const loadDay = async (date) => { const k = "zone_" + date.slice(0, 7); const doc = await getJ(k, { days: {} }); doc.days = doc.days || {}; return { k, doc }; };
+    const zoneOf = (doc, date, z) => { const d = doc.days[date] || (doc.days[date] = {}); return d[z] || (d[z] = {}); };
+    if (route === "zone" && method === "GET") {
+      const ym = url.searchParams.get("ym") || "";
+      if (!YM.test(ym)) return json({ error: "bad ym" }, 400);
+      const [y, m] = ym.split("-").map(Number); const pv = new Date(Date.UTC(y, m - 1, 0)); const pym = pv.toISOString().slice(0, 7), pday = pv.toISOString().slice(0, 10);
+      const [cfg, cur, prev] = await Promise.all([getJ("zone_cfg", {}), getJ("zone_" + ym, { days: {} }), getJ("zone_" + pym, { days: {} })]);
+      const days = { ...(cur.days || {}) }; if ((prev.days || {})[pday]) days[pday] = prev.days[pday];
+      return json({ ym, cfg, days });
+    }
+    if (route === "zone/photo" && method === "POST") {
+      const type = req.headers.get("content-type") || "";
+      if (!/^image\/(jpeg|png|webp)$/.test(type)) return json({ error: "not an image" }, 400);
+      const buf = await req.arrayBuffer();
+      if (!buf.byteLength) return json({ error: "empty" }, 400);
+      if (buf.byteLength > 900_000) return json({ error: "too large" }, 413);
+      const pid = crypto.randomBytes(8).toString("hex");
+      await store.set("zphoto-" + pid, buf, { metadata: { type, by: String(w.staffId || w.name || ""), at: Date.now() } });
+      return json({ ok: true, pid });
+    }
+    /* manager replaces the planogram pictures of one zone: raw image body, ?zone=&n= (n = how many pictures the zone keeps after this one) */
+    if (route === "zone/pg" && method === "POST") {
+      if (!isMgr) return json({ error: "forbidden" }, 403);
+      const z = ZID(url.searchParams.get("zone")), idx = Math.max(0, Math.min(5, +url.searchParams.get("i") || 0));
+      if (!z) return json({ error: "missing zone" }, 400);
+      const type = req.headers.get("content-type") || "";
+      if (!/^image\/(jpeg|png|webp)$/.test(type)) return json({ error: "not an image" }, 400);
+      const buf = await req.arrayBuffer();
+      if (!buf.byteLength || buf.byteLength > 1_500_000) return json({ error: "too large" }, 413);
+      const key = `${z}-${idx}-${crypto.randomBytes(4).toString("hex")}`;
+      await store.set("zpg-" + key, buf, { metadata: { type } });
+      const cfg = await getJ("zone_cfg", {}); cfg.pg = cfg.pg || {};
+      const L = (cfg.pg[z] || []).slice(); L[idx] = key; cfg.pg[z] = L.filter(Boolean);
+      cfg.pgAt = cfg.pgAt || {}; cfg.pgAt[z] = { at: Date.now(), by: txt(w.name, 60) };
+      await store.setJSON("zone_cfg", cfg);
+      return json({ ok: true, cfg });
+    }
+    if (method !== "POST") return json({ error: "method not allowed" }, 405);
+    const b = (await body()) || {};
+    if (route === "zone/pgdel") {
+      if (!isMgr) return json({ error: "forbidden" }, 403);
+      const z = ZID(b.zone), cfg = await getJ("zone_cfg", {}); cfg.pg = cfg.pg || {};
+      const L = cfg.pg[z] || [];
+      if (b.all) { for (const k2 of L) await store.delete("zpg-" + k2); delete cfg.pg[z]; if (cfg.pgAt) delete cfg.pgAt[z]; }
+      else { const k2 = String(b.key || ""); if (L.includes(k2)) { await store.delete("zpg-" + k2); cfg.pg[z] = L.filter((x) => x !== k2); if (!cfg.pg[z].length) delete cfg.pg[z]; } }
+      await store.setJSON("zone_cfg", cfg);
+      return json({ ok: true, cfg });
+    }
+    if (route === "zone/cfg") {
+      if (!isMgr) return json({ error: "forbidden" }, 403);
+      const cfg = await getJ("zone_cfg", {});
+      if (Array.isArray(b.ex)) cfg.ex = b.ex.map(cleanId).filter(Boolean).slice(0, 200);
+      if (b.team && typeof b.team === "object") { cfg.team = {}; for (const [id, t] of Object.entries(b.team)) if (["pia", "bo"].includes(t)) cfg.team[cleanId(id)] = t; }
+      if (b.ov && typeof b.ov === "object") {
+        cfg.ov = cfg.ov || {};
+        for (const [d, zs] of Object.entries(b.ov)) {
+          if (!DAY.test(d)) continue;
+          if (zs === null) { delete cfg.ov[d]; continue; }
+          const o = cfg.ov[d] || {};
+          for (const [z, v] of Object.entries(zs || {})) {
+            if (v === null) { delete o[ZID(z)]; continue; }
+            o[ZID(z)] = { m: (v.m || []).map(cleanId).filter(Boolean).slice(0, 6), e: (v.e || []).map(cleanId).filter(Boolean).slice(0, 6) };
+          }
+          if (Object.keys(o).length) cfg.ov[d] = o; else delete cfg.ov[d];
+        }
+        const keep = new Date(Date.now() - 100 * 864e5).toISOString().slice(0, 10);
+        for (const d of Object.keys(cfg.ov)) if (d < keep) delete cfg.ov[d];
+      }
+      if (b.times && typeof b.times === "object") cfg.times = { m: txt(b.times.m, 5), e: txt(b.times.e, 5), chk: txt(b.times.chk, 12) };
+      await store.setJSON("zone_cfg", cfg);
+      return json({ ok: true, cfg });
+    }
+    const date = String(b.date || ""), z = ZID(b.zone);
+    if (!DAY.test(date) || !z) return json({ error: "bad date/zone" }, 400);
+    const { k, doc } = await loadDay(date); const Z = zoneOf(doc, date, z);
+    const me = { id: String(w.staffId || ""), name: txt(w.name, 60), at: Date.now() };
+    if (route === "zone/mark") {
+      const sh = b.sh === "e" ? "e" : "m";
+      if (isMgr && b.id) { me.id = cleanId(b.id); me.name = txt(b.name, 60); me.by = txt(w.name, 60); }
+      if (b.undo) delete Z[sh]; else Z[sh] = me;
+    } else if (route === "zone/note") {
+      const R = ["oos", "broken", "inuse", "other"];
+      if (!R.includes(b.reason)) return json({ error: "bad reason" }, 400);
+      Z.notes = Z.notes || []; if (Z.notes.length >= 20) return json({ error: "too many notes" }, 429);
+      Z.notes.push({ nid: crypto.randomBytes(4).toString("hex"), ...me, reason: b.reason, text: txt(b.text, 300), pid: String(b.pid || "").replace(/[^0-9a-f]/g, "").slice(0, 16) || null });
+    } else if (route === "zone/note/del") {
+      const i = (Z.notes || []).findIndex((n) => n.nid === b.nid);
+      if (i < 0) return json({ error: "not found" }, 404);
+      if (!isMgr && Z.notes[i].id !== me.id) return json({ error: "forbidden" }, 403);
+      Z.notes.splice(i, 1);
+    } else if (route === "zone/note/ack") {
+      if (!isMgr) return json({ error: "forbidden" }, 403);
+      const n = (Z.notes || []).find((x) => x.nid === b.nid); if (!n) return json({ error: "not found" }, 404);
+      n.ack = b.ack ? { by: txt(w.name, 60), at: Date.now() } : null;
+    } else if (route === "zone/check") {
+      if (!isMgr) return json({ error: "forbidden" }, 403);
+      if (b.del) delete Z.chk;
+      else {
+        const f = {}; for (const key of ["c", "h", "p", "x", "t"]) f[key] = Math.max(0, Math.min(20, Math.round(+((b.f || {})[key]) || 0)));
+        const score = Math.max(0, Math.min(100, Math.round(+b.score || 0)));
+        const who = (v) => (Array.isArray(v) ? v.map(cleanId).filter(Boolean).slice(0, 6) : []);
+        Z.chk = { f, score, own: { m: who((b.own || {}).m), e: who((b.own || {}).e) }, miss: who(b.miss), memo: txt(b.memo, 300), by: txt(w.name, 60), at: Date.now() };
+      }
+    } else return json({ error: "not found" }, 404);
+    await store.setJSON(k, doc);
+    return json({ ok: true, zone: Z });
   }
 
   // ----- Incentive: lists sent from the Com7 promotion site + per-SKU sales lines from each upload -----
