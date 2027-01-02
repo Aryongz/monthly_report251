@@ -696,6 +696,97 @@ body.mgr #logoutBtn{display:inline-flex!important}
 @media (max-width:640px){.planTbl{display:none}.planCards{display:block}}
 @media (max-width:1050px){.kpis4{grid-template-columns:repeat(2,1fr)}.sumcards{grid-template-columns:1fr}}
 @media (max-width:640px){.profile{grid-template-columns:auto 1fr}.profile .ring{grid-column:1/-1;justify-self:center}.kpis4{grid-template-columns:1fr 1fr}.bigval{font-size:24px}.sumcard .v{font-size:26px}}
+/* ---- v22 zone care ---- */
+.zpgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.zpgc{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.zpgh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.zpgi{display:flex;gap:6px;flex-wrap:wrap}
+.zpgt{position:relative;width:86px;height:60px;border-radius:9px;border:1px solid var(--line);background:center/cover var(--surface-2);cursor:pointer}
+.zpgx{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:11px}
+.zpga{width:86px;height:60px;border-radius:9px;border:1.5px dashed var(--line-2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;color:var(--text-secondary);cursor:pointer}
+.zpga span{font-size:18px;line-height:1}
+.zhello{font-size:14px;color:var(--text-secondary);margin:2px 2px 10px}
+.zcard{max-width:460px;margin:0 auto 14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.zcard .zn,.zins .zn,.zsheet .zn{font-family:Prompt,var(--font-sans,sans-serif);font-weight:600;font-size:24px;line-height:1.2;display:flex;align-items:center;gap:8px}
+.zdot{width:13px;height:13px;border-radius:50%;background:var(--s1);flex:none;box-shadow:0 0 0 4px var(--s1-soft)}
+.zempty{align-items:center;text-align:center;padding:28px 16px}.zbig{font-size:40px}
+.zmap{width:100%;height:auto;display:block;background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:6px}
+.zmap .zwall{fill:none;stroke:var(--line-2);stroke-width:5}.zmap .zglass{stroke:var(--line-2);stroke-width:4;stroke-dasharray:14 10}
+.zmap .zr{fill:var(--surface-2);stroke:var(--line-2);stroke-width:1.5}
+.zmap .zon{fill:var(--s1);stroke:var(--s1);animation:zpl 1.5s ease-in-out infinite}
+@keyframes zpl{50%{opacity:.45}}
+.zmap .zt{font:600 24px 'IBM Plex Sans Thai',sans-serif;fill:var(--text-primary);text-anchor:middle;pointer-events:none}.zmap .zt.sm{font-size:19px;font-weight:500;fill:var(--text-muted)}
+.zmap .ztag rect{fill:var(--s1)}.zmap .ztag text{font:600 30px 'IBM Plex Sans Thai',sans-serif;fill:#fff;text-anchor:middle}
+.zmap .zclk{cursor:pointer}.zmap .zclk:hover{stroke:var(--text-primary);stroke-width:3}
+.zpg{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface-1);border-radius:14px;padding:8px 12px;width:100%}
+.zth{width:64px;height:44px;border-radius:8px;background:center/cover var(--surface-2);flex:none}
+.zdesc,.zwhen{text-align:center}
+.zbtn{font-family:Prompt,sans-serif;font-weight:600;font-size:18px;border:0;border-radius:16px;padding:17px;background:var(--s1);color:#fff;width:100%}
+.zbtn:active{transform:scale(.98)}
+.zdone{font-family:Prompt,sans-serif;font-weight:600;font-size:17px;border-radius:16px;padding:15px;background:var(--good-soft);color:var(--good);text-align:center}
+.zlink{background:none;border:0;color:var(--text-muted);text-decoration:underline;font-size:13.5px;padding:2px;align-self:center}
+.znote{font-size:13px;background:var(--warn-soft);border-radius:10px;padding:8px 10px}.znote .zlink{font-size:12px}
+.zres{font-size:13.5px;border-left:4px solid var(--gc);padding:4px 10px}.zres b{color:var(--gc)}
+.zview{position:fixed;inset:0;z-index:60;background:#0c0c0c;display:flex;flex-direction:column}
+.zvbar{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px;font-size:14px}
+.zvx{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;width:38px;height:38px;font-size:18px}
+.zvimg{flex:1;overflow:auto;display:flex;align-items:center;-webkit-overflow-scrolling:touch}
+.zvimg img{width:100%;height:auto;display:block;margin:auto;background:#fff}.zvimg img.zz{width:230%;max-width:none}
+.zvnav{display:flex;gap:8px;padding:10px}.zvnav button{flex:1;padding:12px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px}
+.zsheetwrap{align-items:flex-end}.zsheet{max-width:460px;padding:18px;display:flex;flex-direction:column;gap:10px;border-radius:20px 20px 14px 14px}
+.zreasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zreasons button{border:1.5px solid var(--line);background:var(--surface-1);border-radius:14px;padding:12px 8px;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:76px}
+.zreasons button span{font-size:24px}.zreasons button.on{border-color:var(--s1);background:var(--s1-soft)}
+.zsheet textarea,.zmemo{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:10px;background:var(--surface-1);color:var(--text-primary);font:inherit;resize:vertical}
+.zphoto{border:1.5px dashed var(--line-2);border-radius:12px;padding:12px;text-align:center;font-size:14px;cursor:pointer}
+.zdaynav{display:flex;gap:6px;flex:none}
+.zkpi{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.zkpi div{flex:1;min-width:90px;background:var(--surface-2);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
+.zkpi b{font-family:Prompt,sans-serif;font-size:22px}.zkpi span{font-size:12px;color:var(--text-secondary)}
+.zkpi .w{background:var(--warn-soft)}.zkpi .b{background:var(--bad-soft)}
+.zt2{margin:4px 0 12px}
+.zmwrap{max-width:620px;margin:0 auto}
+.zleg{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--text-secondary);margin:8px 0 12px}
+.zleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line-2)}
+.zlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.zrow{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface-1);border-radius:12px;padding:9px 11px}
+.zsw{width:12px;height:34px;border-radius:5px;flex:none;border:1px solid var(--line-2)}
+.zrn{flex:1;min-width:0;display:flex;flex-direction:column}.zrn small{color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zrs{font-size:13px;white-space:nowrap;color:var(--text-secondary)}
+.zins{max-width:520px;padding:18px}
+.zinsh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.zown{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.zown>div{background:var(--surface-2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.zinotes{background:var(--warn-soft);border-radius:12px;padding:8px 10px;font-size:13px;display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.zithumbs{display:flex;gap:6px;margin-bottom:10px}.zithumbs button{flex:1;height:54px;border-radius:10px;border:1px solid var(--line);background:center/cover var(--surface-2)}
+.zsteps{display:flex;flex-direction:column;gap:6px}
+.zstep{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.zsi{font-size:22px}.zsl{flex:1;font-weight:500;display:flex;flex-direction:column;font-size:14px}.zsl small{color:var(--text-muted);font-weight:400;font-size:11.5px}
+.zsc{display:flex;align-items:center;gap:6px}.zsc button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);font-size:18px}
+.zsc b{min-width:18px;text-align:center;font-size:16px}
+.zso{min-width:34px;text-align:right;font-weight:600;color:var(--good)}.zso.bad{color:var(--bad)}
+.zmiss{margin-top:8px}
+.zsum{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 10px}
+.zgr{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--gc);color:#fff;font:700 26px Prompt,sans-serif}
+.zsum b{font:700 34px Prompt,sans-serif;color:var(--gc)}
+.zoos{background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.znlist{display:flex;flex-direction:column;gap:6px}
+.znl{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14px}
+.znl.ack{opacity:.6}.znb{display:flex;gap:6px;flex:none}
+.zsc2{display:flex;flex-direction:column;gap:6px}
+.zscr{display:grid;grid-template-columns:22px minmax(90px,1.2fr) 2fr auto auto;gap:10px;align-items:center;font-size:14px}
+.zbar{height:9px;border-radius:9px;background:var(--surface-2);overflow:hidden}.zbar i{display:block;height:100%;border-radius:9px}
+.zset{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin-top:8px}
+.zsr{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:5px}
+.zsr label{display:flex;align-items:center;gap:8px}.zsr label span{width:62px;flex:none}
+.zsr select{flex:1;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-1);color:var(--text-primary);font:inherit}
+.zsr select.zov{border-color:var(--s2);background:var(--s2-soft)}
+.zteam{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px;margin-top:8px}
+.zpr{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:7px 10px}
+.zpr>span:first-child{display:flex;flex-direction:column;min-width:0}.zpr small{color:var(--text-muted);font-size:11.5px}
+.zpr .seg{display:flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;flex:none}
+.zpr .seg button{border:0;background:var(--surface-1);padding:5px 9px;font-size:12.5px}.zpr .seg button.on{background:var(--s1);color:#fff}
+@media(max-width:560px){.zscr{grid-template-columns:18px 1fr auto;}.zscr .zbar,.zscr>span:last-child{display:none}.zown{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -718,7 +809,7 @@ body.mgr #logoutBtn{display:inline-flex!important}
   </header>
 
   <div class="bar">
-    <nav class="tabs"><a href="#store" id="tabStore">ภาพรวมร้าน</a><a href="#day" id="tabDay">รายวัน</a><a href="#people" id="tabPeople">รายบุคคล</a><a href="#profile" id="tabProfile">โปรไฟล์ 🔐</a><a href="#back" id="tabBack">หลังบ้าน 🔐</a><a href="#bm" id="tabBm">BM 🔐</a></nav>
+    <nav class="tabs"><a href="#store" id="tabStore">ภาพรวมร้าน</a><a href="#day" id="tabDay">รายวัน</a><a href="#people" id="tabPeople">รายบุคคล</a><a href="#profile" id="tabProfile">โปรไฟล์ 🔐</a><a href="#zone" id="tabZone">ดูแลโซน 🧽</a><a href="#back" id="tabBack">หลังบ้าน 🔐</a><a href="#bm" id="tabBm">BM 🔐</a></nav>
     <select id="monthSel" class="monthsel" hidden aria-label="เลือกเดือน"></select>
     <div class="daybox" id="daybox"></div>
     <div class="meta" id="meta"></div>
@@ -771,6 +862,7 @@ body.mgr #logoutBtn{display:inline-flex!important}
   </section>
 
   <section class="view" id="vProfile"><div id="profileBody"></div></section>
+  <section class="view" id="vZone"><div id="zoneBody"></div></section>
   <section class="view" id="vBack"><div id="backBody"></div></section>
   <section class="view" id="vBm"><div id="bmBody"></div></section>
 </div>
@@ -960,6 +1052,330 @@ const TH_MF=['มกราคม','กุมภาพันธ์','มีนา
 const thDate=iso=>{ if(!iso) return ''; const [y,m,d]=iso.split('-').map(Number); return d+' '+TH_M[m-1]+' '+(y+543); };
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600); }
 const LS={get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }};
+/* =====================================================================
+   v22 — ดูแลโซน (zone care): each working day every display table / wall / back-office table has an owner per shift,
+   taken from the roster. Staff see one card per zone: name, a mini store map, the planogram, one button.
+   Managers see the store map with status, inspect a zone with the scoring sheet (100 points) and read staff notes.
+   ===================================================================== */
+const ZMAP=[ // store floor in a 900×860 box (from the APP planogram floor plan)
+  ['acctl',40,25,250,20],['acctl',0,100,20,240],['acctr',570,25,250,20],['acctr',838,60,22,240],
+  ['presenter',115,110,140,85],['cashier',340,85,175,50],['pis',605,110,125,85],
+  ['watch',115,245,145,65,'Flex'],['tech',367,220,125,85],['mac',598,245,152,65,'Flex'],
+  ['watch',127,380,128,58],['iphone',127,495,126,55],['iphone',127,703,126,52],
+  ['ipad',367,472,128,58],['ipad',367,600,125,50],
+  ['mac',603,380,129,58],['mac',603,495,129,55],['iphone',625,613,85,25],['ipad',603,703,129,57],
+  ['accbl',0,400,22,350],['accbr',836,390,30,210]];
+const ZONES=[
+  {id:'iphone',n:'โต๊ะ iPhone',s:'iPhone',t:'pia',k:'tb',img:['iphone-1','iphone-2','iphone-3'],d:'โต๊ะ iPhone · iPhone Hero · Flex Bar iPad+iPhone'},
+  {id:'ipad',n:'โต๊ะ iPad',s:'iPad',t:'pia',k:'tb',img:['ipad-1','ipad-2','ipad-3'],d:'iPad+AirPods Max · Secondary · Spotlight'},
+  {id:'mac',n:'โต๊ะ Mac',s:'Mac',t:'pia',k:'tb',img:['mac-1','mac-2'],d:'Desktops · Laptops · Flex Table ขวา'},
+  {id:'watch',n:'โต๊ะ Watch',s:'Watch',t:'pia',k:'tb',img:['watch-1','watch-2'],d:'Watch PE · แผ่นสายนาฬิกา · Flex Table ซ้าย'},
+  {id:'acctl',n:'ผนัง Acc ซ้ายบน',s:'Acc ซ้ายบน',t:'pia',k:'acc',img:['acctl-1'],d:'Flex Wall HomePod · ผนังซ้ายด้านบน'},
+  {id:'acctr',n:'ผนัง Acc ขวาบน',s:'Acc ขวาบน',t:'pia',k:'acc',img:['acctr-1'],d:'Flex Wall Apple TV · ผนังขวาด้านบน'},
+  {id:'accbl',n:'ผนัง Acc ซ้ายล่าง',s:'Acc ซ้ายล่าง',t:'pia',k:'acc',img:['accbl-1'],d:'Channel Feature Bay · Mac'},
+  {id:'accbr',n:'ผนัง Acc ขวาล่าง',s:'Acc ขวาล่าง',t:'pia',k:'acc',img:['accbr-1'],d:'Channel Feature Bay · SB'},
+  {id:'cashier',n:'แคชเชียร์',s:'แคชเชียร์',t:'bo',k:'bo',img:[],d:'โต๊ะยาวกลางด้านบน'},
+  {id:'tech',n:'โต๊ะช่าง',s:'โต๊ะช่าง',t:'bo',k:'bo',img:[],d:'โต๊ะกลางใต้แคชเชียร์'},
+  {id:'presenter',n:'โต๊ะ Presenter',s:'Presenter',t:'bo',k:'bo',img:[],d:'โต๊ะซ้ายบน'},
+  {id:'pis',n:'โต๊ะ PIS',s:'PIS',t:'bo',k:'bo',img:[],d:'โต๊ะขวาบน'}];
+const ZBY=Object.fromEntries(ZONES.map(z=>[z.id,z]));
+/* scoring sheet (option A): points off per fault, capped per item; tables without hooks move the hook points to cleaning + planogram */
+const ZRULE={
+  acc:[{k:'c',l:'ความสะอาด',i:'🧽',max:30,st:10,u:'จุด'},{k:'h',l:'ฮุกมีสินค้าไม่ถึง 2 ชิ้น',i:'🪝',max:25,st:5,u:'ฮุก'},{k:'p',l:'จัดไม่ตรง Planogram',i:'📐',max:30,st:5,u:'จุด'},{k:'x',l:'ของนอกไกด์ไลน์',i:'🚫',max:15,st:15,u:'ชิ้น'}],
+  tb:[{k:'c',l:'ความสะอาด',i:'🧽',max:40,st:10,u:'จุด'},{k:'p',l:'จัดไม่ตรง Planogram',i:'📐',max:45,st:5,u:'จุด'},{k:'x',l:'ของนอกไกด์ไลน์',i:'🚫',max:15,st:15,u:'ชิ้น'}],
+  bo:[{k:'c',l:'ความสะอาด',i:'🧽',max:50,st:10,u:'จุด'},{k:'t',l:'จัดเก็บไม่เป็นระเบียบ',i:'🗂️',max:30,st:10,u:'จุด'},{k:'x',l:'ของนอกไกด์ไลน์',i:'🚫',max:20,st:20,u:'ชิ้น'}]};
+const ZMISS=5;
+const ZREASON={oos:['📦','สินค้าหมด / รอของเข้า'],broken:['🔧','เครื่องโชว์เสีย / ส่งซ่อม'],inuse:['🙋','ลูกค้ากำลังใช้งาน'],other:['✏️','อื่นๆ']};
+const zScore=(k,f)=>Math.max(0,100-ZRULE[k].reduce((s,r)=>s+Math.min(r.max,(+((f||{})[r.k])||0)*r.st),0));
+const zGrade=v=>v>=90?'A':v>=80?'B':v>=70?'C':'D';
+const zGc=g=>g==='A'?'var(--good)':g==='B'?'var(--s1)':g==='C'?'var(--warn)':'var(--bad)';
+const zImg=n=>n.includes('/')?n:'zone-'+n+'.jpg';
+function zPics(z){ const up=(zCfg(bkkToday().slice(0,7)).pg||{})[z.id]||((Object.values(ZS.data)[0]||{}).cfg||{}).pg?.[z.id]; return up&&up.length?up.map(k=>'/api/zone/pg?k='+k):z.img; }
+const zDay=(d,n)=>{ const t=new Date(d+'T00:00:00Z'); t.setUTCDate(t.getUTCDate()+n); return t.toISOString().slice(0,10); };
+const zHm=ms=>new Date(ms).toLocaleTimeString('th-TH',{timeStyle:'short',timeZone:'Asia/Bangkok'});
+const zDlong=d=>{ const t=new Date(d+'T00:00:00Z'); return TH_WDF[t.getUTCDay()]+' '+t.getUTCDate()+' '+TH_M[t.getUTCMonth()]; };
+
+let ZS={data:{},at:{},sc:{},loading:{},err:null,date:null,sel:null,tab:'map',draft:null,busy:false};
+async function zLoad(ym,force){
+  if(ZS.loading[ym]||(!force&&ZS.data[ym]&&Date.now()-(ZS.at[ym]||0)<60e3)) return; ZS.loading[ym]=true;
+  try{ const [d,sc]=await Promise.all([api('zone?ym='+ym), fetch('/api/shifts/public?ym='+ym,{cache:'no-store'}).then(r=>r.ok?r.json():{codes:{}})]);
+    ZS.data[ym]=d; ZS.at[ym]=Date.now(); ZS.sc[ym]=sc.codes||{}; ZS.err=null;
+    const [y,m]=ym.split('-').map(Number), pym=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,7);
+    if(!ZS.sc[pym]){ try{ const r=await fetch('/api/shifts/public?ym='+pym); ZS.sc[pym]=r.ok?((await r.json()).codes||{}):{}; }catch(e){ ZS.sc[pym]={}; } }
+  }catch(e){ ZS.err=e; if(e.status===401&&!isMgrRole()) staffLogout(true); }
+  ZS.loading[ym]=false; if(route().v==='zone') renderZone();
+}
+const zCfg=ym=>((ZS.data[ym]||{}).cfg)||{};
+function zRec(date){ const d=ZS.data[date.slice(0,7)]; let r=d&&d.days&&d.days[date];
+  if(!r){ const n=ZS.data[zDay(date,1).slice(0,7)]; r=n&&n.days&&n.days[date]; } return r||{}; }
+/* shift group from the roster code: 2/🔑/4/53/W = morning crew, 8/MT = closing crew */
+function zShift(id,date){ const c=String(((ZS.sc[date.slice(0,7)]||{})[String(id)]||{})[String(+date.slice(8))]||'').trim().toUpperCase();
+  if(!c) return null; if(c==='8'||c==='MT') return 'e'; if(c==='2'||c==='🔑'||c==='4'||c==='53'||c==='W'||/^\d+$/.test(c)) return 'm'; return null; }
+function zPeople(ym){ const cfg=zCfg(ym), ex=Array.isArray(cfg.ex)?new Set(cfg.ex.map(String)):null, team=cfg.team||{}, out=new Map();
+  for(const p of boList()) out.set(String(p.id),{id:String(p.id),name:p.name,pos:p.pos,t:'bo',ex:/^(BM|ABM)$/.test(p.pos)});
+  for(const p of state.staff) if(!out.has(String(p.id))) out.set(String(p.id),{id:String(p.id),name:p.name,pos:p.pos||'',t:'pia',ex:false});
+  for(const p of out.values()){ if(team[p.id]) p.t=team[p.id]; if(ex) p.ex=ex.has(p.id); }   // until the manager sets teams, BM / ABM stay out (they inspect)
+  return [...out.values()]; }
+const zName=id=>{ const p=state.staff.find(x=>String(x.id)===String(id))||boList().find(x=>String(x.id)===String(id)); return p?p.name:String(id); };
+/* owners per zone for a date: working people of each team rotate across that team's zones every day; a manager pick for the day wins */
+function zAssign(date){
+  const ym=date.slice(0,7), cfg=zCfg(ym), P=zPeople(ym).filter(p=>!p.ex), out={};
+  const di=Math.round((Date.parse(date)-Date.parse('2027-01-01'))/864e5);
+  for(const t of ['pia','bo']){ const Z=ZONES.filter(z=>z.t===t);
+    for(const sh of ['m','e']){ const ppl=P.filter(p=>p.t===t&&zShift(p.id,date)===sh).sort((a,b)=>a.id<b.id?-1:1), n=ppl.length;
+      const rot=n?ppl.map((_,i)=>ppl[(i+((di%n)+n))%n]):[];
+      Z.forEach((z,j)=>{ const o=out[z.id]||(out[z.id]={m:[],e:[]});
+        o[sh]=!n?[]:n>=Z.length?rot.filter((_,k)=>k%Z.length===j).map(p=>p.id):[rot[j%n].id]; }); } }
+  const ov=(cfg.ov||{})[date]||{};
+  for(const [z,v] of Object.entries(ov)) if(out[z]) out[z]={m:v.m||[],e:v.e||[]};
+  return out; }
+/* who is credited for the inspection on date D: morning crew of D + closing crew of D-1 */
+function zOwners(date,z){ const a=zAssign(date)[z]||{m:[]}, b=zAssign(zDay(date,-1))[z]||{e:[]};
+  const r=zRec(date)[z]||{}, rp=zRec(zDay(date,-1))[z]||{};
+  return {m:a.m,e:b.e,mk:r.m||null,ek:rp.e||null}; }
+
+function zMapSvg(o){ // o:{hl:zoneId} for the staff card, or {st:{zone:color}, lbl:true} for the manager map
+  const rects=ZMAP.map(([z,x,y,w,h,tag])=>{ const on=o.hl===z, c=o.st?o.st[z]:null;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="zr${on?' zon':''}${o.st?' zclk':''}" data-z="${z}" style="${c?`fill:${c}`:''}"></rect>${tag&&o.lbl?`<text x="${x+w/2}" y="${y+h/2+5}" class="zt sm">${tag}</text>`:''}`; }).join('');
+  let lbl='';
+  if(o.lbl){ const done=new Set(); for(const [z,x,y,w,h,tag] of ZMAP){ if(tag) continue; const Z=ZBY[z]; if(done.has(z)&&h>w*1.6) continue; done.add(z);
+    const vert=h>w*1.6, cx=x+w/2, cy=y+h/2+6;
+    lbl+=vert?`<text x="${cx}" y="${cy}" class="zt" transform="rotate(-90 ${cx} ${cy-6})">${esc(Z.s)}</text>`:`<text x="${cx}" y="${y<60?y+h+24:cy}" class="zt">${esc(Z.s)}</text>`; } }
+  let tag='';
+  if(o.hl){ const r=ZMAP.find(m=>m[0]===o.hl&&!m[5]); if(r){ const [,x,y,w,h]=r, tx=Math.min(Math.max(x+w/2,130),770), ty=y>700?y-22:y+h+40;
+    tag=`<g class="ztag"><rect x="${tx-140}" y="${ty-38}" width="280" height="54" rx="14"></rect><text x="${tx}" y="${ty}">📍 คุณอยู่ตรงนี้</text></g>`; } }
+  return `<svg viewBox="-12 -12 924 904" class="zmap" role="img" aria-label="แผนผังร้าน">
+    <path d="M0 0H900V860H760M140 860H0Z" class="zwall"></path><path d="M140 860H760" class="zglass"></path>
+    <text x="450" y="888" class="zt sm">ทางเข้า</text>${rects}${lbl}${tag}</svg>`; }
+
+/* ---------- page ---------- */
+function renderZone(){
+  const el=$('#zoneBody'); const today=bkkToday(), mgr=isMgrRole();
+  if(!mgr&&!staffAuth){ $('#profileBody').innerHTML=''; el.innerHTML=loginCard('🧽 โซนที่ฉันดูแลวันนี้','เข้าด้วยรหัสพนักงานและ PIN เดียวกับหน้าโปรไฟล์'); bindLogin(); return; }
+  if(!ZS.date) ZS.date=today;
+  const date=mgr?ZS.date:today, need=[date.slice(0,7),zDay(date,-1).slice(0,7)];
+  need.forEach(ym=>zLoad(ym));
+  if(need.some(ym=>!ZS.data[ym])){ el.innerHTML=ZS.err?`<div class="card sec empty">โหลดข้อมูลไม่สำเร็จ: ${esc(ZS.err.message)} <button class="btn sm" id="zRetry">ลองใหม่</button></div>`:'<div class="card sec empty">กำลังโหลด…</div>';
+    const b=$('#zRetry'); if(b) b.onclick=()=>{ ZS.err=null; need.forEach(ym=>zLoad(ym,true)); }; return; }
+  el.innerHTML=mgr?zMgrPage(date):zStaffPage(today); mgr?zBindMgr(date):zBindStaff(today);
+}
+
+/* ---------- staff: one card per zone, one button ---------- */
+function zStaffPage(today){
+  const me=String(staffAuth.id), A=zAssign(today), now=new Date(Date.now()+7*3600e3), hh=now.getUTCHours();
+  const cards=[];
+  for(const z of ZONES){ const a=A[z.id]; if(!a) continue;
+    for(const sh of ['m','e']) if(a[sh].includes(me)) cards.push({z,sh}); }
+  const nm=zName(me);
+  let h=`<div class="zhello">สวัสดี <b>${esc(nm)}</b> · ${zDlong(today)}</div>`;
+  if(!cards.length){ const s=zShift(me,today);
+    h+=`<section class="card zcard zempty"><div class="zbig">🌿</div><div class="zn">${s?'วันนี้ไม่มีโซนที่ต้องดูแล':'วันนี้คุณไม่ได้เข้ากะ'}</div><div class="muted">${s?'หัวหน้าอาจยังไม่ได้จัดโซนให้ ถ้าคิดว่าผิด แจ้งหัวหน้าได้เลย':'พักผ่อนให้เต็มที่นะครับ'}</div></section>`;
+    return h; }
+  for(const {z,sh} of cards){ const r=zRec(today)[z.id]||{}, mk=r[sh], mine=(r.notes||[]).filter(n=>n.id===me);
+    const chk=sh==='m'?r.chk:(zRec(zDay(today,1))[z.id]||{}).chk;
+    const when=sh==='m'?'จัดให้เสร็จก่อน 10:30 · หัวหน้าตรวจช่วงสาย':'จัดให้เสร็จก่อนปิดร้าน · ให้กะเช้าพร้อมตรวจ';
+    h+=`<section class="card zcard" data-z="${z.id}" data-sh="${sh}">
+      <div class="muted small">${sh==='m'?'☀️ กะเช้า':'🌙 กะปิดร้าน'} · โซนของคุณ</div>
+      <div class="zn"><span class="zdot"></span>${esc(z.n)}</div>
+      ${zMapSvg({hl:z.id})}
+      ${zPics(z).length?`<button class="zpg" data-img="${zPics(z).join(',')}"><span class="zth" style="background-image:url('${zImg(zPics(z)[0])}')"></span><span><b>ดูรูปการจัดวาง</b><br><span class="muted small">Planogram ${zPics(z).length} รูป · แตะเพื่อดูเต็มจอ</span></span></button>`:`<div class="muted small zdesc">${esc(z.d)} · ทำความสะอาด เก็บของให้เป็นระเบียบ ไม่มีของนอกไกด์ไลน์</div>`}
+      <div class="muted small zwhen">${when}</div>
+      ${mk?`<div class="zdone">✓ เรียบร้อยแล้ว ${zHm(mk.at)}</div><button class="zlink zundo">กดผิด? ยกเลิก</button>`:`<button class="zbtn">จัดโซนเรียบร้อยแล้ว</button>`}
+      ${mine.map(n=>`<div class="znote">${ZREASON[n.reason][0]} ${esc(ZREASON[n.reason][1])}${n.text?' · '+esc(n.text):''}${n.ack?' <b class="g">· หัวหน้ารับทราบแล้ว</b>':''} <button class="zlink zdel" data-nid="${n.nid}">ลบ</button></div>`).join('')}
+      <button class="zlink zrep">มีปัญหา? แจ้งหัวหน้า</button>
+      ${chk?`<div class="zres" style="--gc:${zGc(zGrade(chk.score))}">ผลตรวจล่าสุด <b>${zGrade(chk.score)} · ${chk.score}</b>${chk.memo?`<br><span class="muted small">${esc(chk.memo)}</span>`:''}</div>`:''}
+    </section>`; }
+  return h; }
+function zBindStaff(today){
+  document.querySelectorAll('.zcard[data-z]').forEach(c=>{ const z=c.dataset.z, sh=c.dataset.sh;
+    const b=c.querySelector('.zbtn'); if(b) b.onclick=()=>zPost('zone/mark',{date:today,zone:z,sh},'บันทึกแล้ว ขอบคุณครับ 🙌',b);
+    const u=c.querySelector('.zundo'); if(u) u.onclick=()=>zPost('zone/mark',{date:today,zone:z,sh,undo:true},'ยกเลิกแล้ว',u);
+    c.querySelector('.zrep').onclick=()=>zReport(today,z);
+    c.querySelectorAll('.zdel').forEach(x=>x.onclick=()=>zPost('zone/note/del',{date:today,zone:z,nid:x.dataset.nid},'ลบแล้ว',x));
+    const pg=c.querySelector('.zpg'); if(pg) pg.onclick=()=>zViewer(pg.dataset.img.split(','));
+  }); }
+async function zPost(path,body,msg,btn){
+  if(ZS.busy) return; ZS.busy=true; if(btn) btn.disabled=true;
+  try{ const r=await api(path,{method:'POST',body}); const ym=body.date.slice(0,7), d=ZS.data[ym];
+    if(d&&r&&r.zone){ d.days=d.days||{}; (d.days[body.date]=d.days[body.date]||{})[body.zone]=r.zone; }
+    if(msg) toast(msg); }
+  catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); if(e.status===401&&!isMgrRole()) staffLogout(true); }
+  ZS.busy=false; renderZone(); }
+
+function zViewer(imgs){
+  let i=0; const s=document.createElement('div'); s.className='zview';
+  const draw=()=>{ s.innerHTML=`<div class="zvbar"><span>${i+1} / ${imgs.length}</span><button class="zvx" aria-label="ปิด">✕</button></div>
+    <div class="zvimg"><img src="${zImg(imgs[i])}" alt="Planogram"></div>
+    ${imgs.length>1?`<div class="zvnav"><button data-d="-1">‹ ก่อนหน้า</button><button data-d="1">ถัดไป ›</button></div>`:''}`;
+    s.querySelector('.zvx').onclick=()=>s.remove();
+    s.querySelector('img').onclick=e=>e.currentTarget.classList.toggle('zz');
+    s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ i=(i+ +b.dataset.d+imgs.length)%imgs.length; draw(); }); };
+  draw(); document.body.appendChild(s); }
+
+/* note sheet: tap a reason, optional words and photo */
+function zReport(date,z){
+  let reason=null, file=null; const s=document.createElement('div'); s.className='scrim on zsheetwrap';
+  s.innerHTML=`<div class="modal zsheet"><div class="zn" style="font-size:19px">แจ้งหัวหน้า · ${esc(ZBY[z].n)}</div>
+    <div class="zreasons">${Object.entries(ZREASON).map(([k,[i,l]])=>`<button data-r="${k}"><span>${i}</span>${l}</button>`).join('')}</div>
+    <textarea id="zTxt" rows="2" maxlength="300" placeholder="พิมพ์เพิ่มได้ (ไม่บังคับ) เช่น เคส iPhone 17 สีดำหมด"></textarea>
+    <label class="zphoto"><input type="file" accept="image/*" capture="environment" id="zFile" hidden><span id="zFileL">📷 แนบรูป (ไม่บังคับ)</span></label>
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" id="zCancel" style="flex:1;justify-content:center">ยกเลิก</button><button class="btn primary" id="zSend" style="flex:2;justify-content:center" disabled>ส่ง</button></div></div>`;
+  document.body.appendChild(s);
+  s.onclick=e=>{ if(e.target===s) s.remove(); };
+  s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ reason=b.dataset.r; s.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b)); s.querySelector('#zSend').disabled=false; });
+  s.querySelector('#zFile').onchange=e=>{ file=e.target.files[0]||null; s.querySelector('#zFileL').textContent=file?'📷 แนบรูปแล้ว · แตะเพื่อเปลี่ยน':'📷 แนบรูป (ไม่บังคับ)'; };
+  s.querySelector('#zCancel').onclick=()=>s.remove();
+  s.querySelector('#zSend').onclick=async e=>{ const btn=e.currentTarget; btn.disabled=true; btn.textContent='กำลังส่ง…';
+    try{ let pid=null;
+      if(file){ const blob=await zShrink(file); const h={'content-type':'image/jpeg'};
+        if(adminKey) h['x-admin-key']=adminKey; else if(mgrKey) h['x-manager-key']=mgrKey; else if(staffAuth){ h['x-staff-id']=staffAuth.id; h['x-staff-pin']=staffAuth.pin; }
+        const r=await fetch('/api/zone/photo',{method:'POST',headers:h,body:blob}); const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||'อัปโหลดรูปไม่สำเร็จ'); pid=d.pid; }
+      s.remove(); await zPost('zone/note',{date,zone:z,reason,text:s.querySelector('#zTxt').value.trim(),pid},'ส่งถึงหัวหน้าแล้ว'); }
+    catch(err){ toast(err.message); btn.disabled=false; btn.textContent='ส่ง'; } };
+}
+function zShrink(f,mx){ mx=mx||1280; return new Promise((ok,no)=>{ const u=URL.createObjectURL(f), im=new Image();
+  im.onload=()=>{ const k=Math.min(1,mx/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b=>b?ok(b):no(new Error('อ่านรูปไม่ได้')),'image/jpeg',mx>1280?0.82:0.72); };
+  im.onerror=()=>no(new Error('อ่านรูปไม่ได้')); im.src=u; }); }
+
+/* ---------- manager ---------- */
+function zStatus(date,z){ const o=zOwners(date,z), r=zRec(date)[z]||{};
+  if(r.chk) return {k:'chk',g:zGrade(r.chk.score),c:zGc(zGrade(r.chk.score)),o,r};
+  if(o.mk) return {k:'rdy',c:'var(--s1-soft)',o,r};
+  if(!o.m.length&&!o.e.length) return {k:'none',c:'var(--bad-soft)',o,r};
+  return {k:'wait',c:null,o,r}; }
+function zMgrPage(date){
+  const today=bkkToday(), S=Object.fromEntries(ZONES.map(z=>[z.id,zStatus(date,z.id)]));
+  const n={rdy:0,chk:0,none:0,notes:0}; for(const z of ZONES){ const s=S[z.id]; if(s.o.mk||s.k==='chk') n.rdy++; if(s.k==='chk') n.chk++; if(s.k==='none') n.none++; n.notes+=((s.r.notes||[]).filter(x=>!x.ack)).length; }
+  const hasRoster=Object.keys(ZS.sc[date.slice(0,7)]||{}).length>0;
+  let h=`<section class="card sec zmgr">
+    <div class="sechead"><div><h2>🧽 ดูแลโซน · ${zDlong(date)}</h2><div class="hint">กะเช้ากดพร้อมตรวจ → หัวหน้าแตะโซนบนแผนผังเพื่อตรวจ · ผลตรวจนับให้ทั้งกะเช้าวันนี้และกะปิดร้านเมื่อวาน</div></div>
+    <div class="zdaynav"><button class="btn sm" data-dd="-1">‹</button><button class="btn sm" data-dd="0" ${date===today?'disabled':''}>วันนี้</button><button class="btn sm" data-dd="1" ${date>=today?'disabled':''}>›</button></div></div>
+    ${hasRoster?'':`<div class="watch" style="margin:8px 0">ยังไม่มีตารางกะของเดือนนี้ ระบบจึงยังจัดโซนให้ไม่ได้ · ซิงก์ตารางกะที่หลังบ้านก่อน หรือเลือกคนเองในแท็บ "จัดคน"</div>`}
+    <div class="zkpi"><div><b>${n.rdy}/${ZONES.length}</b><span>พร้อมตรวจ</span></div><div><b>${n.chk}/${ZONES.length}</b><span>ตรวจแล้ว</span></div><div class="${n.notes?'w':''}"><b>${n.notes}</b><span>หมายเหตุใหม่</span></div>${n.none?`<div class="b"><b>${n.none}</b><span>โซนไม่มีคน</span></div>`:''}</div>
+    <div class="chips zt2">${[['map','🗺️ แผนผัง'],['notes','📝 หมายเหตุ'],['score','🏅 คะแนนเดือนนี้'],['set','⚙️ จัดคน'],['pg','🖼️ Planogram']].map(([k,l])=>`<button data-zt="${k}" class="${ZS.tab===k?'on':''}">${l}</button>`).join('')}</div>`;
+  if(ZS.tab==='map'){
+    h+=`<div class="zmwrap">${zMapSvg({st:Object.fromEntries(ZONES.map(z=>[z.id,S[z.id].c])),lbl:true})}</div>
+      <div class="zleg"><span><i style="background:var(--surface-2)"></i>รอจัด</span><span><i style="background:var(--s1-soft);border-color:var(--s1)"></i>พร้อมตรวจ</span><span><i style="background:var(--good)"></i>A</span><span><i style="background:var(--s1)"></i>B</span><span><i style="background:var(--warn)"></i>C</span><span><i style="background:var(--bad)"></i>D</span></div>
+      <div class="zlist">${ZONES.map(z=>{ const s=S[z.id]; const who=[...new Set([...s.o.m,...s.o.e])].map(zName).join(', ')||'<span class="bad">ไม่มีคน</span>';
+        return `<button class="zrow" data-z="${z.id}"><span class="zsw" style="background:${s.c||'var(--surface-2)'}"></span><span class="zrn"><b>${esc(z.n)}</b><small>${who}</small></span><span class="zrs">${s.k==='chk'?`<b style="color:${s.c}">${s.g} · ${s.r.chk.score}</b>`:s.o.mk?'พร้อมตรวจ':'รอจัด'}${(s.r.notes||[]).length?` <span class="chip w">📝${s.r.notes.length}</span>`:''}</span></button>`; }).join('')}</div>`;
+  } else if(ZS.tab==='notes') h+=zNotesTab(date);
+  else if(ZS.tab==='score') h+=zScoreTab(date);
+  else if(ZS.tab==='pg') h+=zPgTab();
+  else h+=zSetTab(date);
+  h+=`</section>`;
+  return h; }
+function zBindMgr(date){
+  document.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{ const d=+b.dataset.dd; ZS.date=d?zDay(ZS.date,d):bkkToday(); renderZone(); });
+  document.querySelectorAll('[data-zt]').forEach(b=>b.onclick=()=>{ ZS.tab=b.dataset.zt; renderZone(); });
+  document.querySelectorAll('.zmap .zclk, .zrow').forEach(e=>e.onclick=()=>zInspect(date,e.dataset.z));
+  document.querySelectorAll('[data-ack]').forEach(b=>b.onclick=()=>{ const [d,z,nid,v]=b.dataset.ack.split('|'); zPost('zone/note/ack',{date:d,zone:z,nid,ack:v==='1'},v==='1'?'รับทราบแล้ว':'ยกเลิกรับทราบ'); });
+  document.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>{ const s=document.createElement('div'); s.className='zview'; s.innerHTML=`<div class="zvbar"><span>รูปจากพนักงาน</span><button class="zvx">✕</button></div><div class="zvimg"><img src="/api/zone/photo?pid=${b.dataset.photo}"></div>`; s.querySelector('.zvx').onclick=()=>s.remove(); document.body.appendChild(s); });
+  if(ZS.tab==='set') zBindSet(date);
+  if(ZS.tab==='pg') zBindPg();
+}
+
+function zInspect(date,z){
+  const Z=ZBY[z], s=zStatus(date,z), o=s.o, rule=ZRULE[Z.k], old=s.r.chk;
+  const f={...((old&&old.f)||{})}; const own=[...new Set([...o.m,...o.e])];
+  const missed=()=>[...o.m.filter(()=>!o.mk),...o.e.filter(()=>!o.ek)];
+  const w=document.createElement('div'); w.className='scrim on'; document.body.appendChild(w);
+  const draw=()=>{ const sc=zScore(Z.k,f), g=zGrade(sc), ms=missed();
+    w.innerHTML=`<div class="modal zins">
+      <div class="zinsh"><div><div class="muted small">ตรวจโซน · ${zDlong(date)}</div><div class="zn" style="font-size:21px">${esc(Z.n)}</div><div class="muted small">${esc(Z.d)}</div></div><button class="btn sm" id="ziX">✕</button></div>
+      <div class="zown">
+        <div><span class="muted small">☀️ กะเช้าวันนี้</span><b>${o.m.map(zName).join(', ')||'–'}</b>${o.mk?`<span class="chip g">✓ กดพร้อม ${zHm(o.mk.at)}</span>`:o.m.length?'<span class="chip b">ยังไม่กด</span>':''}</div>
+        <div><span class="muted small">🌙 กะปิดร้านเมื่อวาน</span><b>${o.e.map(zName).join(', ')||'–'}</b>${o.ek?`<span class="chip g">✓ กดเตรียม ${zHm(o.ek.at)}</span>`:o.e.length?'<span class="chip b">ยังไม่กด</span>':''}</div></div>
+      ${(s.r.notes||[]).length?`<div class="zinotes">${s.r.notes.map(n=>`<div>${ZREASON[n.reason][0]} <b>${esc(ZREASON[n.reason][1])}</b>${n.text?' · '+esc(n.text):''} <span class="muted small">— ${esc(n.name)} ${zHm(n.at)}</span>${n.ack?' <span class="chip g">รับทราบแล้ว · ไม่หักข้อนี้</span>':''}</div>`).join('')}</div>`:''}
+      ${zPics(Z).length?`<div class="zithumbs">${zPics(Z).map(n=>`<button data-vi="${n}" style="background-image:url('${zImg(n)}')"></button>`).join('')}</div>`:''}
+      <div class="zsteps">${rule.map(r=>{ const v=+f[r.k]||0, off=Math.min(r.max,v*r.st);
+        return `<div class="zstep"><span class="zsi">${r.i}</span><span class="zsl">${r.l}<small>หัก ${r.st} ต่อ${r.u} · สูงสุด ${r.max}</small></span>
+          <span class="zsc"><button data-k="${r.k}" data-v="-1">−</button><b>${v}</b><button data-k="${r.k}" data-v="1">+</button></span><span class="zso ${off?'bad':''}">${off?'−'+off:'✓'}</span></div>`; }).join('')}</div>
+      ${ms.length?`<div class="muted small zmiss">ไม่ได้กดปุ่มตามเวลา: ${ms.map(zName).join(', ')} · หักเฉพาะคนนั้นคนละ ${ZMISS} คะแนน</div>`:''}
+      <div class="zsum" style="--gc:${zGc(g)}"><div><span class="zgr">${g}</span></div><div><b>${sc}</b><span class="muted small"> / 100</span></div></div>
+      <input id="ziMemo" class="zmemo" maxlength="300" placeholder="ข้อความถึงเจ้าของโซน (ไม่บังคับ)" value="${esc((old&&old.memo)||'')}">
+      <div style="display:flex;gap:8px;margin-top:10px">${old?'<button class="btn" id="ziDel">ลบผลตรวจ</button>':''}<button class="btn primary" id="ziSave" style="flex:1;justify-content:center">บันทึกผลตรวจ</button></div>
+      ${g==='D'?'<div class="muted small" style="margin-top:6px">เกรด D: ให้เจ้าของโซนแก้ทันที แล้วตรวจซ้ำวันนี้ (บันทึกทับได้)</div>':''}
+    </div>`;
+    w.querySelector('#ziX').onclick=()=>w.remove();
+    w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ f[b.dataset.k]=Math.max(0,Math.min(20,(+f[b.dataset.k]||0)+ +b.dataset.v)); draw(); });
+    w.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{ const P=zPics(Z), i=P.indexOf(b.dataset.vi); zViewer(P.slice(i).concat(P.slice(0,i))); });
+    const del=w.querySelector('#ziDel'); if(del) del.onclick=async()=>{ w.remove(); await zPost('zone/check',{date,zone:z,del:true},'ลบผลตรวจแล้ว'); };
+    w.querySelector('#ziSave').onclick=async()=>{ const memo=w.querySelector('#ziMemo').value.trim(); w.remove();
+      await zPost('zone/check',{date,zone:z,f,score:sc,own:{m:o.m,e:o.e},miss:ms,memo},'บันทึกผลตรวจแล้ว · '+g+' '+sc); };
+  };
+  w.onclick=e=>{ if(e.target===w) w.remove(); };
+  draw(); }
+
+function zNotesTab(date){
+  const ym=date.slice(0,7), days=((ZS.data[ym]||{}).days)||{}, L=[];
+  for(const [d,zs] of Object.entries(days)) for(const [z,r] of Object.entries(zs||{})) for(const n of (r.notes||[])) L.push({d,z,n});
+  L.sort((a,b)=>(!!a.n.ack-!!b.n.ack)||b.n.at-a.n.at);
+  if(!L.length) return '<div class="empty" style="padding:18px 0">ยังไม่มีหมายเหตุจากพนักงานในเดือนนี้</div>';
+  const oos=L.filter(x=>x.n.reason==='oos'&&!x.n.ack);
+  return `${oos.length?`<div class="zoos"><b>📦 สินค้าหมดที่ยังไม่ได้รับทราบ (${oos.length})</b>${oos.map(x=>`<div>${esc(ZBY[x.z]?ZBY[x.z].s:x.z)} · ${esc(x.n.text||'ไม่ได้ระบุรุ่น')}</div>`).join('')}</div>`:''}
+    <div class="znlist">${L.map(({d,z,n})=>`<div class="znl ${n.ack?'ack':''}"><div>${ZREASON[n.reason][0]} <b>${esc(ZREASON[n.reason][1])}</b> · ${esc(ZBY[z]?ZBY[z].n:z)}${n.text?`<div>${esc(n.text)}</div>`:''}
+      <div class="muted small">${esc(n.name)} · ${zDlong(d)} ${zHm(n.at)}${n.ack?' · รับทราบโดย '+esc(n.ack.by):''}</div></div>
+      <div class="znb">${n.pid?`<button class="btn sm" data-photo="${n.pid}">📷 รูป</button>`:''}<button class="btn sm ${n.ack?'':'primary'}" data-ack="${d}|${z}|${n.nid}|${n.ack?0:1}">${n.ack?'ยกเลิก':'รับทราบ'}</button></div></div>`).join('')}</div>`; }
+
+function zScoreTab(date){
+  const ym=date.slice(0,7), days=((ZS.data[ym]||{}).days)||{}, P={};
+  for(const [d,zs] of Object.entries(days)){ if(d.slice(0,7)!==ym) continue;
+    for(const r of Object.values(zs||{})){ const c=r.chk; if(!c) continue; const miss=new Set(c.miss||[]);
+      for(const id of new Set([...(c.own.m||[]),...(c.own.e||[])])){ const p=P[id]||(P[id]={n:0,s:0,miss:0}); const v=Math.max(0,c.score-(miss.has(id)?ZMISS:0)); p.n++; p.s+=v; if(miss.has(id)) p.miss++; } } }
+  const rows=Object.entries(P).map(([id,p])=>({id,avg:p.s/p.n,...p})).sort((a,b)=>b.avg-a.avg);
+  if(!rows.length) return '<div class="empty" style="padding:18px 0">ยังไม่มีผลตรวจในเดือนนี้</div>';
+  return `<div class="hint" style="margin:6px 0 10px">คะแนนเฉลี่ยจากทุกครั้งที่โซนของคนนั้นถูกตรวจ · ไม่กดปุ่มตามเวลา หักคนละ ${ZMISS}</div>
+    <div class="zsc2">${rows.map((r,i)=>{ const g=zGrade(r.avg); return `<div class="zscr"><span class="muted">${i+1}</span><b>${esc(zName(r.id))}</b><span class="zbar"><i style="width:${r.avg}%;background:${zGc(g)}"></i></span><b style="color:${zGc(g)}">${g} · ${Math.round(r.avg)}</b><span class="muted small">${r.n} ครั้ง${r.miss?` · ลืมกด ${r.miss}`:''}</span></div>`; }).join('')}</div>`; }
+
+function zSetTab(date){
+  const ym=date.slice(0,7), P=zPeople(ym), A=zAssign(date), ov=(zCfg(ym).ov||{})[date]||{};
+  const work=sh=>P.filter(p=>!p.ex&&zShift(p.id,date)===sh);
+  const opt=(t,sh,sel)=>{ const L=P.filter(p=>!p.ex&&p.t===t); const w=new Set(work(sh).map(p=>p.id));
+    return `<option value="">– ไม่มี –</option>`+L.sort((a,b)=>(w.has(b.id)-w.has(a.id))).map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)}${w.has(p.id)?'':' (ไม่ได้เข้ากะนี้)'}</option>`).join(''); };
+  return `<div class="hint" style="margin:6px 0">ระบบหมุนโซนให้ทุกวันจากตารางกะ · เปลี่ยนคนเฉพาะวันนี้ได้ที่นี่ (ช่องที่ขึ้นสีคือที่หัวหน้าเลือกเอง)</div>
+    <div class="zset">${ZONES.map(z=>`<div class="zsr"><b>${esc(z.n)}</b>${['m','e'].map(sh=>`<label><span class="muted small">${sh==='m'?'☀️ เช้า':'🌙 ปิดร้าน'}</span><select data-ov="${z.id}|${sh}" class="${ov[z.id]?'zov':''}">${opt(z.t,sh,(A[z.id][sh]||[])[0]||'')}</select></label>`).join('')}</div>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="zOvReset">ใช้การหมุนอัตโนมัติของวันนี้</button></div>
+    <h3 style="margin:18px 0 6px;font-size:15px">ทีมของแต่ละคน</h3><div class="hint">หลังบ้านดูแลแคชเชียร์ / โต๊ะช่าง / Presenter / PIS · PIA ดูแลโต๊ะโชว์และผนัง Acc · "ไม่ร่วม" เช่น BM, ABM ที่เป็นคนตรวจ</div>
+    <div class="zteam">${P.map(p=>`<div class="zpr"><span><b>${esc(p.name)}</b><small>${esc(p.id)}${p.pos?' · '+esc(p.pos):''}</small></span><span class="seg">${[['pia','PIA'],['bo','หลังบ้าน'],['ex','ไม่ร่วม']].map(([k,l])=>`<button data-team="${p.id}|${k}" class="${(p.ex?'ex':p.t)===k?'on':''}">${l}</button>`).join('')}</span></div>`).join('')}</div>`; }
+function zBindSet(date){
+  const ym=date.slice(0,7);
+  document.querySelectorAll('[data-ov]').forEach(s=>s.onchange=async()=>{ const [z,sh]=s.dataset.ov.split('|'); const cur=zAssign(date)[z]; const v={m:(cur.m||[]).slice(0,1),e:(cur.e||[]).slice(0,1)}; v[sh]=s.value?[s.value]:[];
+    await zCfgPost(ym,{ov:{[date]:{[z]:v}}},'เปลี่ยนคนดูแลแล้ว'); });
+  const rs=$('#zOvReset'); if(rs) rs.onclick=()=>zCfgPost(ym,{ov:{[date]:null}},'กลับไปใช้การหมุนอัตโนมัติ');
+  document.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{ const [id,k]=b.dataset.team.split('|'); const cfg=zCfg(ym);
+    const team={...(cfg.team||{})}, ex=new Set(zPeople(ym).filter(p=>p.ex).map(p=>p.id));
+    if(k==='ex'){ ex.add(id); } else { ex.delete(id); team[id]=k; }
+    zCfgPost(ym,{team,ex:[...ex]},'บันทึกทีมแล้ว'); });
+}
+/* planogram pictures: managers replace them any time a new guideline comes out (photo or screenshot of each table) */
+function zPgTab(){ const cfg=zCfg(bkkToday().slice(0,7)), at=cfg.pgAt||{};
+  return `<div class="hint" style="margin:6px 0 10px">มี Planogram ใหม่เมื่อไร เปลี่ยนรูปของแต่ละโซนได้ที่นี่ทันที · ใช้รูปถ่ายหรือแคปหน้าจอจากไฟล์ของบริษัท · พนักงานเห็นรูปใหม่ทันที</div>
+    <div class="zpgl">${ZONES.filter(z=>z.t==='pia').map(z=>{ const P=zPics(z), up=!!(cfg.pg||{})[z.id];
+      return `<div class="zpgc"><div class="zpgh"><b>${esc(z.n)}</b><span class="muted small">${up?'อัปเดต '+new Date(at[z.id].at).toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' · '+esc(at[z.id].by):'รูปจากไฟล์ 11/11/26'}</span></div>
+        <div class="zpgi">${P.map((n,i)=>`<div class="zpgt" style="background-image:url('${zImg(n)}')" data-v="${z.id}|${i}">${up?`<button class="zpgx" data-pdel="${z.id}|${n.split('k=')[1]}" aria-label="ลบ">✕</button>`:''}</div>`).join('')}
+          <label class="zpga"><input type="file" accept="image/*" multiple hidden data-pup="${z.id}"><span>＋</span>${up?'เพิ่มรูป':'เปลี่ยนรูป'}</label></div>
+        ${up?`<button class="zlink" data-preset="${z.id}">กลับไปใช้รูปเดิม</button>`:''}</div>`; }).join('')}</div>`; }
+function zBindPg(){
+  document.querySelectorAll('[data-v]').forEach(t=>t.onclick=e=>{ if(e.target.closest('[data-pdel]')) return; const [z,i]=t.dataset.v.split('|'); const P=zPics(ZBY[z]); zViewer(P.slice(+i).concat(P.slice(0,+i))); });
+  document.querySelectorAll('[data-pup]').forEach(inp=>inp.onchange=async()=>{ const z=inp.dataset.pup, files=[...inp.files].slice(0,6); if(!files.length) return;
+    const up=!!(zCfg(bkkToday().slice(0,7)).pg||{})[z]; let start=up?zPics(ZBY[z]).length:0; toast('กำลังอัปโหลด…');
+    try{ let cfg=null; const h={'content-type':'image/jpeg'}; if(adminKey) h['x-admin-key']=adminKey; else if(mgrKey) h['x-manager-key']=mgrKey;
+      for(const f of files){ if(start>5) break; const blob=await zShrink(f,1800);
+        const r=await fetch('/api/zone/pg?zone='+z+'&i='+(start++),{method:'POST',headers:h,body:blob}); const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||'HTTP '+r.status); cfg=d.cfg; }
+      if(cfg) for(const d of Object.values(ZS.data)) d.cfg=cfg; toast('อัปเดต Planogram แล้ว'); }
+    catch(e){ toast('อัปโหลดไม่สำเร็จ: '+e.message); }
+    renderZone(); });
+  document.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=()=>{ const [z,key]=b.dataset.pdel.split('|'); zPgDel({zone:z,key},'ลบรูปแล้ว'); });
+  document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{ if(confirmZ('กลับไปใช้รูป Planogram เดิมของโซนนี้?')) zPgDel({zone:b.dataset.preset,all:true},'กลับไปใช้รูปเดิมแล้ว'); });
+}
+const confirmZ=m=>window.confirm(m);
+async function zPgDel(body,msg){ try{ const r=await api('zone/pgdel',{method:'POST',body}); for(const d of Object.values(ZS.data)) d.cfg=r.cfg; toast(msg); }catch(e){ toast('ไม่สำเร็จ: '+e.message); } renderZone(); }
+async function zCfgPost(ym,body,msg){
+  try{ const r=await api('zone/cfg',{method:'POST',body}); for(const d of Object.values(ZS.data)) d.cfg=r.cfg; toast(msg); }
+  catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); }
+  renderZone(); }
+
 
 /* theme */
 function setTheme(t){ document.documentElement.dataset.theme=t; LS.set('mt_theme',t); }
@@ -1028,6 +1444,7 @@ function route(){ const h=location.hash.replace('#','');
   if(h==='people') return {v:'people',id:null};
   if(h==='day') return {v:'day',date:null};
   if(h==='profile') return {v:'profile',id:null};
+  if(h==='zone') return {v:'zone'};
   if(h==='back') return {v:'back',id:null};
   if(h==='bm') return FEAT_BM?{v:'bm'}:{v:'store'};
   if(/^b\d+$/.test(h)) return {v:'back',id:h.slice(1)};
@@ -1071,16 +1488,16 @@ let sortKey='ac', sortDir=-1, q='';
 function centerX(box,el){ if(!box||!el) return; let c=box; while(c&&c!==document.body&&c.scrollWidth<=c.clientWidth+1) c=c.parentElement; if(!c||c===document.body) return;
   const br=c.getBoundingClientRect(), er=el.getBoundingClientRect(); c.scrollLeft+=er.left-br.left-(c.clientWidth-er.width)/2; }
 function render(){ applyBrand();
-  if(viewYm&&route().v==='profile'){ restoreLive(); renderMonthSel(); }
+  if(viewYm&&(route().v==='profile'||route().v==='zone')){ restoreLive(); renderMonthSel(); }
   const D=computeAll(), {M}=D, R=route();
-  for(const [v,id] of [['store','Store'],['people','People'],['day','Day'],['profile','Profile'],['back','Back'],['bm','Bm']]){ $('#v'+id).classList.toggle('on',R.v===v); $('#tab'+id).classList.toggle('on',R.v===v); }
+  for(const [v,id] of [['store','Store'],['people','People'],['day','Day'],['profile','Profile'],['zone','Zone'],['back','Back'],['bm','Bm']]){ $('#v'+id).classList.toggle('on',R.v===v); $('#tab'+id).classList.toggle('on',R.v===v); }
   $('#daybox').innerHTML = !M.ym? '' : viewYm? `<span class="pastpill">📅 ข้อมูลย้อนหลัง</span><span>ข้อมูลถึงวันที่ <b>${M.day}</b>/${M.dim}${M.remain?'':' · ปิดเดือนแล้ว'}</span><a href="#" id="backLive">กลับไปเดือนปัจจุบัน ›</a>` : `<span>ข้อมูลถึงวันที่ <b>${M.day}</b>/${M.dim}${state.settings.dayOverride?' (กำหนดเอง)':''}</span><span>เหลือวันขาย <b>${M.remain}</b> วัน</span>`;
   const bl=$('#backLive'); if(bl) bl.onclick=e=>{ e.preventDefault(); viewMonth(null); };
-  $('#monthSel').style.display=R.v==='profile'?'none':'';
+  $('#monthSel').style.display=R.v==='profile'||R.v==='zone'?'none':'';
   if(!$('#monthSel').options.length) renderMonthSel();
   $('#meta').innerHTML = `${synced?'<span class="pill ok">● ข้อมูลล่าสุด</span>':'<span class="pill off">● ออฟไลน์ (ข้อมูลตั้งต้น)</span>'}${state.updatedAt?' &nbsp;อัปเดต '+new Date(state.updatedAt).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):''}`;
   document.querySelectorAll('.mixT').forEach(e=>e.textContent=pct(state.settings.att.mix||0.07,0));
-  if(R.v==='store') renderStore(D); else if(R.v==='day') renderDay(D,R.date,R.focus); else if(R.v==='profile') renderProfile(D,R); else if(R.v==='back') renderBack(D,R); else if(R.v==='bm') renderBM(D); else renderPeople(D,R.id);
+  if(R.v==='store') renderStore(D); else if(R.v==='day') renderDay(D,R.date,R.focus); else if(R.v==='profile') renderProfile(D,R); else if(R.v==='back') renderBack(D,R); else if(R.v==='bm') renderBM(D); else if(R.v==='zone') renderZone(); else renderPeople(D,R.id);
 }
 
 function renderStore(D){
