@@ -1142,22 +1142,31 @@ function zRec(date){ const d=ZS.data[date.slice(0,7)]; let r=d&&d.days&&d.days[d
   if(!r){ const n=ZS.data[zDay(date,1).slice(0,7)]; r=n&&n.days&&n.days[date]; } return r||{}; }
 /* shift group from the roster code: 2/🔑/4/53/W = morning crew, 8/MT = closing crew */
 function zShift(id,date){ const c=String(((ZS.sc[date.slice(0,7)]||{})[String(id)]||{})[String(+date.slice(8))]||'').trim().toUpperCase();
-  if(!c) return null; if(c==='8'||c==='MT') return 'e'; if(c==='4') return null; if(c==='2'||c==='🔑'||c==='53'||c==='W'||/^\d+$/.test(c)) return 'm'; return null; }   // shift 4 (11:00) receives stock: no zone
+  if(!c) return null; if(c==='8'||c==='MT') return 'e'; if(c==='4') return null; if(c==='53') return 'd'; if(c==='2'||c==='🔑'||c==='W'||/^\d+$/.test(c)) return 'm'; return null; }   // 53 = whole day: joins whichever crew is smaller (zGroups)   // shift 4 (11:00) receives stock: no zone
 function zPeople(ym){ const cfg=zCfg(ym), ex=Array.isArray(cfg.ex)?new Set(cfg.ex.map(String)):null, team=cfg.team||{}, out=new Map();
   for(const p of boList()) out.set(String(p.id),{id:String(p.id),name:p.name,pos:p.pos,t:'bo',ex:!/^(Cashier|PIS|Presenter)$/.test(p.pos)});
   for(const p of state.staff) if(!out.has(String(p.id))) out.set(String(p.id),{id:String(p.id),name:p.name,pos:p.pos||'',t:'pia',ex:false});
+  for(const [id,v] of Object.entries(cfg.extra||{})) if(!out.has(id)) out.set(id,{id,name:v.name,pos:v.pos||'เพิ่มจากหน้าจัดคน',t:v.t||'pia',ex:false,extra:true});
   for(const p of out.values()){ if(team[p.id]) p.t=team[p.id]; if(ex) p.ex=ex.has(p.id); }   // until the manager sets teams, only Cashier / PIS / Presenter own back-office tables
   return [...out.values()]; }
 /* short display name: back-office names come with a title and surname ("นางสาว ทิพวรรณ เครือคำอ้าย"), sales names are nicknames — show the first name only so both look alike */
 const zShort=n=>{ const t=String(n||'').trim().replace(/^(นางสาว|นาง|นาย|น\.ส\.|ว่าที่ร้อยตรี|Mr\.?|Ms\.?|Mrs\.?)\s*/,''); return t.split(/\s+/)[0]||t; };
-const zName=id=>{ const p=state.staff.find(x=>String(x.id)===String(id))||boList().find(x=>String(x.id)===String(id)); return p?zShort(p.name):'รหัส '+String(id); };
+const zName=id=>{ const p=state.staff.find(x=>String(x.id)===String(id))||boList().find(x=>String(x.id)===String(id)); if(p) return zShort(p.name); const x=Object.values(ZS.data).map(d=>((d.cfg||{}).extra||{})[String(id)]).find(Boolean); return x?zShort(x.name):'รหัส '+String(id); };
 /* owners per zone for a date: working people of each team rotate across that team's zones every day; a manager pick for the day wins */
+/* who works in which crew on a date, per team. Whole-day people (53) fill the smaller crew one by one; back office has no morning round. */
+function zGroups(date,P){ P=P||zPeople(date.slice(0,7)).filter(p=>!p.ex); const out={};
+  for(const t of ['pia','bo']){ const mine=P.filter(p=>p.t===t).sort((a,b)=>a.id<b.id?-1:1), g={m:[],e:[]};
+    for(const p of mine){ const k=zShift(p.id,date); if(k==='m'||k==='e') g[k].push(p); }
+    for(const p of mine) if(zShift(p.id,date)==='d'){ if(t==='bo'||g.e.length<=g.m.length) g.e.push(p); else g.m.push(p); }
+    out[t]=g; }
+  return out; }
 function zAssign(date){
   const ym=date.slice(0,7), cfg=zCfg(ym), P=zPeople(ym).filter(p=>!p.ex), out={};
   const di=Math.round((Date.parse(date)-Date.parse('2027-01-01'))/864e5);
   for(const t of ['pia','bo']){ const Z=ZONES.filter(z=>z.t===t);
+    const G=zGroups(date,P)[t];
     for(const sh of ['m','e']){ if(t==='bo'&&sh==='m'){ Z.forEach(z=>{ (out[z.id]||(out[z.id]={m:[],e:[]})).m=[]; }); continue; }
-      const ppl=P.filter(p=>p.t===t&&zShift(p.id,date)===sh).sort((a,b)=>a.id<b.id?-1:1), n=ppl.length;
+      const ppl=G[sh], n=ppl.length;
       const rot=n?ppl.map((_,i)=>ppl[(i+((di%n)+n))%n]):[];
       Z.forEach((z,j)=>{ const o=out[z.id]||(out[z.id]={m:[],e:[]});
         o[sh]=!n?[]:n>=Z.length?rot.filter((_,k)=>k%Z.length===j).map(p=>p.id):[rot[j%n].id]; }); } }
@@ -1431,15 +1440,29 @@ function zScoreTab(date){
         ${act?(did.includes(act[0])?`<span class="chip g">✓ บันทึกแล้ว</span>`:`<button class="btn sm ${act[0]==='praise'?'primary':''}" data-act="${r.id}|${act[0]}|${r.pts}">${act[1]}</button>`):'<span></span>'}</div>`; }).join('')}</div>`; }
 function zSetTab(date){
   const ym=date.slice(0,7), P=zPeople(ym), A=zAssign(date), ov=(zCfg(ym).ov||{})[date]||{};
-  const work=sh=>P.filter(p=>!p.ex&&zShift(p.id,date)===sh);
+  const G=zGroups(date), work=sh=>[...G.pia[sh],...G.bo[sh]];
   const opt=(t,sh,sel)=>{ const L=P.filter(p=>!p.ex&&p.t===t); const w=new Set(work(sh).map(p=>p.id));
     return `<option value="">– ไม่มี –</option>`+L.sort((a,b)=>(w.has(b.id)-w.has(a.id))).map(p=>`<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(zShort(p.name))}${w.has(p.id)?'':' (ไม่ได้เข้ากะนี้)'}</option>`).join(''); };
-  return `<div class="hint" style="margin:6px 0">ระบบหมุนโซนให้ทุกวันจากตารางกะ (กะเช้า = รหัส 2 / 🔑 / 53 · กะบ่าย = 8 / MT · กะ 4 ไม่มีโซน) · เปลี่ยนคนเฉพาะวันนี้ได้ที่นี่ (ช่องที่ขึ้นสีคือที่หัวหน้าเลือกเอง)</div>
+  return `<div class="hint" style="margin:6px 0">ระบบหมุนโซนให้ทุกวันจากตารางกะ (กะเช้า = รหัส 2 / 🔑 · กะบ่าย = 8 / MT · 53 ทั้งวัน = ไปช่วยกะที่คนน้อยกว่า · กะ 4 ไม่มีโซน) · เปลี่ยนคนเฉพาะวันนี้ได้ที่นี่ (ช่องที่ขึ้นสีคือที่หัวหน้าเลือกเอง)</div>
     <div class="zset">${ZONES.map(z=>`<div class="zsr"><b>${esc(z.n)}</b>${(z.t==='bo'?['e']:['m','e']).map(sh=>`<label><span class="muted small">${sh==='m'?'☀️ เช้า':'🌙 บ่าย'}</span><select data-ov="${z.id}|${sh}" class="${ov[z.id]?'zov':''}">${opt(z.t,sh,(A[z.id][sh]||[])[0]||'')}</select></label>`).join('')}</div>`).join('')}</div>
     <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="zOvReset">ใช้การหมุนอัตโนมัติของวันนี้</button></div>
+    ${zExtraBox(date)}
     <h3 style="margin:18px 0 6px;font-size:15px">ทีมของแต่ละคน</h3><div class="hint">หลังบ้านดูแลแคชเชียร์ / โต๊ะช่าง / Presenter / PIS · PIA ดูแลโต๊ะโชว์และผนัง Acc · "ไม่ร่วม" เช่น BM, ABM ที่เป็นคนตรวจ · ตอนเริ่ม ระบบให้หลังบ้านเฉพาะ Cashier / PIS / Presenter ถ้าอยากให้ Trainer, Stock หรือนักศึกษาฝึกงานร่วม กดเปลี่ยนได้</div>
     <div class="zteam">${P.map(p=>`<div class="zpr"><span><b>${esc(zShort(p.name))}</b><small>${esc(p.id)}${p.pos?' · '+esc(p.pos):''}</small></span><span class="seg">${[['pia','PIA'],['bo','หลังบ้าน'],['ex','ไม่ร่วม']].map(([k,l])=>`<button data-team="${p.id}|${k}" class="${(p.ex?'ex':p.t)===k?'on':''}">${l}</button>`).join('')}</span></div>`).join('')}</div>`; }
+/* people in the roster with no name in the web's lists: the manager names them here and picks a team, so they get zones too */
+function zExtraBox(date){ const ym=date.slice(0,7), known=new Set(zPeople(ym).filter(p=>!p.extra).map(p=>p.id)), ex=zCfg(ym).extra||{};
+  const ids=[...new Set([...Object.keys(ZS.sc[ym]||{}),...Object.keys(ex)])].filter(id=>!known.has(id)).sort();
+  if(!ids.length) return '';
+  return `<h3 style="margin:18px 0 6px;font-size:15px">คนในตารางกะที่ยังไม่มีชื่อในเว็บ (${ids.length})</h3><div class="hint">ใส่ชื่อเล่นและเลือกทีม แล้วกดบันทึก คนนี้จะได้โซนตามตารางกะ · ถ้าจะให้เข้าดูการ์ดเองบนมือถือ ต้องให้ผู้ดูแลตั้ง PIN ให้ด้วย</div>
+    <div class="zteam">${ids.map(id=>{ const v=ex[id]||{}; return `<div class="zpr zxr" data-xid="${id}"><span style="flex:1;min-width:0"><input class="zxn" maxlength="60" placeholder="ชื่อเล่น" value="${esc(v.name||'')}" style="width:100%;padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-1);color:var(--text-primary);font:inherit"><small>รหัส ${esc(id)}</small></span>
+      <span class="seg">${[['pia','PIA'],['bo','หลังบ้าน']].map(([k,l])=>`<button data-xt="${k}" class="${(v.t||'pia')===k?'on':''}">${l}</button>`).join('')}</span>${v.name?`<button class="btn sm" data-xdel="${id}">ลบ</button>`:''}</div>`; }).join('')}</div>
+    <button class="btn primary sm" id="zXSave" style="margin-top:8px">บันทึกชื่อ</button>`; }
 function zBindSet(date){
+  document.querySelectorAll('.zxr [data-xt]').forEach(b=>b.onclick=()=>{ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); });
+  const xs=$('#zXSave'); if(xs) xs.onclick=()=>{ const ym=date.slice(0,7), extra={...(zCfg(ym).extra||{})};
+    document.querySelectorAll('.zxr').forEach(r=>{ const id=r.dataset.xid, n=r.querySelector('.zxn').value.trim(), t=(r.querySelector('[data-xt].on')||{}).dataset?.xt||'pia'; if(n) extra[id]={name:n,t}; });
+    zCfgPost(ym,{extra},'บันทึกชื่อแล้ว'); };
+  document.querySelectorAll('[data-xdel]').forEach(b=>b.onclick=()=>{ const ym=date.slice(0,7), extra={...(zCfg(ym).extra||{})}; delete extra[b.dataset.xdel]; zCfgPost(ym,{extra},'ลบแล้ว'); });
   const ym=date.slice(0,7);
   document.querySelectorAll('[data-ov]').forEach(s=>s.onchange=async()=>{ const [z,sh]=s.dataset.ov.split('|'); const cur=zAssign(date)[z]; const v={m:(cur.m||[]).slice(0,1),e:(cur.e||[]).slice(0,1)}; v[sh]=s.value?[s.value]:[];
     await zCfgPost(ym,{ov:{[date]:{[z]:v}}},'เปลี่ยนคนดูแลแล้ว'); });
