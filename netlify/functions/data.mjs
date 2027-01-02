@@ -365,6 +365,11 @@ export default async (req) => {
         const keep = new Date(Date.now() - 100 * 864e5).toISOString().slice(0, 10);
         for (const d of Object.keys(cfg.ov)) if (d < keep) delete cfg.ov[d];
       }
+      if (b.act && YM.test(b.act.ym || "") && ["verbal", "written", "praise"].includes(b.act.type)) {
+        cfg.act = cfg.act || {}; const M = cfg.act[b.act.ym] || (cfg.act[b.act.ym] = {}); const id = cleanId(b.act.id);
+        if (id) { M[id] = [...new Set([...(M[id] || []), b.act.type])]; }
+        for (const k of Object.keys(cfg.act)) if (k < new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 7)) delete cfg.act[k];
+      }
       if (b.times && typeof b.times === "object") cfg.times = { m: txt(b.times.m, 5), e: txt(b.times.e, 5), chk: txt(b.times.chk, 12) };
       await store.setJSON("zone_cfg", cfg);
       return json({ ok: true, cfg });
@@ -395,7 +400,7 @@ export default async (req) => {
       if (!isMgr) return json({ error: "forbidden" }, 403);
       if (b.del) delete Z.chk;
       else {
-        const f = {}; for (const key of ["c", "h", "p", "x", "t"]) f[key] = Math.max(0, Math.min(20, Math.round(+((b.f || {})[key]) || 0)));
+        const f = {}; for (const key of ["c", "h", "p", "x", "t", "db", "dn", "ds", "dw", "df"]) f[key] = Math.max(0, Math.min(20, Math.round(+((b.f || {})[key]) || 0)));
         const score = Math.max(0, Math.min(100, Math.round(+b.score || 0)));
         const who = (v) => (Array.isArray(v) ? v.map(cleanId).filter(Boolean).slice(0, 6) : []);
         Z.chk = { f, score, own: { m: who((b.own || {}).m), e: who((b.own || {}).e) }, miss: who(b.miss), memo: txt(b.memo, 300), by: txt(w.name, 60), at: Date.now() };
