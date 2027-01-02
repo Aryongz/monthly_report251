@@ -320,7 +320,7 @@ export default async (req) => {
     /* manager replaces the planogram pictures of one zone: raw image body, ?zone=&n= (n = how many pictures the zone keeps after this one) */
     if (route === "zone/pg" && method === "POST") {
       if (!isMgr) return json({ error: "forbidden" }, 403);
-      const z = ZID(url.searchParams.get("zone")), idx = Math.max(0, Math.min(5, +url.searchParams.get("i") || 0));
+      const z = ZID(url.searchParams.get("zone")), idx = Math.max(0, Math.min(11, +url.searchParams.get("i") || 0));
       if (!z) return json({ error: "missing zone" }, 400);
       const type = req.headers.get("content-type") || "";
       if (!/^image\/(jpeg|png|webp)$/.test(type)) return json({ error: "not an image" }, 400);
