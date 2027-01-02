@@ -372,6 +372,11 @@ export default async (req) => {
         if (id) { M[id] = [...new Set([...(M[id] || []), b.act.type])]; }
         for (const k of Object.keys(cfg.act)) if (k < new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 7)) delete cfg.act[k];
       }
+      if (b.extra && typeof b.extra === "object") {   // people in the roster who are not in the sales or back-office lists, added from the zone page
+        cfg.extra = {};
+        for (const [id, v] of Object.entries(b.extra).slice(0, 60)) { const k = cleanId(id); if (!k || !v) continue;
+          cfg.extra[k] = { name: txt(v.name, 60).trim() || k, pos: txt(v.pos, 30), t: v.t === "bo" ? "bo" : "pia" }; }
+      }
       if (b.times && typeof b.times === "object") cfg.times = { m: txt(b.times.m, 5), e: txt(b.times.e, 5), chk: txt(b.times.chk, 12) };
       await store.setJSON("zone_cfg", cfg);
       return json({ ok: true, cfg });
