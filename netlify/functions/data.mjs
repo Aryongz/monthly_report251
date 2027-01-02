@@ -39,12 +39,14 @@ import crypto from "node:crypto";
     GET/POST/DELETE /api/managers  manager keys {name, key} / ?mid=
   Zone care (any signed-in unless noted)
     GET  /api/zone?ym=             {cfg, days:{date:{zone:{m,e,notes,chk}}}} (+ last day of the previous month)
-    POST /api/zone/mark            {date, zone, sh:"m"|"e", undo?}   staff presses "done" for a zone
+    POST /api/zone/mark            {date, zone, sh:"m"|"e"|"x", undo?}   m = morning ready (noon check) · e = afternoon ready (20:00 check) · x = zone shut after closing
+    POST /api/zone/hand            {date, zone, ok, text?, pid?}   next morning's owner confirms the hand-over from last night's closer
+    POST /api/zone/hand/cf         manager {date, zone, cf}   confirm (true) or dismiss (false) a hand-over problem
     POST /api/zone/note            {date, zone, reason:oos|broken|inuse|other, text, pid?}
     POST /api/zone/note/del        {date, zone, nid}   (own note, or manager)
     POST /api/zone/photo           raw image body -> {pid};  GET /api/zone/photo?pid= (public)
     POST /api/zone/note/ack        manager {date, zone, nid, ack}
-    POST /api/zone/check           manager {date, zone, f:{c,h,p,x,t}, score, own:{m,e}, miss, memo} | {del}
+    POST /api/zone/check           manager {date, zone, round:1|2, f:{…}, score, own:[ids], miss, memo} | {round, del}  -> stored as c1 / c2
     POST /api/zone/cfg             manager {ex, team, ov:{date:{zone:{m,e}|null}|null}, times}
     POST /api/zone/pg?zone=&i=     manager: raw image, replaces planogram picture i of a zone;  GET /api/zone/pg?k= (public)
     POST /api/zone/pgdel           manager {zone, key} | {zone, all:true}  (all = back to the built-in pictures)
@@ -379,9 +381,16 @@ export default async (req) => {
     const { k, doc } = await loadDay(date); const Z = zoneOf(doc, date, z);
     const me = { id: String(w.staffId || ""), name: txt(w.name, 60), at: Date.now() };
     if (route === "zone/mark") {
-      const sh = b.sh === "e" ? "e" : "m";
+      const sh = ["m", "e", "x"].includes(b.sh) ? b.sh : "m";
       if (isMgr && b.id) { me.id = cleanId(b.id); me.name = txt(b.name, 60); me.by = txt(w.name, 60); }
       if (b.undo) delete Z[sh]; else Z[sh] = me;
+    } else if (route === "zone/hand") {
+      Z.h = b.undo ? undefined : { ...me, ok: !!b.ok, text: txt(b.text, 300), pid: String(b.pid || "").replace(/[^0-9a-f]/g, "").slice(0, 16) || null, cf: null };
+      if (b.undo) delete Z.h;
+    } else if (route === "zone/hand/cf") {
+      if (!isMgr) return json({ error: "forbidden" }, 403);
+      if (!Z.h) return json({ error: "not found" }, 404);
+      Z.h.cf = b.cf == null ? null : !!b.cf; Z.h.cfBy = txt(w.name, 60); Z.h.cfAt = Date.now();
     } else if (route === "zone/note") {
       const R = ["oos", "broken", "inuse", "other"];
       if (!R.includes(b.reason)) return json({ error: "bad reason" }, 400);
@@ -398,12 +407,13 @@ export default async (req) => {
       n.ack = b.ack ? { by: txt(w.name, 60), at: Date.now() } : null;
     } else if (route === "zone/check") {
       if (!isMgr) return json({ error: "forbidden" }, 403);
-      if (b.del) delete Z.chk;
+      const ck = +b.round === 1 ? "c1" : "c2";
+      if (b.del) delete Z[ck];
       else {
-        const f = {}; for (const key of ["c", "h", "p", "x", "t", "db", "dn", "ds", "dw", "df"]) f[key] = Math.max(0, Math.min(20, Math.round(+((b.f || {})[key]) || 0)));
+        const f = {}; for (const key of ["c", "h", "p", "x", "t", "db", "dn", "ds", "dw", "df", "ha"]) f[key] = Math.max(0, Math.min(20, Math.round(+((b.f || {})[key]) || 0)));
         const score = Math.max(0, Math.min(100, Math.round(+b.score || 0)));
         const who = (v) => (Array.isArray(v) ? v.map(cleanId).filter(Boolean).slice(0, 6) : []);
-        Z.chk = { f, score, own: { m: who((b.own || {}).m), e: who((b.own || {}).e) }, miss: who(b.miss), memo: txt(b.memo, 300), by: txt(w.name, 60), at: Date.now() };
+        Z[ck] = { f, score, own: who(b.own), miss: who(b.miss), memo: txt(b.memo, 300), by: txt(w.name, 60), at: Date.now() };
       }
     } else return json({ error: "not found" }, 404);
     await store.setJSON(k, doc);
